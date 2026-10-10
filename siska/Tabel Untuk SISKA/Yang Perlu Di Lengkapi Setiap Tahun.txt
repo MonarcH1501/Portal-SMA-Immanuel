@@ -1,0 +1,12 @@
+tb_mapel
+tb_siswa
+tb_siswa_detail
+tb_tapel (ubah tahun pelajaran)
+tb_user
+tb_walikelas
+
+Rumus Untuk Mengeset Username Walikelas
+=LOWER(SUBSTITUTE(SUBSTITUTE(C2," ",""),CHAR(160),""))&MID(D2,3,2)&RIGHT(D2,2)
+
+NIS Detail dari SIS
+=IF(LEFT(A2,2)="10","XX-"&B2,IF(LEFT(A2,2)="11","XX-"&B2,"XX-"&B2))

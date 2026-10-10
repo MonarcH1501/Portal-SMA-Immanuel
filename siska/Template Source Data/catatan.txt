@@ -1,0 +1,1 @@
+SELECT SUM(tb_sikap_kelas.skor) as totalskor FROM tb_sikap_kelas WHERE nis = '19-3656'

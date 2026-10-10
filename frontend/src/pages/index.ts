@@ -1,0 +1,11 @@
+export { LoginPage } from './LoginPage';
+export { DashboardPage } from './DashboardPage';
+export { GradebookPage } from './GradebookPage';
+export { LeggerPage } from './LeggerPage';
+export { SupervisionPage } from './SupervisionPage';
+export { PlottingPage } from './PlottingPage';
+export { PpdbPage } from './PpdbPage';
+export { PromotionsPage } from './PromotionsPage';
+export { MasterDataPage } from './MasterDataPage';
+export { RoleAuthorizationPage } from './RoleAuthorizationPage';
+export { RaporMiniPage } from './RaporMiniPage';

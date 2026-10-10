@@ -1,0 +1,3651 @@
+{
+  "classes": [
+    {
+      "name": "X E",
+      "code": "6",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "X F",
+      "code": "7",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "X G",
+      "code": "8",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "X H",
+      "code": "9",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "X I",
+      "code": "10",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "X J",
+      "code": "11",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XI E",
+      "code": "17",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XI F",
+      "code": "18",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XI G",
+      "code": "19",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XI H",
+      "code": "20",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XI I",
+      "code": "21",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XII E",
+      "code": "26",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XII F",
+      "code": "27",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XII G",
+      "code": "28",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XII H",
+      "code": "29",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    },
+    {
+      "name": "XII I",
+      "code": "30",
+      "unit": "Reguler",
+      "jurusan": "Kurnas"
+    }
+  ],
+  "students": {
+    "X E": [
+      {
+        "nis": "26-6223",
+        "nisn": "0108264813",
+        "name": "Agitha Barbara Lim Saragih"
+      },
+      {
+        "nis": "26-6224",
+        "nisn": "0116837427",
+        "name": "Angela Christine Lie"
+      },
+      {
+        "nis": "26-6225",
+        "nisn": "0114023496",
+        "name": "Arjuna Suriyadi Roma"
+      },
+      {
+        "nis": "26-6226",
+        "nisn": "0114205059",
+        "name": "Brenda Phang"
+      },
+      {
+        "nis": "26-6227",
+        "nisn": "NISN-26-6227",
+        "name": "Candida Cinta Cathrine Restarizan"
+      },
+      {
+        "nis": "26-6228",
+        "nisn": "0115655855",
+        "name": "Cherish Gwendeska Dinata Zhang"
+      },
+      {
+        "nis": "26-6229",
+        "nisn": "0095292562",
+        "name": "Christian Thendryansyah"
+      },
+      {
+        "nis": "26-6230",
+        "nisn": "NISN-26-6230",
+        "name": "Cleon Antonio Culbert"
+      },
+      {
+        "nis": "26-6231",
+        "nisn": "0114823921",
+        "name": "Clifford William Sinambela"
+      },
+      {
+        "nis": "26-6232",
+        "nisn": "0106709565",
+        "name": "Cristiano Suker"
+      },
+      {
+        "nis": "26-6233",
+        "nisn": "0116830975",
+        "name": "Delycio Qing Felix"
+      },
+      {
+        "nis": "26-6234",
+        "nisn": "0118217420",
+        "name": "Dion Vici Tanusi"
+      },
+      {
+        "nis": "26-6235",
+        "nisn": "0111504887",
+        "name": "Elicia Irene Saragih"
+      },
+      {
+        "nis": "26-6236",
+        "nisn": "0103411303",
+        "name": "Evanns Schumacher Nato Thyrtha Wijhaya"
+      },
+      {
+        "nis": "26-6237",
+        "nisn": "0113997785",
+        "name": "Felecia Mikha"
+      },
+      {
+        "nis": "26-6238",
+        "nisn": "0114647326",
+        "name": "Gaudensius Owen"
+      },
+      {
+        "nis": "26-6239",
+        "nisn": "0116394388",
+        "name": "Gavrilla Damara Earlene Mcbhill"
+      },
+      {
+        "nis": "26-6240",
+        "nisn": "0115626620",
+        "name": "Gisella Jocelyn Junsy"
+      },
+      {
+        "nis": "26-6241",
+        "nisn": "0111356299",
+        "name": "Gwyneth Marybelle Lumiu"
+      },
+      {
+        "nis": "26-6402",
+        "nisn": "0116387375",
+        "name": "Joshua Proyustisio Hatorangan Tambunan"
+      },
+      {
+        "nis": "26-6243",
+        "nisn": "0115158264",
+        "name": "Justin Sebastian Damanik"
+      },
+      {
+        "nis": "26-6244",
+        "nisn": "0116579736",
+        "name": "Keisya Aurelia"
+      },
+      {
+        "nis": "26-6245",
+        "nisn": "0112975998",
+        "name": "Keyra Bernessa"
+      },
+      {
+        "nis": "26-6246",
+        "nisn": "0105790540",
+        "name": "Kristiandi Manikum Dhani Putra"
+      },
+      {
+        "nis": "26-6247",
+        "nisn": "0104048928",
+        "name": "Kristiawan Manikum Dhani Putra"
+      },
+      {
+        "nis": "26-6248",
+        "nisn": "NISN-26-6248",
+        "name": "Matthew Tanly Saman"
+      },
+      {
+        "nis": "26-6249",
+        "nisn": "NISN-26-6249",
+        "name": "Merdu Arvioni Agista"
+      },
+      {
+        "nis": "26-6250",
+        "nisn": "NISN-26-6250",
+        "name": "Michella Holynda Putri"
+      },
+      {
+        "nis": "26-6251",
+        "nisn": "0117483702",
+        "name": "Mikha Briella Wijaya"
+      },
+      {
+        "nis": "26-6442",
+        "nisn": "0107691576",
+        "name": "Nataniella"
+      },
+      {
+        "nis": "26-6252",
+        "nisn": "0119175612",
+        "name": "Rafael Naraya Binalay"
+      },
+      {
+        "nis": "26-6443",
+        "nisn": "0102798819",
+        "name": "Redondo Situmorang"
+      },
+      {
+        "nis": "26-6253",
+        "nisn": "0114709819",
+        "name": "Richie Pratama Tarigan"
+      },
+      {
+        "nis": "26-6254",
+        "nisn": "0112044614",
+        "name": "Rivan Koubelden"
+      },
+      {
+        "nis": "26-6255",
+        "nisn": "0108750289",
+        "name": "Sebastian Sanjaya"
+      },
+      {
+        "nis": "26-6256",
+        "nisn": "0109337896",
+        "name": "Theresya Sherlyn Queen"
+      },
+      {
+        "nis": "26-6257",
+        "nisn": "NISN-26-6257",
+        "name": "Timotius Tio Sijabat"
+      },
+      {
+        "nis": "26-6258",
+        "nisn": "0117641976",
+        "name": "Vanya Feorenza"
+      },
+      {
+        "nis": "26-6259",
+        "nisn": "0111712635",
+        "name": "Vica Carmelia"
+      }
+    ],
+    "X F": [
+      {
+        "nis": "26-6260",
+        "nisn": "0114662189",
+        "name": "Abraham Saroha Silitonga"
+      },
+      {
+        "nis": "26-6261",
+        "nisn": "0116592867",
+        "name": "Adrian Naftali Jefan"
+      },
+      {
+        "nis": "26-6262",
+        "nisn": "0113226109",
+        "name": "Amelia Monica"
+      },
+      {
+        "nis": "26-6263",
+        "nisn": "NISN-26-6263",
+        "name": "Angelic Askana Cantica Putri"
+      },
+      {
+        "nis": "26-6264",
+        "nisn": "0119954871",
+        "name": "Cherlyvia"
+      },
+      {
+        "nis": "26-6265",
+        "nisn": "0105325470",
+        "name": "Christian Caesar Anrutama"
+      },
+      {
+        "nis": "26-6444",
+        "nisn": "0119753794",
+        "name": "Colin Standlee Lumbantoruan"
+      },
+      {
+        "nis": "26-6266",
+        "nisn": "0116386235",
+        "name": "Dalvincent Randwick"
+      },
+      {
+        "nis": "26-6267",
+        "nisn": "0115016138",
+        "name": "Daniel Kevin Parsaoran Saragih"
+      },
+      {
+        "nis": "26-6268",
+        "nisn": "NISN-26-6268",
+        "name": "Daniel Saka Parajakiyatn"
+      },
+      {
+        "nis": "26-6269",
+        "nisn": "0117569688",
+        "name": "Ellyce Myrilla Candra"
+      },
+      {
+        "nis": "26-6270",
+        "nisn": "0113807187",
+        "name": "Emelly Anastasia Beru Tarigan"
+      },
+      {
+        "nis": "26-6446",
+        "nisn": "NISN-26-6446",
+        "name": "Evangeline Otjan"
+      },
+      {
+        "nis": "26-6271",
+        "nisn": "0112170421",
+        "name": "Evelyn"
+      },
+      {
+        "nis": "26-6272",
+        "nisn": "0124693036",
+        "name": "Exosia Fanuel"
+      },
+      {
+        "nis": "26-6273",
+        "nisn": "0115277786",
+        "name": "Frederica Gwyneth Aveimaey"
+      },
+      {
+        "nis": "26-6452",
+        "nisn": "0117297310",
+        "name": "Gracia Claudia Br Samosir"
+      },
+      {
+        "nis": "26-6274",
+        "nisn": "NISN-26-6274",
+        "name": "Graciella Felisha Wu"
+      },
+      {
+        "nis": "26-6275",
+        "nisn": "0118068935",
+        "name": "Hilary Karissa"
+      },
+      {
+        "nis": "26-6276",
+        "nisn": "0118041160",
+        "name": "Jane Evelyn"
+      },
+      {
+        "nis": "26-6277",
+        "nisn": "5213/11718",
+        "name": "Jose Chalisco Asa"
+      },
+      {
+        "nis": "26-6278",
+        "nisn": "0118689896",
+        "name": "Justin Fabian Kastano"
+      },
+      {
+        "nis": "26-6279",
+        "nisn": "0113272108",
+        "name": "Justine Jovian"
+      },
+      {
+        "nis": "26-6280",
+        "nisn": "0114920162",
+        "name": "Kezie Wijaksana Darmono Kasim"
+      },
+      {
+        "nis": "26-6445",
+        "nisn": "0119382078",
+        "name": "Levin Artalico Tao"
+      },
+      {
+        "nis": "26-6281",
+        "nisn": "0117312301",
+        "name": "Margareta Juliana Tanto"
+      },
+      {
+        "nis": "26-6282",
+        "nisn": "0104129133",
+        "name": "Markhesywan Feliks Simanjuntak"
+      },
+      {
+        "nis": "26-6283",
+        "nisn": "0119543000",
+        "name": "Marschilla Peres"
+      },
+      {
+        "nis": "26-6284",
+        "nisn": "0117640393",
+        "name": "Marsya Chatrine"
+      },
+      {
+        "nis": "26-6285",
+        "nisn": "0116337487",
+        "name": "Merrick Darrel Pasaribu"
+      },
+      {
+        "nis": "26-6447",
+        "nisn": "0114709221",
+        "name": "Nathalie Aurelina Simatupang"
+      },
+      {
+        "nis": "26-6286",
+        "nisn": "0118891439",
+        "name": "Nicholas Harry Ciesaputra"
+      },
+      {
+        "nis": "26-6287",
+        "nisn": "0122521512",
+        "name": "Pangeran Febgrishon Afneyah Nenabu"
+      },
+      {
+        "nis": "26-6288",
+        "nisn": "0114032805",
+        "name": "Raymond Folix Airlangga"
+      },
+      {
+        "nis": "26-6289",
+        "nisn": "0119292813",
+        "name": "Revelin Bernardine Wen"
+      },
+      {
+        "nis": "26-6290",
+        "nisn": "0109337754",
+        "name": "Reynaldo Aurelius Aldrick Valiant"
+      },
+      {
+        "nis": "26-6291",
+        "nisn": "0111816521",
+        "name": "Ruth Vanessa Theresia Sihite"
+      },
+      {
+        "nis": "26-6292",
+        "nisn": "0111261177",
+        "name": "Trieoca Scolastika"
+      },
+      {
+        "nis": "26-6293",
+        "nisn": "0112957600",
+        "name": "Victor Hariyanto"
+      },
+      {
+        "nis": "26-6294",
+        "nisn": "0119379506",
+        "name": "Violet Evania Kwok"
+      }
+    ],
+    "X G": [
+      {
+        "nis": "26-6295",
+        "nisn": "30106043.",
+        "name": "Anjela Septyani"
+      },
+      {
+        "nis": "26-6296",
+        "nisn": "0112250414",
+        "name": "Brayden Christ Alvaro"
+      },
+      {
+        "nis": "26-6297",
+        "nisn": "0118089081",
+        "name": "Christabell Joanne Evangeline"
+      },
+      {
+        "nis": "26-6298",
+        "nisn": "NISN-26-6298",
+        "name": "Chrystian Denalo"
+      },
+      {
+        "nis": "26-6299",
+        "nisn": "0106469068",
+        "name": "Clara Stefani Putri"
+      },
+      {
+        "nis": "26-6375",
+        "nisn": "0119885521",
+        "name": "Clavirra Gouwhytney"
+      },
+      {
+        "nis": "26-6300",
+        "nisn": "0115312951",
+        "name": "Denisa Felisia"
+      },
+      {
+        "nis": "26-6301",
+        "nisn": "0101189115",
+        "name": "Derick Sebastian Jong"
+      },
+      {
+        "nis": "26-6302",
+        "nisn": "0106938407",
+        "name": "Devin Valencia"
+      },
+      {
+        "nis": "26-6303",
+        "nisn": "0111931467",
+        "name": "Edina Gracia Romian Simamora"
+      },
+      {
+        "nis": "26-6304",
+        "nisn": "0102722347",
+        "name": "Fadhil Pradipta Riyanto"
+      },
+      {
+        "nis": "26-6448",
+        "nisn": "0115241470",
+        "name": "Farel Juniarto Kurniawan"
+      },
+      {
+        "nis": "26-6305",
+        "nisn": "0113481689",
+        "name": "Fidel Arthur Simatupang"
+      },
+      {
+        "nis": "26-6306",
+        "nisn": "NISN-26-6306",
+        "name": "Gabriel Yohan Alviano"
+      },
+      {
+        "nis": "26-6307",
+        "nisn": "0113411564",
+        "name": "Gavriela Christhea Sastra"
+      },
+      {
+        "nis": "26-6308",
+        "nisn": "0117928609",
+        "name": "Griceilla Octavia Larasati"
+      },
+      {
+        "nis": "26-6309",
+        "nisn": "0104129639",
+        "name": "Hendrik"
+      },
+      {
+        "nis": "26-6310",
+        "nisn": "0113950659",
+        "name": "Jennifer Audrea"
+      },
+      {
+        "nis": "26-6311",
+        "nisn": "0092193328",
+        "name": "Jovan Yo"
+      },
+      {
+        "nis": "26-6312",
+        "nisn": "0106326957",
+        "name": "Kareena Theresia Exaudi Silaen"
+      },
+      {
+        "nis": "26-6450",
+        "nisn": "0115201878",
+        "name": "Keant Tharang"
+      },
+      {
+        "nis": "26-6314",
+        "nisn": "0104878662",
+        "name": "Kristian Noval"
+      },
+      {
+        "nis": "26-6315",
+        "nisn": "0114323711",
+        "name": "Laura Aurelia Wowiling"
+      },
+      {
+        "nis": "26-6316",
+        "nisn": "0119209697",
+        "name": "Lionel Ezekiel"
+      },
+      {
+        "nis": "26-6317",
+        "nisn": "0111776666",
+        "name": "Maria Friscilla"
+      },
+      {
+        "nis": "26-6318",
+        "nisn": "0113472087",
+        "name": "Marsella Virginia Lively"
+      },
+      {
+        "nis": "26-6319",
+        "nisn": "0114769337",
+        "name": "Michael"
+      },
+      {
+        "nis": "26-6320",
+        "nisn": "0118218063",
+        "name": "Michele Eunike Olla"
+      },
+      {
+        "nis": "26-6449",
+        "nisn": "0105273789",
+        "name": "Peni Lestari"
+      },
+      {
+        "nis": "26-6321",
+        "nisn": "0114784266",
+        "name": "Richard Daniel Parhusip"
+      },
+      {
+        "nis": "26-6322",
+        "nisn": "0111112757",
+        "name": "Ricko Cristian"
+      },
+      {
+        "nis": "26-6323",
+        "nisn": "0111367922",
+        "name": "Samuel Christian Condro"
+      },
+      {
+        "nis": "26-6324",
+        "nisn": "0119512456",
+        "name": "Shasya Aurelia Jeflyn"
+      },
+      {
+        "nis": "26-6325",
+        "nisn": "0112540124",
+        "name": "Stefani Aurel"
+      },
+      {
+        "nis": "26-6326",
+        "nisn": "0119578830",
+        "name": "Velica Gloria"
+      },
+      {
+        "nis": "26-6327",
+        "nisn": "0119352306",
+        "name": "Vincent Leonardo"
+      },
+      {
+        "nis": "26-6328",
+        "nisn": "0111885948",
+        "name": "Yesika Ronauli Marpaung"
+      },
+      {
+        "nis": "26-6329",
+        "nisn": "0118210433",
+        "name": "Yiyosa Dealuz Evazida"
+      },
+      {
+        "nis": "26-6330",
+        "nisn": "0114041590",
+        "name": "Zezi Letizia Caroline"
+      }
+    ],
+    "X H": [
+      {
+        "nis": "26-6331",
+        "nisn": "NISN-26-6331",
+        "name": "Agnes Keiko Tambunan"
+      },
+      {
+        "nis": "26-6332",
+        "nisn": "0118917202",
+        "name": "Alexander Tando"
+      },
+      {
+        "nis": "26-6333",
+        "nisn": "0115601670",
+        "name": "Alvin Novello"
+      },
+      {
+        "nis": "26-6334",
+        "nisn": "0117062321",
+        "name": "Angela Claretta Chin"
+      },
+      {
+        "nis": "26-6335",
+        "nisn": "0112616015",
+        "name": "Carissa Natalie Chang"
+      },
+      {
+        "nis": "26-6336",
+        "nisn": "0118236465",
+        "name": "Cathleen Aurora"
+      },
+      {
+        "nis": "26-6337",
+        "nisn": "0116290200",
+        "name": "Charlie Sefianto"
+      },
+      {
+        "nis": "26-6338",
+        "nisn": "1011086703",
+        "name": "Chelsi Vitra Amanda"
+      },
+      {
+        "nis": "26-6339",
+        "nisn": "0114823816",
+        "name": "Chloe Ancilla"
+      },
+      {
+        "nis": "26-6340",
+        "nisn": "0112652256",
+        "name": "Delvin Heryanto"
+      },
+      {
+        "nis": "26-6341",
+        "nisn": "0118181486",
+        "name": "Delwin Nataniel"
+      },
+      {
+        "nis": "26-6342",
+        "nisn": "0116060239",
+        "name": "Earlene Valerie"
+      },
+      {
+        "nis": "26-6343",
+        "nisn": "0118978697",
+        "name": "Farrel Van Vollen"
+      },
+      {
+        "nis": "26-6344",
+        "nisn": "0114047223",
+        "name": "Felicia Benita"
+      },
+      {
+        "nis": "26-6345",
+        "nisn": "0115415683",
+        "name": "Felicia Evelyn"
+      },
+      {
+        "nis": "26-6346",
+        "nisn": "0117983339",
+        "name": "Gerald Davidstar Tambunan"
+      },
+      {
+        "nis": "26-6347",
+        "nisn": "0118580267",
+        "name": "Gilbert Garyson"
+      },
+      {
+        "nis": "26-6348",
+        "nisn": "NISN-26-6348",
+        "name": "Gracelin Guo"
+      },
+      {
+        "nis": "26-6349",
+        "nisn": "0119297151",
+        "name": "Graciella Salim"
+      },
+      {
+        "nis": "26-6350",
+        "nisn": "0112449427",
+        "name": "Honey Victoria"
+      },
+      {
+        "nis": "26-6351",
+        "nisn": "0113183415",
+        "name": "Jane Callista Christabel"
+      },
+      {
+        "nis": "26-6352",
+        "nisn": "0118774277",
+        "name": "Jessica Salim"
+      },
+      {
+        "nis": "26-6354",
+        "nisn": "0118633774",
+        "name": "Kendrick Terrence"
+      },
+      {
+        "nis": "26-6355",
+        "nisn": "0111650005",
+        "name": "Marcelino Alexander Rustan"
+      },
+      {
+        "nis": "26-6356",
+        "nisn": "0114999734",
+        "name": "Michelle Jasmine Tan"
+      },
+      {
+        "nis": "26-6357",
+        "nisn": "0114671342",
+        "name": "Morgan Trya Saputra"
+      },
+      {
+        "nis": "26-6358",
+        "nisn": "0116661580",
+        "name": "Nasya Sintya Dewi"
+      },
+      {
+        "nis": "26-6359",
+        "nisn": "0115641347",
+        "name": "Olivia Lie"
+      },
+      {
+        "nis": "26-6360",
+        "nisn": "0113113212",
+        "name": "Raurensya"
+      },
+      {
+        "nis": "26-6361",
+        "nisn": "0111372488",
+        "name": "Reiva Zara Aiko Butarbutar"
+      },
+      {
+        "nis": "26-6362",
+        "nisn": "0115808311",
+        "name": "Vania Veronica"
+      },
+      {
+        "nis": "26-6363",
+        "nisn": "0106968760",
+        "name": "Vannesa Gracia Halim"
+      },
+      {
+        "nis": "26-6364",
+        "nisn": "0113519114",
+        "name": "Velovecia Tantono"
+      },
+      {
+        "nis": "26-6365",
+        "nisn": "0114028509",
+        "name": "Vito Princexavier"
+      },
+      {
+        "nis": "26-6366",
+        "nisn": "0119896682",
+        "name": "Yon Yon Davidoff"
+      }
+    ],
+    "X I": [
+      {
+        "nis": "26-6367",
+        "nisn": "0114122058",
+        "name": "Angelica Laurencia"
+      },
+      {
+        "nis": "26-6368",
+        "nisn": "0105358642",
+        "name": "Angeliny Frorencia"
+      },
+      {
+        "nis": "26-6369",
+        "nisn": "0113941465",
+        "name": "Avrille Ashley Tan"
+      },
+      {
+        "nis": "26-6371",
+        "nisn": "0119062575",
+        "name": "Cathabell Kineta Sim"
+      },
+      {
+        "nis": "26-6372",
+        "nisn": "0117630480",
+        "name": "Cherise Calista Natania"
+      },
+      {
+        "nis": "26-6373",
+        "nisn": "0118016449",
+        "name": "Clarasia Immanuela Angelin"
+      },
+      {
+        "nis": "26-6374",
+        "nisn": "NISN-26-6374",
+        "name": "Claribel Levinia Song"
+      },
+      {
+        "nis": "26-6376",
+        "nisn": "0113659513",
+        "name": "Devin Marvello Konnery"
+      },
+      {
+        "nis": "26-6377",
+        "nisn": "0113349639",
+        "name": "Ellaine Angela"
+      },
+      {
+        "nis": "26-6378",
+        "nisn": "0112477258",
+        "name": "Evadne Vireneya N'du"
+      },
+      {
+        "nis": "26-6379",
+        "nisn": "0112879777",
+        "name": "Fellin Oktavia"
+      },
+      {
+        "nis": "26-6380",
+        "nisn": "0111894272",
+        "name": "Fherysca Celestin"
+      },
+      {
+        "nis": "26-6381",
+        "nisn": "NISN-26-6381",
+        "name": "Gyo Max Axeline"
+      },
+      {
+        "nis": "26-6382",
+        "nisn": "0117896893",
+        "name": "Indira Natal Manhargo"
+      },
+      {
+        "nis": "26-6383",
+        "nisn": "0115534798",
+        "name": "Ivana Febrinauli Br. Saragih"
+      },
+      {
+        "nis": "26-6384",
+        "nisn": "0114221719",
+        "name": "Jainice Auzora Madeline"
+      },
+      {
+        "nis": "26-6385",
+        "nisn": "0111613982",
+        "name": "Jason Tristan Fabiano"
+      },
+      {
+        "nis": "26-6386",
+        "nisn": "0118773375",
+        "name": "Javier Hernandez"
+      },
+      {
+        "nis": "26-6387",
+        "nisn": "0116300255",
+        "name": "Jeslyn Larissa Stefi Wu"
+      },
+      {
+        "nis": "26-6353",
+        "nisn": "0115006328",
+        "name": "Jesslyn Djurdy Chen"
+      },
+      {
+        "nis": "26-6388",
+        "nisn": "0118699502",
+        "name": "Jolin"
+      },
+      {
+        "nis": "26-6389",
+        "nisn": "0114506873",
+        "name": "Justin Fidellio Ackley"
+      },
+      {
+        "nis": "26-6390",
+        "nisn": "0102276433",
+        "name": "Kelly Jeslynn"
+      },
+      {
+        "nis": "26-6391",
+        "nisn": "0112662449",
+        "name": "Kevin Donovan Elwaren"
+      },
+      {
+        "nis": "26-6392",
+        "nisn": "0111092042",
+        "name": "Marvyn Che"
+      },
+      {
+        "nis": "26-6393",
+        "nisn": "0111151539",
+        "name": "Natalie Angelina"
+      },
+      {
+        "nis": "26-6394",
+        "nisn": "0118297541",
+        "name": "Neilson Osvaldo"
+      },
+      {
+        "nis": "26-6395",
+        "nisn": "0116757618",
+        "name": "Nirvalen Wensley"
+      },
+      {
+        "nis": "26-6396",
+        "nisn": "0108243777",
+        "name": "Phoebe Hillary Chow"
+      },
+      {
+        "nis": "26-6397",
+        "nisn": "0116842443",
+        "name": "Rendy Alejandro Wenes"
+      },
+      {
+        "nis": "26-6398",
+        "nisn": "0112960574",
+        "name": "Richelle"
+      },
+      {
+        "nis": "26-6399",
+        "nisn": "0116191454",
+        "name": "Rieya Vamkam"
+      },
+      {
+        "nis": "26-6400",
+        "nisn": "0112337318",
+        "name": "Vian Eurix Ojong"
+      },
+      {
+        "nis": "26-6401",
+        "nisn": "0112422708",
+        "name": "Viola Septhania Angie"
+      },
+      {
+        "nis": "26-6404",
+        "nisn": "0118531454",
+        "name": "Viona Septhania Angie"
+      },
+      {
+        "nis": "26-6403",
+        "nisn": "NISN-26-6403",
+        "name": "William Gevinson"
+      }
+    ],
+    "X J": [
+      {
+        "nis": "26-6405",
+        "nisn": "0114302816",
+        "name": "Anastasia Charlene Kho"
+      },
+      {
+        "nis": "26-6406",
+        "nisn": "0118493162",
+        "name": "Callista Sanchia"
+      },
+      {
+        "nis": "26-6407",
+        "nisn": "0117569144",
+        "name": "Caren Hiu"
+      },
+      {
+        "nis": "26-6408",
+        "nisn": "0117131071",
+        "name": "Celvinli Amadeus Sopiyanto"
+      },
+      {
+        "nis": "26-6409",
+        "nisn": "0112724057",
+        "name": "Chelsea Viorensia"
+      },
+      {
+        "nis": "26-6410",
+        "nisn": "0117295196",
+        "name": "Christabel Gaby Dameria Pasaribu"
+      },
+      {
+        "nis": "26-6411",
+        "nisn": "3105465198",
+        "name": "Clarins Chester"
+      },
+      {
+        "nis": "26-6412",
+        "nisn": "0113983888",
+        "name": "Darren Jasper"
+      },
+      {
+        "nis": "26-6413",
+        "nisn": "0117086703",
+        "name": "Davin Fernando Leander"
+      },
+      {
+        "nis": "26-6414",
+        "nisn": "0116944446",
+        "name": "Dikko Daniel Tan"
+      },
+      {
+        "nis": "26-6415",
+        "nisn": "0116666075",
+        "name": "Evelyn Chandra"
+      },
+      {
+        "nis": "26-6416",
+        "nisn": "0116531870",
+        "name": "Friska Felicia"
+      },
+      {
+        "nis": "26-6417",
+        "nisn": "0119460288",
+        "name": "Gabriella Marylyn Christy"
+      },
+      {
+        "nis": "26-6418",
+        "nisn": "0114463572",
+        "name": "Gizelline Clio"
+      },
+      {
+        "nis": "26-6419",
+        "nisn": "0126971470",
+        "name": "Grace Natasha"
+      },
+      {
+        "nis": "26-6420",
+        "nisn": "0118993695",
+        "name": "Jaslyn Javiera"
+      },
+      {
+        "nis": "26-6421",
+        "nisn": "0111081734",
+        "name": "Jessica Putri Halim"
+      },
+      {
+        "nis": "26-6422",
+        "nisn": "0112913582",
+        "name": "Jonathan Ng"
+      },
+      {
+        "nis": "26-6423",
+        "nisn": "0101745331",
+        "name": "Juliana"
+      },
+      {
+        "nis": "26-6424",
+        "nisn": "0114245607",
+        "name": "Justyn Giovanny"
+      },
+      {
+        "nis": "26-6425",
+        "nisn": "0119728199",
+        "name": "Kelly Kayata"
+      },
+      {
+        "nis": "26-6426",
+        "nisn": "0119618192",
+        "name": "Kezia Sensihi Damai"
+      },
+      {
+        "nis": "26-6427",
+        "nisn": "0115668897",
+        "name": "Leonaire Erich Flik"
+      },
+      {
+        "nis": "26-6428",
+        "nisn": "0112233740",
+        "name": "Marcello Ichiro Chow"
+      },
+      {
+        "nis": "26-6429",
+        "nisn": "0117567428",
+        "name": "Michealle Lawrensia Mergart"
+      },
+      {
+        "nis": "26-6430",
+        "nisn": "NISN-26-6430",
+        "name": "Nathanael Aurelius Raharja"
+      },
+      {
+        "nis": "26-6431",
+        "nisn": "0116241578",
+        "name": "Qierra Van Wyllim"
+      },
+      {
+        "nis": "26-6432",
+        "nisn": "0112163084",
+        "name": "Raymond Otto Candra"
+      },
+      {
+        "nis": "26-6433",
+        "nisn": "0117029920",
+        "name": "Rebeca Kristiani Aurelia"
+      },
+      {
+        "nis": "26-6434",
+        "nisn": "NISN-26-6434",
+        "name": "Saka Sean"
+      },
+      {
+        "nis": "NIS-XJ-31",
+        "nisn": "NISN-NIS-XJ-31",
+        "name": "Samuel Rajaki Fernando"
+      },
+      {
+        "nis": "26-6436",
+        "nisn": "0117174976",
+        "name": "Stella Felicia Lim"
+      },
+      {
+        "nis": "26-6437",
+        "nisn": "0113707817",
+        "name": "Theona Elegant Bong"
+      },
+      {
+        "nis": "26-6438",
+        "nisn": "0118630846",
+        "name": "Vilensya Grasella"
+      },
+      {
+        "nis": "26-6439",
+        "nisn": "0113691483",
+        "name": "Violencya Grace"
+      },
+      {
+        "nis": "26-6440",
+        "nisn": "0119817136",
+        "name": "Yvonne Catherine Chai"
+      }
+    ],
+    "XI E": [
+      {
+        "nis": "25-5904",
+        "nisn": "0102036278",
+        "name": "Alvin Antorio"
+      },
+      {
+        "nis": "25-5945",
+        "nisn": "0102018948",
+        "name": "Angelie Graciena Olla"
+      },
+      {
+        "nis": "25-5988",
+        "nisn": "0108964239",
+        "name": "Angelique Aprilia Phang"
+      },
+      {
+        "nis": "25-5990",
+        "nisn": "0104319856",
+        "name": "Bertha Kayleena Kristin"
+      },
+      {
+        "nis": "25-5906",
+        "nisn": "0106281429",
+        "name": "Bertrand Elijah Kennedy"
+      },
+      {
+        "nis": "25-5864",
+        "nisn": "0103019870",
+        "name": "Bonny Michael Hotma Pasaribu"
+      },
+      {
+        "nis": "25-5991",
+        "nisn": "0107704623",
+        "name": "Calistha Dora Sortauli Sihombing"
+      },
+      {
+        "nis": "25-5908",
+        "nisn": "0105221826",
+        "name": "Callysta Florencia"
+      },
+      {
+        "nis": "25-5993",
+        "nisn": "0103502022",
+        "name": "Celine Felicita Manalu"
+      },
+      {
+        "nis": "25-5870",
+        "nisn": "0107991530",
+        "name": "Charles Sean Leander"
+      },
+      {
+        "nis": "25-6029",
+        "nisn": "0102981329",
+        "name": "Chelsea Felisha"
+      },
+      {
+        "nis": "25-6030",
+        "nisn": "0109506816",
+        "name": "Cherish Concetta Arabelle"
+      },
+      {
+        "nis": "25-5875",
+        "nisn": "0108450353",
+        "name": "Claudia Meli"
+      },
+      {
+        "nis": "25-6034",
+        "nisn": "0101769770",
+        "name": "Devlyn Kenzie Graziolly"
+      },
+      {
+        "nis": "25-5999",
+        "nisn": "0104948107",
+        "name": "Ellen Christiana"
+      },
+      {
+        "nis": "25-5884",
+        "nisn": "0102387554",
+        "name": "Emmanuel Leandro"
+      },
+      {
+        "nis": "25-6036",
+        "nisn": "0108137515",
+        "name": "Eugenia Ernest Tannesha"
+      },
+      {
+        "nis": "25-5953",
+        "nisn": "0106752790",
+        "name": "Frederico Antonio Logan"
+      },
+      {
+        "nis": "25-6045",
+        "nisn": "0106317335",
+        "name": "Hana Winola"
+      },
+      {
+        "nis": "25-5956",
+        "nisn": "0107300023",
+        "name": "Hansen Leander Kimtheja"
+      },
+      {
+        "nis": "25-5957",
+        "nisn": "0103736025",
+        "name": "Inigo Kennard Junevigo"
+      },
+      {
+        "nis": "25-5958",
+        "nisn": "0107892243",
+        "name": "Ivan Theo Garcia"
+      },
+      {
+        "nis": "25-5961",
+        "nisn": "0105082388",
+        "name": "Jonathan Alvaro Limxavier"
+      },
+      {
+        "nis": "25-6004",
+        "nisn": "0101783753",
+        "name": "Jonathan Weslie"
+      },
+      {
+        "nis": "25-6011",
+        "nisn": "0102690291",
+        "name": "Kyle Robert Thomson"
+      },
+      {
+        "nis": "25-6050",
+        "nisn": "0102440119",
+        "name": "Lauransi Rulif"
+      },
+      {
+        "nis": "25-6013",
+        "nisn": "0103953505",
+        "name": "Lionel Anson Kok"
+      },
+      {
+        "nis": "25-6014",
+        "nisn": "0105346373",
+        "name": "Liuzen Nigres"
+      },
+      {
+        "nis": "25-6053",
+        "nisn": "0108375342",
+        "name": "Louisha Cherrish Wijaya"
+      },
+      {
+        "nis": "25-5964",
+        "nisn": "0109117017",
+        "name": "Michelle Caroline Chen"
+      },
+      {
+        "nis": "25-6059",
+        "nisn": "0101787186",
+        "name": "Nathanael Jericho Geovanni Liu"
+      },
+      {
+        "nis": "25-6021",
+        "nisn": "0103923045",
+        "name": "Nathania Ardelia Yunei"
+      },
+      {
+        "nis": "25-6022",
+        "nisn": "0098672075",
+        "name": "Novelyn Kristanti Anastasia"
+      },
+      {
+        "nis": "25-5969",
+        "nisn": "0104346343",
+        "name": "Regina Clarissa Guitama"
+      },
+      {
+        "nis": "25-5935",
+        "nisn": "0109303571",
+        "name": "Richard Matthew Khouw"
+      },
+      {
+        "nis": "25-6061",
+        "nisn": "0103178556",
+        "name": "Rio Andreas"
+      },
+      {
+        "nis": "25-6063",
+        "nisn": "0106449435",
+        "name": "Samuel Bryant Deivon"
+      },
+      {
+        "nis": "25-5972",
+        "nisn": "0104712477",
+        "name": "Shanessia Elaine Lim"
+      },
+      {
+        "nis": "25-6066",
+        "nisn": "0101572799",
+        "name": "Stevin David Zhao"
+      },
+      {
+        "nis": "25-6068",
+        "nisn": "0108383632",
+        "name": "Tristan Sihar Marsillam Tampubolon"
+      },
+      {
+        "nis": "25-5976",
+        "nisn": "0108381587",
+        "name": "Triyura Yosequin"
+      },
+      {
+        "nis": "25-5977",
+        "nisn": "0106507693",
+        "name": "Vanessa Aurelia"
+      },
+      {
+        "nis": "25-5980",
+        "nisn": "0106528938",
+        "name": "Vessyanes Yelista Anezia"
+      },
+      {
+        "nis": "25-6069",
+        "nisn": "3103703316",
+        "name": "Wilbert Pheng"
+      },
+      {
+        "nis": "25-6026",
+        "nisn": "0106888885",
+        "name": "Yosua Viki Roison"
+      }
+    ],
+    "XI F": [
+      {
+        "nis": "25-5944",
+        "nisn": "0101176760",
+        "name": "Aileen Tricia"
+      },
+      {
+        "nis": "25-5986",
+        "nisn": "0101595580",
+        "name": "Airen Lucretia"
+      },
+      {
+        "nis": "25-5903",
+        "nisn": "0104937808",
+        "name": "Alexis Petrawugo"
+      },
+      {
+        "nis": "25-5989",
+        "nisn": "0093732812",
+        "name": "Aurel Gabriela Yosephine Simangunsong"
+      },
+      {
+        "nis": "25-5905",
+        "nisn": "0108867001",
+        "name": "Benedict Abraham Candra"
+      },
+      {
+        "nis": "25-5865",
+        "nisn": "0109092290",
+        "name": "Bryan Marcelie"
+      },
+      {
+        "nis": "25-5992",
+        "nisn": "0096368869",
+        "name": "Catherine Indah Prasetio"
+      },
+      {
+        "nis": "25-5869",
+        "nisn": "0107338985",
+        "name": "Charles Julyhiu"
+      },
+      {
+        "nis": "25-5946",
+        "nisn": "0115286934",
+        "name": "Charlyne Valencia Kwok"
+      },
+      {
+        "nis": "25-6031",
+        "nisn": "0107412774",
+        "name": "Cheryl Michella"
+      },
+      {
+        "nis": "25-5947",
+        "nisn": "0106346485",
+        "name": "Christan Richie Suhanto"
+      },
+      {
+        "nis": "25-6032",
+        "nisn": "0105498577",
+        "name": "Christian Lionel Lim"
+      },
+      {
+        "nis": "25-5996",
+        "nisn": "0109725468",
+        "name": "Clara Destyne"
+      },
+      {
+        "nis": "25-5997",
+        "nisn": "0108829055",
+        "name": "Darlene Osanna Adriela Gea"
+      },
+      {
+        "nis": "25-5880",
+        "nisn": "0109866300",
+        "name": "Dharma Anand Wijaya"
+      },
+      {
+        "nis": "25-5948",
+        "nisn": "0108461261",
+        "name": "Edward Cleine Xu"
+      },
+      {
+        "nis": "25-5949",
+        "nisn": "0102610448",
+        "name": "Ester Zsezse Audela"
+      },
+      {
+        "nis": "25-5951",
+        "nisn": "0105908374",
+        "name": "Fernando Chin"
+      },
+      {
+        "nis": "25-5955",
+        "nisn": "3105443774",
+        "name": "Given Chandra"
+      },
+      {
+        "nis": "25-6042",
+        "nisn": "0108706037",
+        "name": "Gracia Eileen"
+      },
+      {
+        "nis": "25-6044",
+        "nisn": "0107143589",
+        "name": "Griselda Agnes Erlangga"
+      },
+      {
+        "nis": "25-5959",
+        "nisn": "0108604421",
+        "name": "Jason Nathanael Lie"
+      },
+      {
+        "nis": "25-5960",
+        "nisn": "0105922174",
+        "name": "Jerry Lionel Gervin"
+      },
+      {
+        "nis": "25-6048",
+        "nisn": "0102065351",
+        "name": "Jesslyn Angelica Parinding"
+      },
+      {
+        "nis": "25-6006",
+        "nisn": "0104897612",
+        "name": "Jose Edward Johan Liauw"
+      },
+      {
+        "nis": "25-6009",
+        "nisn": "0108331703",
+        "name": "Justin Frederic Franslie"
+      },
+      {
+        "nis": "25-6012",
+        "nisn": "0104579108",
+        "name": "Leo Wijaya"
+      },
+      {
+        "nis": "25-6051",
+        "nisn": "0107003284",
+        "name": "Letisia"
+      },
+      {
+        "nis": "25-6052",
+        "nisn": "0102424868",
+        "name": "Lionel Sebastian Ng"
+      },
+      {
+        "nis": "25-6015",
+        "nisn": "0103324762",
+        "name": "Louis Fernando"
+      },
+      {
+        "nis": "25-6017",
+        "nisn": "0101657863",
+        "name": "Melvin Elden Tyo"
+      },
+      {
+        "nis": "25-6056",
+        "nisn": "0111117889",
+        "name": "Merry Lim"
+      },
+      {
+        "nis": "25-6057",
+        "nisn": "0109556422",
+        "name": "Michael Valentino Rengkuan"
+      },
+      {
+        "nis": "25-5933",
+        "nisn": "0106739878",
+        "name": "Nicholas Arbie Jonathan"
+      },
+      {
+        "nis": "25-5971",
+        "nisn": "0102271362",
+        "name": "Saurma Cesilia Revalina Simanjuntak"
+      },
+      {
+        "nis": "25-6064",
+        "nisn": "0105975367",
+        "name": "Sergio Hansen"
+      },
+      {
+        "nis": "25-5973",
+        "nisn": "0107292715",
+        "name": "Shecilea Gaw"
+      },
+      {
+        "nis": "25-6065",
+        "nisn": "0109800283",
+        "name": "Stevanes Arshef"
+      },
+      {
+        "nis": "25-6067",
+        "nisn": "0108801808",
+        "name": "Sylvana Gracia Vereesa"
+      },
+      {
+        "nis": "25-6025",
+        "nisn": "0096278980",
+        "name": "Tristan Theo Pratama"
+      },
+      {
+        "nis": "25-5979",
+        "nisn": "0109527297",
+        "name": "Velicia Efelyn"
+      },
+      {
+        "nis": "25-5981",
+        "nisn": "0103360774",
+        "name": "Victoria Quenny Walivin"
+      },
+      {
+        "nis": "25-5940",
+        "nisn": "0107431151",
+        "name": "Violine Aorore"
+      },
+      {
+        "nis": "25-5985",
+        "nisn": "0106911571",
+        "name": "Yonathan Sapta Stevenli"
+      }
+    ],
+    "XI G": [
+      {
+        "nis": "25-5987",
+        "nisn": "0117178042",
+        "name": "Akwira"
+      },
+      {
+        "nis": "25-6028",
+        "nisn": "0106895730",
+        "name": "Aureylia Selvieani"
+      },
+      {
+        "nis": "25-5866",
+        "nisn": "0103200247",
+        "name": "Calista Laurencia"
+      },
+      {
+        "nis": "25-5873",
+        "nisn": "0106695754",
+        "name": "Christopher Jerome"
+      },
+      {
+        "nis": "25-5995",
+        "nisn": "0104540261",
+        "name": "Clara Alverina"
+      },
+      {
+        "nis": "25-5879",
+        "nisn": "0099404985",
+        "name": "Devon Chester"
+      },
+      {
+        "nis": "25-6035",
+        "nisn": "0107012451",
+        "name": "Dominic Aziel Apona"
+      },
+      {
+        "nis": "25-6000",
+        "nisn": "0106813161",
+        "name": "Emmeline Elva Salim"
+      },
+      {
+        "nis": "25-6037",
+        "nisn": "0102390819",
+        "name": "Felice Angelica Chai"
+      },
+      {
+        "nis": "25-5950",
+        "nisn": "0106925563",
+        "name": "Felipe Bernard"
+      },
+      {
+        "nis": "25-5952",
+        "nisn": "0108767913",
+        "name": "Finly Lorence"
+      },
+      {
+        "nis": "25-5886",
+        "nisn": "0102297650",
+        "name": "Fiona Thelendra"
+      },
+      {
+        "nis": "25-6039",
+        "nisn": "0096433004",
+        "name": "Florence Olivia Leora"
+      },
+      {
+        "nis": "25-5954",
+        "nisn": "0118354878",
+        "name": "Giuliano Archiegow"
+      },
+      {
+        "nis": "25-5914",
+        "nisn": "0095880829",
+        "name": "Grace Josephine Chang"
+      },
+      {
+        "nis": "25-5915",
+        "nisn": "0107960999",
+        "name": "Gracella Elychia"
+      },
+      {
+        "nis": "25-5917",
+        "nisn": "0101747700",
+        "name": "Janiece Cathleen Lay"
+      },
+      {
+        "nis": "25-6046",
+        "nisn": "0108701113",
+        "name": "Jasmine Loo"
+      },
+      {
+        "nis": "25-5919",
+        "nisn": "0109435088",
+        "name": "Jocellyn Nathania Layardi"
+      },
+      {
+        "nis": "25-5962",
+        "nisn": "0097450059",
+        "name": "Jonathan Peter"
+      },
+      {
+        "nis": "25-6007",
+        "nisn": "0102617496",
+        "name": "Jovian Thaniel Lim"
+      },
+      {
+        "nis": "25-6049",
+        "nisn": "0104750702",
+        "name": "Juan Pernando Silaen"
+      },
+      {
+        "nis": "25-5922",
+        "nisn": "0101819883",
+        "name": "Lie Lee Fong"
+      },
+      {
+        "nis": "25-6016",
+        "nisn": "0101283688",
+        "name": "Marcel Kimoro Agti"
+      },
+      {
+        "nis": "25-6018",
+        "nisn": "0109886744",
+        "name": "Melysa Angelica"
+      },
+      {
+        "nis": "25-6055",
+        "nisn": "0108234239",
+        "name": "Merry Christy"
+      },
+      {
+        "nis": "25-5925",
+        "nisn": "0103877720",
+        "name": "Michael Kalio Anthoni"
+      },
+      {
+        "nis": "25-6058",
+        "nisn": "0109775367",
+        "name": "Michella Alfiand"
+      },
+      {
+        "nis": "25-6019",
+        "nisn": "3107066071",
+        "name": "Michelle Alicia"
+      },
+      {
+        "nis": "25-5965",
+        "nisn": "0107157782",
+        "name": "Michelle Eleva Halim"
+      },
+      {
+        "nis": "25-5927",
+        "nisn": "0102338372",
+        "name": "Miranda Leonita"
+      },
+      {
+        "nis": "25-5929",
+        "nisn": "0101100059",
+        "name": "Monica Gracia"
+      },
+      {
+        "nis": "25-5966",
+        "nisn": "0106539740",
+        "name": "Monika"
+      },
+      {
+        "nis": "25-6020",
+        "nisn": "0101166693",
+        "name": "Natanael Bavo Gumanti"
+      },
+      {
+        "nis": "25-5974",
+        "nisn": "0101088321",
+        "name": "Theola Christy"
+      },
+      {
+        "nis": "25-5975",
+        "nisn": "0093911431",
+        "name": "Tri Vania Lamtiur Sirait"
+      },
+      {
+        "nis": "25-5938",
+        "nisn": "0101226160",
+        "name": "Vanessa Calysta"
+      },
+      {
+        "nis": "25-5978",
+        "nisn": "0105294292",
+        "name": "Vanessa Melisya Tambunan"
+      },
+      {
+        "nis": "25-5982",
+        "nisn": "0107471030",
+        "name": "Viny Tannisia"
+      },
+      {
+        "nis": "25-5983",
+        "nisn": "0109033438",
+        "name": "Violet Willys"
+      },
+      {
+        "nis": "25-5984",
+        "nisn": "0104680345",
+        "name": "Virginia"
+      },
+      {
+        "nis": "25-5943",
+        "nisn": "0107031452",
+        "name": "Yoori Emerlyn Faisal"
+      },
+      {
+        "nis": "25-6027",
+        "nisn": "0109284279",
+        "name": "Zebedia Ivander Ranto Tampubolon"
+      }
+    ],
+    "XI H": [
+      {
+        "nis": "25-5902",
+        "nisn": "0104030687",
+        "name": "Aditya Arzika Ginting"
+      },
+      {
+        "nis": "25-5861",
+        "nisn": "0101300283",
+        "name": "Albert Samuel Prawira Harianja"
+      },
+      {
+        "nis": "25-5907",
+        "nisn": "0107432293",
+        "name": "Bryan Lexa Tio"
+      },
+      {
+        "nis": "25-5868",
+        "nisn": "0101862695",
+        "name": "Celine Anneliese Thamson"
+      },
+      {
+        "nis": "25-5871",
+        "nisn": "0108326093",
+        "name": "Chenerd Liando"
+      },
+      {
+        "nis": "25-5874",
+        "nisn": "0109269223",
+        "name": "Cinieryl Praise Solle"
+      },
+      {
+        "nis": "25-6033",
+        "nisn": "0106006116",
+        "name": "Cristian Panne Banarta"
+      },
+      {
+        "nis": "25-5876",
+        "nisn": "0101138230",
+        "name": "Denzel Valenzio"
+      },
+      {
+        "nis": "25-5878",
+        "nisn": "0094017590",
+        "name": "Devan Chester"
+      },
+      {
+        "nis": "25-5883",
+        "nisn": "0106850856",
+        "name": "Eillen Aurelia Therose"
+      },
+      {
+        "nis": "25-5909",
+        "nisn": "0098382252",
+        "name": "Enzo Jovan Jonathan"
+      },
+      {
+        "nis": "25-5912",
+        "nisn": "0105159164",
+        "name": "Felice Fiona Fedora"
+      },
+      {
+        "nis": "25-5885",
+        "nisn": "0101274561",
+        "name": "Felita Margo"
+      },
+      {
+        "nis": "25-6038",
+        "nisn": "0108512590",
+        "name": "Fiorenza Taleo Evangeline"
+      },
+      {
+        "nis": "25-5887",
+        "nisn": "0101020731",
+        "name": "Florencia Fernando"
+      },
+      {
+        "nis": "25-6040",
+        "nisn": "0108196843",
+        "name": "Gabriela Liona"
+      },
+      {
+        "nis": "25-6041",
+        "nisn": "0105493278",
+        "name": "Giani Felicia Carren"
+      },
+      {
+        "nis": "25-5913",
+        "nisn": "0101694857",
+        "name": "Gloria Anamari Havi"
+      },
+      {
+        "nis": "25-6043",
+        "nisn": "0107929375",
+        "name": "Grazielle Allison Condro"
+      },
+      {
+        "nis": "25-5916",
+        "nisn": "0101445502",
+        "name": "Ivana Clearesta Sung"
+      },
+      {
+        "nis": "25-5892",
+        "nisn": "0105887085",
+        "name": "Jehezkiel Christo Kurniawan"
+      },
+      {
+        "nis": "25-6047",
+        "nisn": "0109803706",
+        "name": "Jessica Permata Sitorus"
+      },
+      {
+        "nis": "25-6005",
+        "nisn": "0109256888",
+        "name": "Jordan Vibiyanto Liau"
+      },
+      {
+        "nis": "25-6008",
+        "nisn": "0106709758",
+        "name": "Juan Maximillian"
+      },
+      {
+        "nis": "25-5920",
+        "nisn": "0105960208",
+        "name": "Keyla Alfariesta Riyanthi"
+      },
+      {
+        "nis": "25-5923",
+        "nisn": "0105074528",
+        "name": "Lionel Christoffer Owen"
+      },
+      {
+        "nis": "25-5963",
+        "nisn": "0104672754",
+        "name": "Lionel Nathan Niel"
+      },
+      {
+        "nis": "25-5896",
+        "nisn": "0108593640",
+        "name": "Lionnel Fernando"
+      },
+      {
+        "nis": "25-5897",
+        "nisn": "0109275125",
+        "name": "Marvell Yang"
+      },
+      {
+        "nis": "25-6054",
+        "nisn": "0094323099",
+        "name": "Melsie"
+      },
+      {
+        "nis": "25-5926",
+        "nisn": "0095562687",
+        "name": "Michael Welsen Danielo"
+      },
+      {
+        "nis": "25-5928",
+        "nisn": "0104489044",
+        "name": "Mone Rebecca"
+      },
+      {
+        "nis": "25-5930",
+        "nisn": "0108881817",
+        "name": "Natally"
+      },
+      {
+        "nis": "25-5967",
+        "nisn": "0095785793",
+        "name": "Natasya Theofani Girsang"
+      },
+      {
+        "nis": "25-5932",
+        "nisn": "0105631397",
+        "name": "Nelson Kwok"
+      },
+      {
+        "nis": "25-6023",
+        "nisn": "0108360510",
+        "name": "Rapha Zio Filipino"
+      },
+      {
+        "nis": "25-5936",
+        "nisn": "0109018023",
+        "name": "Richelle Chester"
+      },
+      {
+        "nis": "25-5899",
+        "nisn": "0093136067",
+        "name": "Sheyla Salim"
+      },
+      {
+        "nis": "25-6024",
+        "nisn": "0108001304",
+        "name": "Stacy Zittania"
+      },
+      {
+        "nis": "25-5900",
+        "nisn": "0102067540",
+        "name": "Venic Celicia"
+      },
+      {
+        "nis": "25-5939",
+        "nisn": "0107060900",
+        "name": "Vina Veronica"
+      },
+      {
+        "nis": "25-5941",
+        "nisn": "0105742115",
+        "name": "Warren Stanly"
+      }
+    ],
+    "XI I": [
+      {
+        "nis": "25-5860",
+        "nisn": "0107926931",
+        "name": "Adelia Noptarika"
+      },
+      {
+        "nis": "25-5862",
+        "nisn": "0102421043",
+        "name": "Angellina Christella"
+      },
+      {
+        "nis": "25-5863",
+        "nisn": "0104297362",
+        "name": "Ardelia Lim"
+      },
+      {
+        "nis": "25-5867",
+        "nisn": "0107725308",
+        "name": "Candra Kurniawan"
+      },
+      {
+        "nis": "25-6218",
+        "nisn": "0084275221",
+        "name": "Cheryn Gabriela"
+      },
+      {
+        "nis": "25-5994",
+        "nisn": "0111899952",
+        "name": "Cindy Caroline"
+      },
+      {
+        "nis": "25-5877",
+        "nisn": "0108917959",
+        "name": "Derren Aleandro Lim"
+      },
+      {
+        "nis": "25-5881",
+        "nisn": "0097614813",
+        "name": "Diego Perroti Lay"
+      },
+      {
+        "nis": "25-5882",
+        "nisn": "0102244757",
+        "name": "Edelwies Catalina"
+      },
+      {
+        "nis": "25-6001",
+        "nisn": "0093619791",
+        "name": "Erinne Joyce Chriselia"
+      },
+      {
+        "nis": "25-6002",
+        "nisn": "0103981122",
+        "name": "Erna Novianti"
+      },
+      {
+        "nis": "25-5910",
+        "nisn": "0107474527",
+        "name": "Evelyn Christin"
+      },
+      {
+        "nis": "25-5911",
+        "nisn": "0107971319",
+        "name": "Federico"
+      },
+      {
+        "nis": "25-5888",
+        "nisn": "0108985234",
+        "name": "Fris Aqwila Margareth Purba"
+      },
+      {
+        "nis": "25-5889",
+        "nisn": "0103262544",
+        "name": "Ganezhya Princethania"
+      },
+      {
+        "nis": "25-5891",
+        "nisn": "0108454716",
+        "name": "Gloria Natalie Managohbae"
+      },
+      {
+        "nis": "25-6003",
+        "nisn": "0104137056",
+        "name": "Hikary Joanitha Kwee"
+      },
+      {
+        "nis": "25-5918",
+        "nisn": "0091117065",
+        "name": "Jason Orlando"
+      },
+      {
+        "nis": "25-5893",
+        "nisn": "0106813205",
+        "name": "Jonathan Agung Pratama"
+      },
+      {
+        "nis": "25-6010",
+        "nisn": "0097759949",
+        "name": "Ketrin Jeny Natasia"
+      },
+      {
+        "nis": "25-5921",
+        "nisn": "0111515995",
+        "name": "Keysha Xaviera Fidela"
+      },
+      {
+        "nis": "25-6219",
+        "nisn": "0108029585",
+        "name": "Khayra Azzahwa"
+      },
+      {
+        "nis": "25-5894",
+        "nisn": "0094717481",
+        "name": "Kristia Jessa Panyanget"
+      },
+      {
+        "nis": "25-5895",
+        "nisn": "0106932509",
+        "name": "Kurniawan Saputra"
+      },
+      {
+        "nis": "25-6220",
+        "nisn": "0119440790",
+        "name": "Lionel Feroz"
+      },
+      {
+        "nis": "25-5924",
+        "nisn": "0109518466",
+        "name": "Mary Ann Gracia Christine"
+      },
+      {
+        "nis": "25-5898",
+        "nisn": "0109017311",
+        "name": "Michael Charlos"
+      },
+      {
+        "nis": "25-6221",
+        "nisn": "0109017311B",
+        "name": "Miguel Clovis L"
+      },
+      {
+        "nis": "25-5931",
+        "nisn": "0101529674",
+        "name": "Nathania Calista"
+      },
+      {
+        "nis": "25-5968",
+        "nisn": "0104978731",
+        "name": "Nazareta Glisten"
+      },
+      {
+        "nis": "25-6060",
+        "nisn": "0103742642",
+        "name": "Ravfael Putratama"
+      },
+      {
+        "nis": "25-5934",
+        "nisn": "0103110068",
+        "name": "Rebecca Putricia Manik"
+      },
+      {
+        "nis": "25-5970",
+        "nisn": "0104118540",
+        "name": "Richelle Vyvyan"
+      },
+      {
+        "nis": "25-6062",
+        "nisn": "0105012939",
+        "name": "Ritzh Theodore Lawrence"
+      },
+      {
+        "nis": "25-5872",
+        "nisn": "0096947868",
+        "name": "RR. Cheryll Girry Narenswari"
+      },
+      {
+        "nis": "25-5937",
+        "nisn": "0092499381",
+        "name": "Sharon Louis"
+      },
+      {
+        "nis": "25-5901",
+        "nisn": "0091027102",
+        "name": "Virlyana Alexandra Lede"
+      },
+      {
+        "nis": "25-5942",
+        "nisn": "0117818718",
+        "name": "Willy Wijaya"
+      }
+    ],
+    "XII E": [
+      {
+        "nis": "24-5598",
+        "nisn": "0091776431",
+        "name": "Alvin Jonathan"
+      },
+      {
+        "nis": "24-5558",
+        "nisn": "0098239555",
+        "name": "Andrean Januarius"
+      },
+      {
+        "nis": "24-5519",
+        "nisn": "0091650931",
+        "name": "Aurellia Anabela Elvaretta"
+      },
+      {
+        "nis": "24-5520",
+        "nisn": "0096809772",
+        "name": "Calista Maribell"
+      },
+      {
+        "nis": "24-5521",
+        "nisn": "0097115518",
+        "name": "Cherish Crystalia Lim"
+      },
+      {
+        "nis": "24-5522",
+        "nisn": "0092997041",
+        "name": "Cheryl Wilma Nathania Sumolang"
+      },
+      {
+        "nis": "24-5523",
+        "nisn": "0099423852",
+        "name": "Chesya Altari Nissi"
+      },
+      {
+        "nis": "24-5524",
+        "nisn": "0095263459",
+        "name": "Chrestella Anastasya"
+      },
+      {
+        "nis": "24-5648",
+        "nisn": "0099905148",
+        "name": "Chryssa Thaniel Hutagalung"
+      },
+      {
+        "nis": "24-5653",
+        "nisn": "0092541805",
+        "name": "Delfino Ryan Supriady"
+      },
+      {
+        "nis": "24-5568",
+        "nisn": "0093712287",
+        "name": "Dello Fundio Sou"
+      },
+      {
+        "nis": "24-5528",
+        "nisn": "0091200751",
+        "name": "Dickson Geraldo"
+      },
+      {
+        "nis": "24-5654",
+        "nisn": "0097825537",
+        "name": "Dustin Julian Candra"
+      },
+      {
+        "nis": "24-5530",
+        "nisn": "0091622739",
+        "name": "Elesia Virginia"
+      },
+      {
+        "nis": "24-5571",
+        "nisn": "0092909422",
+        "name": "Ernest Evan Enrico"
+      },
+      {
+        "nis": "24-5575",
+        "nisn": "0099511901",
+        "name": "Grace Evangeline Limas"
+      },
+      {
+        "nis": "24-5664",
+        "nisn": "0092960131",
+        "name": "Jesslyn Fredelina"
+      },
+      {
+        "nis": "24-5541",
+        "nisn": "0096694882",
+        "name": "Julio Janeiro Jetson"
+      },
+      {
+        "nis": "24-5619",
+        "nisn": "0097684341",
+        "name": "Key Honey Sianturi"
+      },
+      {
+        "nis": "24-5542",
+        "nisn": "0092173730",
+        "name": "Khatmiel"
+      },
+      {
+        "nis": "24-5702",
+        "nisn": "0094150479",
+        "name": "Leticia Graciana Isabel"
+      },
+      {
+        "nis": "24-5667",
+        "nisn": "0096555077",
+        "name": "Livia Phylicia Halim"
+      },
+      {
+        "nis": "24-5580",
+        "nisn": "0096548651",
+        "name": "Marcella Terrence"
+      },
+      {
+        "nis": "24-5624",
+        "nisn": "0092515863",
+        "name": "Meigy Monica"
+      },
+      {
+        "nis": "24-5543",
+        "nisn": "0095249901",
+        "name": "Michael Anderson"
+      },
+      {
+        "nis": "24-5545",
+        "nisn": "0093809002",
+        "name": "Nadia Febriyanti"
+      },
+      {
+        "nis": "24-5546",
+        "nisn": "0096447280",
+        "name": "Naomi Louisa Panggabean"
+      },
+      {
+        "nis": "24-5585",
+        "nisn": "0093358206",
+        "name": "Rendy Hermawan"
+      },
+      {
+        "nis": "24-5548",
+        "nisn": "0096045699",
+        "name": "Reynard Willson Fisch"
+      },
+      {
+        "nis": "24-5549",
+        "nisn": "0098325878",
+        "name": "Rhema Abigail Serena Manuela Tampubolon"
+      },
+      {
+        "nis": "24-5671",
+        "nisn": "0095663103",
+        "name": "Richard Frederic Halim"
+      },
+      {
+        "nis": "24-5718",
+        "nisn": "0095488761",
+        "name": "Ricky Andrew Tantiyono"
+      },
+      {
+        "nis": "24-5672",
+        "nisn": "0085574433",
+        "name": "Risky Irdi Wijaya"
+      },
+      {
+        "nis": "24-5551",
+        "nisn": "0098973659",
+        "name": "Roman Wilbert Aprilianto"
+      },
+      {
+        "nis": "24-5673",
+        "nisn": "0094288106",
+        "name": "Sharleen Joanna"
+      },
+      {
+        "nis": "24-5587",
+        "nisn": "0092908490",
+        "name": "Stevanie Charlie"
+      },
+      {
+        "nis": "24-5552",
+        "nisn": "0097302461",
+        "name": "Tristan Christ"
+      },
+      {
+        "nis": "24-5591",
+        "nisn": "0094435063",
+        "name": "Vanessa Layra"
+      },
+      {
+        "nis": "24-5594",
+        "nisn": "0096505939",
+        "name": "Veronica Felicia"
+      },
+      {
+        "nis": "24-5635",
+        "nisn": "0094899765",
+        "name": "Virginia Evellin"
+      },
+      {
+        "nis": "24-5595",
+        "nisn": "0098880319",
+        "name": "Wilson Candra"
+      },
+      {
+        "nis": "24-5596",
+        "nisn": "0091272672",
+        "name": "Yesprilya Orsula Anggela"
+      }
+    ],
+    "XII F": [
+      {
+        "nis": "24-5516",
+        "nisn": "0096177537",
+        "name": "Aditya Ananta Tarigan"
+      },
+      {
+        "nis": "24-5557",
+        "nisn": "0095800036",
+        "name": "Alfian Fanuel"
+      },
+      {
+        "nis": "24-5600",
+        "nisn": "0096831683",
+        "name": "Aprilin Sava"
+      },
+      {
+        "nis": "24-5642",
+        "nisn": "0098871947",
+        "name": "Auryn Vanastasya Wijaya"
+      },
+      {
+        "nis": "24-5682",
+        "nisn": "0092139619",
+        "name": "Calvin Frederick Damanik"
+      },
+      {
+        "nis": "24-5646",
+        "nisn": "0098017170",
+        "name": "Chrestotes Agathosune Sirait"
+      },
+      {
+        "nis": "24-5647",
+        "nisn": "0095928590",
+        "name": "Christian Connery"
+      },
+      {
+        "nis": "24-5525",
+        "nisn": "0097703562",
+        "name": "Cindy Claresta"
+      },
+      {
+        "nis": "24-5526",
+        "nisn": "0094585188",
+        "name": "Danella Livia"
+      },
+      {
+        "nis": "24-5567",
+        "nisn": "0094370457",
+        "name": "Davien Owen Poulxio"
+      },
+      {
+        "nis": "24-5686",
+        "nisn": "0101714480",
+        "name": "Davinson Lionel Cesar"
+      },
+      {
+        "nis": "24-5569",
+        "nisn": "0097406572",
+        "name": "Delvio Dominic"
+      },
+      {
+        "nis": "24-5687",
+        "nisn": "0093314355",
+        "name": "Denilson Hartanto"
+      },
+      {
+        "nis": "24-5605",
+        "nisn": "0089413263",
+        "name": "Dyfan Kendrew Ng"
+      },
+      {
+        "nis": "24-5655",
+        "nisn": "0099399407",
+        "name": "Edbert Justine"
+      },
+      {
+        "nis": "24-5531",
+        "nisn": "0089705272",
+        "name": "Eliana Oktavia"
+      },
+      {
+        "nis": "24-5609",
+        "nisn": "0094183249",
+        "name": "Faustine Brenda Quintessa"
+      },
+      {
+        "nis": "24-5572",
+        "nisn": "0092700993",
+        "name": "Ferli Zweta Avani"
+      },
+      {
+        "nis": "24-5660",
+        "nisn": "0099028138",
+        "name": "Frydo Agustian Sidi"
+      },
+      {
+        "nis": "24-5613",
+        "nisn": "0095605005",
+        "name": "Graceya Putri Indira Barus"
+      },
+      {
+        "nis": "24-5537",
+        "nisn": "0096198572",
+        "name": "Gradila Anugrahati Wijaya"
+      },
+      {
+        "nis": "24-5538",
+        "nisn": "0092727230",
+        "name": "Jelina Valeri Laura Togatorop"
+      },
+      {
+        "nis": "24-5695",
+        "nisn": "0094540875",
+        "name": "Jeremy Manuel. S"
+      },
+      {
+        "nis": "24-5578",
+        "nisn": "0091174766",
+        "name": "Jonathan Devon Silitonga"
+      },
+      {
+        "nis": "24-5618",
+        "nisn": "0097346715",
+        "name": "Jovelyn Jonatan"
+      },
+      {
+        "nis": "24-5723",
+        "nisn": "0086709647",
+        "name": "Keisya Ruthnada Olivia"
+      },
+      {
+        "nis": "24-5704",
+        "nisn": "0093278983",
+        "name": "Marcelino Tampak Ginting"
+      },
+      {
+        "nis": "24-5623",
+        "nisn": "0096803705",
+        "name": "Maria Naya Carramia"
+      },
+      {
+        "nis": "24-5544",
+        "nisn": "0095800524",
+        "name": "Michelle Gabriella Ashlay"
+      },
+      {
+        "nis": "24-5625",
+        "nisn": "0099642702",
+        "name": "Miguel Ivanofe"
+      },
+      {
+        "nis": "24-5583",
+        "nisn": "0095596964",
+        "name": "Neshia Calista"
+      },
+      {
+        "nis": "24-5584",
+        "nisn": "0088047373",
+        "name": "Rainer Evorius Marpaung"
+      },
+      {
+        "nis": "24-5631",
+        "nisn": "0098531032",
+        "name": "Richelle Laydrian"
+      },
+      {
+        "nis": "24-5711",
+        "nisn": "0091621759",
+        "name": "Rivaldo Windy Apriliandi"
+      },
+      {
+        "nis": "24-6074",
+        "nisn": "0091865763",
+        "name": "Sherwin Keanu Shan"
+      },
+      {
+        "nis": "24-5712",
+        "nisn": "0096114262",
+        "name": "Simon Andri Linar Marbun"
+      },
+      {
+        "nis": "24-5717",
+        "nisn": "0094814069",
+        "name": "Sultan Hasudungan"
+      },
+      {
+        "nis": "24-5674",
+        "nisn": "0088219412",
+        "name": "Toty. AR"
+      },
+      {
+        "nis": "24-5633",
+        "nisn": "0091071313",
+        "name": "Tristan Sebastian Chilwin"
+      },
+      {
+        "nis": "24-5676",
+        "nisn": "0099998040",
+        "name": "Yesa"
+      },
+      {
+        "nis": "24-5636",
+        "nisn": "0097455778",
+        "name": "Yolanda Valerie"
+      },
+      {
+        "nis": "24-5716",
+        "nisn": "0094769927",
+        "name": "Zefanya Agradia Tarigan"
+      }
+    ],
+    "XII G": [
+      {
+        "nis": "24-5640",
+        "nisn": "0098746649",
+        "name": "Anggellia"
+      },
+      {
+        "nis": "24-5679",
+        "nisn": "0098299323",
+        "name": "Areta Caroline Natanyawai"
+      },
+      {
+        "nis": "24-5641",
+        "nisn": "0094543309",
+        "name": "Aurelie Lisette Maria"
+      },
+      {
+        "nis": "24-5680",
+        "nisn": "0097624667",
+        "name": "Aurellia Calvina Jesslyn"
+      },
+      {
+        "nis": "24-5643",
+        "nisn": "0092167394",
+        "name": "Barethi Parora"
+      },
+      {
+        "nis": "24-5561",
+        "nisn": "0041720950",
+        "name": "Calista Cassandra"
+      },
+      {
+        "nis": "24-5683",
+        "nisn": "0099752623",
+        "name": "Chalista Dicherisa"
+      },
+      {
+        "nis": "24-5564",
+        "nisn": "0101833985",
+        "name": "Chealsea Joselyn"
+      },
+      {
+        "nis": "24-5645",
+        "nisn": "0093340578",
+        "name": "Cheryn Thaniela Mulya"
+      },
+      {
+        "nis": "24-5649",
+        "nisn": "0095963205",
+        "name": "Clara"
+      },
+      {
+        "nis": "24-5685",
+        "nisn": "0093680366",
+        "name": "Cynthia Maraville"
+      },
+      {
+        "nis": "24-5650",
+        "nisn": "0087117157",
+        "name": "Daniel Darren"
+      },
+      {
+        "nis": "24-5652",
+        "nisn": "0094932828",
+        "name": "Dea Marin"
+      },
+      {
+        "nis": "24-5606",
+        "nisn": "0095763570",
+        "name": "Dyowen Jelvincent"
+      },
+      {
+        "nis": "24-5658",
+        "nisn": "0099170538",
+        "name": "Emmanuella Ruth Setiawan"
+      },
+      {
+        "nis": "24-5690",
+        "nisn": "0087580837",
+        "name": "Eva Evelyna"
+      },
+      {
+        "nis": "24-5691",
+        "nisn": "0081272005",
+        "name": "Evelny Frorensia"
+      },
+      {
+        "nis": "24-5534",
+        "nisn": "0093277286",
+        "name": "Filbert Maximilian Davida"
+      },
+      {
+        "nis": "24-5610",
+        "nisn": "0091225440",
+        "name": "Fransius Febrilo"
+      },
+      {
+        "nis": "24-5611",
+        "nisn": "0097004405",
+        "name": "Gabriella Danic Belda Utami"
+      },
+      {
+        "nis": "24-5573",
+        "nisn": "0091716973",
+        "name": "Gianny Agatha Josiaho"
+      },
+      {
+        "nis": "24-5612",
+        "nisn": "0098952125",
+        "name": "Gisella Adeline"
+      },
+      {
+        "nis": "24-5535",
+        "nisn": "0093474646",
+        "name": "Gisella Aiko Felyxia"
+      },
+      {
+        "nis": "24-5576",
+        "nisn": "0098455661",
+        "name": "Grasshella Cecilia"
+      },
+      {
+        "nis": "24-5693",
+        "nisn": "0093833402",
+        "name": "Gressya Gissel Via"
+      },
+      {
+        "nis": "24-5697",
+        "nisn": "0099252993",
+        "name": "Jessica Florencia"
+      },
+      {
+        "nis": "24-5615",
+        "nisn": "0097400582",
+        "name": "Jesslyn Natanael Amany"
+      },
+      {
+        "nis": "24-5617",
+        "nisn": "0095988379",
+        "name": "Jodyco Trio Cesario"
+      },
+      {
+        "nis": "24-5700",
+        "nisn": "0084765303",
+        "name": "Kallista Nathania"
+      },
+      {
+        "nis": "24-5620",
+        "nisn": "0084023595",
+        "name": "Leovander Mok"
+      },
+      {
+        "nis": "24-5621",
+        "nisn": "0097640551",
+        "name": "Liliana"
+      },
+      {
+        "nis": "24-5622",
+        "nisn": "0087692752",
+        "name": "Louise Juanita"
+      },
+      {
+        "nis": "24-5582",
+        "nisn": "0095999203",
+        "name": "Michelle Yuslim"
+      },
+      {
+        "nis": "24-5626",
+        "nisn": "0099977429",
+        "name": "Nathania Michaela"
+      },
+      {
+        "nis": "24-5628",
+        "nisn": "0096471470",
+        "name": "Olivia Fransisca"
+      },
+      {
+        "nis": "24-5630",
+        "nisn": "0091868826",
+        "name": "Reynard Christian Samuel"
+      },
+      {
+        "nis": "24-5713",
+        "nisn": "0082238437",
+        "name": "Valencia Tjandera"
+      },
+      {
+        "nis": "24-5590",
+        "nisn": "0091699486",
+        "name": "Valleri Harvincy Kusuma"
+      },
+      {
+        "nis": "24-5675",
+        "nisn": "0095150729",
+        "name": "Vania Angelica"
+      },
+      {
+        "nis": "24-5714",
+        "nisn": "0092867002",
+        "name": "Vincent Owen"
+      },
+      {
+        "nis": "24-5555",
+        "nisn": "0094419460",
+        "name": "Virence, Jo"
+      },
+      {
+        "nis": "24-5597",
+        "nisn": "0098544041",
+        "name": "Yumiko Yang"
+      }
+    ],
+    "XII H": [
+      {
+        "nis": "24-5677",
+        "nisn": "0094342365",
+        "name": "Aileen Astrella Halim"
+      },
+      {
+        "nis": "24-5678",
+        "nisn": "0096498330",
+        "name": "Alviano Christian Steven Son"
+      },
+      {
+        "nis": "24-5638",
+        "nisn": "0098828920",
+        "name": "Alvin"
+      },
+      {
+        "nis": "24-5517",
+        "nisn": "0098146393",
+        "name": "Andrew Xavier Vito Chin"
+      },
+      {
+        "nis": "24-5518",
+        "nisn": "0099840193",
+        "name": "Angela Ismisardhupuli Tuahraya Lasajure"
+      },
+      {
+        "nis": "24-5559",
+        "nisn": "0099778667",
+        "name": "Astrella Beatrice Sendana"
+      },
+      {
+        "nis": "24-5681",
+        "nisn": "0098438014",
+        "name": "Auryn Nixie"
+      },
+      {
+        "nis": "24-5560",
+        "nisn": "0083562223",
+        "name": "Belinda Natasya"
+      },
+      {
+        "nis": "24-5563",
+        "nisn": "0083314458",
+        "name": "Celly Angeli Jamana"
+      },
+      {
+        "nis": "24-5603",
+        "nisn": "0087643148",
+        "name": "Christian Immanuel"
+      },
+      {
+        "nis": "24-5566",
+        "nisn": "0091851671",
+        "name": "Clarisa Fiona Wijaya"
+      },
+      {
+        "nis": "24-5651",
+        "nisn": "0096277542",
+        "name": "Daviana Evelyn"
+      },
+      {
+        "nis": "24-5604",
+        "nisn": "0095102994",
+        "name": "Derrent Alvino Dinata"
+      },
+      {
+        "nis": "24-5527",
+        "nisn": "0092303355",
+        "name": "Devin Orlando"
+      },
+      {
+        "nis": "24-5529",
+        "nisn": "0087925045",
+        "name": "Edwin Willyanto"
+      },
+      {
+        "nis": "24-5688",
+        "nisn": "0096270756",
+        "name": "Elgiva Leana"
+      },
+      {
+        "nis": "24-5656",
+        "nisn": "0097877336",
+        "name": "Elia Gilbert Nathaniel Simamora"
+      },
+      {
+        "nis": "24-5533",
+        "nisn": "0087485089",
+        "name": "Erwin Willyanto"
+      },
+      {
+        "nis": "24-5608",
+        "nisn": "0099925070",
+        "name": "Ezra Gloryo Siregar"
+      },
+      {
+        "nis": "24-5574",
+        "nisn": "0087192756",
+        "name": "Gilbert Tri Sanjaya"
+      },
+      {
+        "nis": "24-5536",
+        "nisn": "0081471113",
+        "name": "Gracia Annalyze"
+      },
+      {
+        "nis": "24-5614",
+        "nisn": "0093532535",
+        "name": "Henry Jason Liu"
+      },
+      {
+        "nis": "24-5859",
+        "nisn": "0092943535",
+        "name": "Hugo Tristan Thendean"
+      },
+      {
+        "nis": "24-5661",
+        "nisn": "0099655122",
+        "name": "Hyunki Hartantio"
+      },
+      {
+        "nis": "24-5694",
+        "nisn": "0095682626",
+        "name": "Indra"
+      },
+      {
+        "nis": "24-5539",
+        "nisn": "0096661827",
+        "name": "Jesica Aulya Ningrum"
+      },
+      {
+        "nis": "24-5696",
+        "nisn": "0096400703",
+        "name": "Jesseline Putri Halim"
+      },
+      {
+        "nis": "24-5616",
+        "nisn": "0094640561",
+        "name": "Jhumae Thenolia"
+      },
+      {
+        "nis": "24-5701",
+        "nisn": "0094816884",
+        "name": "Katherine Putri Feria"
+      },
+      {
+        "nis": "24-5703",
+        "nisn": "0093705373",
+        "name": "Malvin Lawrence"
+      },
+      {
+        "nis": "24-5705",
+        "nisn": "0095744884",
+        "name": "Melvy Che"
+      },
+      {
+        "nis": "24-5706",
+        "nisn": "0107222180",
+        "name": "Nadya Cherryl Florenta"
+      },
+      {
+        "nis": "24-5547",
+        "nisn": "0099231383",
+        "name": "Nicole Maylene"
+      },
+      {
+        "nis": "24-5669",
+        "nisn": "0098656586",
+        "name": "Nikolas Arya Wijaya"
+      },
+      {
+        "nis": "24-5550",
+        "nisn": "0092612628",
+        "name": "Richard Oliver Liu"
+      },
+      {
+        "nis": "24-5588",
+        "nisn": "0094335121",
+        "name": "Theresia Simanjuntak"
+      },
+      {
+        "nis": "24-5589",
+        "nisn": "6041/00911",
+        "name": "Valencia"
+      },
+      {
+        "nis": "24-5553",
+        "nisn": "0089353290",
+        "name": "Velixca Oktobery"
+      },
+      {
+        "nis": "24-5554",
+        "nisn": "0094451934",
+        "name": "Vesia Ariesa"
+      },
+      {
+        "nis": "24-5715",
+        "nisn": "0095588268",
+        "name": "Vinny Electra"
+      },
+      {
+        "nis": "24-5556",
+        "nisn": "0088591676",
+        "name": "Wisely Eric Nathen"
+      }
+    ],
+    "XII I": [
+      {
+        "nis": "24-5639",
+        "nisn": "0087103009",
+        "name": "Amanda Ching Ching"
+      },
+      {
+        "nis": "24-5599",
+        "nisn": "0094600311",
+        "name": "Angel"
+      },
+      {
+        "nis": "24-5601",
+        "nisn": "0094788757",
+        "name": "Callysta Feysia"
+      },
+      {
+        "nis": "24-5562",
+        "nisn": "0096025526",
+        "name": "Carissa Aurelia"
+      },
+      {
+        "nis": "24-5644",
+        "nisn": "0083108541",
+        "name": "Carleen Arcelia"
+      },
+      {
+        "nis": "24-5602",
+        "nisn": "0098855153",
+        "name": "Cathilin Earline Layarda"
+      },
+      {
+        "nis": "24-5684",
+        "nisn": "0091185396",
+        "name": "Chelsea Valencia"
+      },
+      {
+        "nis": "24-5565",
+        "nisn": "0092722616",
+        "name": "Chris Owen Justin"
+      },
+      {
+        "nis": "24-5657",
+        "nisn": "0093093004",
+        "name": "Elsa Aprilianti"
+      },
+      {
+        "nis": "24-5607",
+        "nisn": "0107088626",
+        "name": "Erick Steven"
+      },
+      {
+        "nis": "24-5570",
+        "nisn": "0091021971",
+        "name": "Erika Putri"
+      },
+      {
+        "nis": "24-5532",
+        "nisn": "0091717462",
+        "name": "Erin"
+      },
+      {
+        "nis": "24-5689",
+        "nisn": "0098401087",
+        "name": "Erlane Filbert"
+      },
+      {
+        "nis": "24-5659",
+        "nisn": "0094929384",
+        "name": "Fiorenz Christabelle Lay"
+      },
+      {
+        "nis": "24-5692",
+        "nisn": "0096563002",
+        "name": "Gabriella Iluva"
+      },
+      {
+        "nis": "24-5525B",
+        "nisn": "0095056160",
+        "name": "Grace Natalie"
+      },
+      {
+        "nis": "24-5577",
+        "nisn": "0093726644",
+        "name": "Jamie Tristan Liberto Chin"
+      },
+      {
+        "nis": "24-5540",
+        "nisn": "0082062794",
+        "name": "Jessen Dericco Ardy"
+      },
+      {
+        "nis": "24-5663",
+        "nisn": "0097376181",
+        "name": "Jessie Quinella Alexander"
+      },
+      {
+        "nis": "24-5699",
+        "nisn": "0099585238",
+        "name": "Justine Hautama Pangestu"
+      },
+      {
+        "nis": "24-5665",
+        "nisn": "0091669923",
+        "name": "Kyosinta"
+      },
+      {
+        "nis": "24-5579",
+        "nisn": "0093844709",
+        "name": "Lionel Gavin"
+      },
+      {
+        "nis": "24-5666",
+        "nisn": "0094177115",
+        "name": "Lionel Revand"
+      },
+      {
+        "nis": "24-5581",
+        "nisn": "0097906334",
+        "name": "Marvel Alfindo"
+      },
+      {
+        "nis": "24-5668",
+        "nisn": "0092006660",
+        "name": "Nadine Oktaviani Purba"
+      },
+      {
+        "nis": "24-5707",
+        "nisn": "0091443272",
+        "name": "Natasia Chandra"
+      },
+      {
+        "nis": "24-5627",
+        "nisn": "0097978145",
+        "name": "Nicole Gracellia Nathania"
+      },
+      {
+        "nis": "24-5670",
+        "nisn": "0091363563",
+        "name": "Nixon Deanric Lie"
+      },
+      {
+        "nis": "24-5708",
+        "nisn": "0092118924",
+        "name": "Olivia Tania Ardy"
+      },
+      {
+        "nis": "24-5586",
+        "nisn": "0109970088",
+        "name": "Revan Million Chie"
+      },
+      {
+        "nis": "24-5710",
+        "nisn": "0088492074",
+        "name": "Rhea Eurellia Ojong"
+      },
+      {
+        "nis": "24-6075",
+        "nisn": "0094023329",
+        "name": "Richard Kenji Natan"
+      },
+      {
+        "nis": "24-5632",
+        "nisn": "0093527091",
+        "name": "Sherliy Gracia Angelie"
+      },
+      {
+        "nis": "24-5634",
+        "nisn": "0097596783",
+        "name": "Vallence Anthony"
+      },
+      {
+        "nis": "24-5592",
+        "nisn": "0091631015",
+        "name": "Veren Jastine"
+      },
+      {
+        "nis": "24-5593",
+        "nisn": "0099207103",
+        "name": "Verlyn Christabella"
+      }
+    ]
+  },
+  "teachers": [
+    {
+      "name": "Akuang",
+      "email": "akuang@ski.sch.id",
+      "nip": "G-001",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Ang Kian Chye",
+      "email": "ang_kian@ski.sch.id",
+      "nip": "G-002",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Anggun Christafera",
+      "email": "anggun_c@ski.sch.id",
+      "nip": "G-003",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Antony",
+      "email": "antony@ski.sch.id",
+      "nip": "G-004",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Ardyansyah Ibraham",
+      "email": "ardyansyah.ibraham@ski.sch.id",
+      "nip": "G-005",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Asry Fiancee",
+      "email": "asry@ski.sch.id",
+      "nip": "G-006",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Boni Fasius Hery",
+      "email": "boni.fasius@ski.sch.id",
+      "nip": "G-007",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Dela Safitri",
+      "email": "dela.safitri@ski.sch.id",
+      "nip": "G-008",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Deri Agustiawan",
+      "email": "deri_a@ski.sch.id",
+      "nip": "G-009",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Desniat Ratnasari",
+      "email": "desniat.ratnasari@ski.sch.id",
+      "nip": "G-010",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Dhavid Bhertus",
+      "email": "dhavid_b@ski.sch.id",
+      "nip": "G-011",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Elpriska Elpriska",
+      "email": "elpriska@ski.sch.id",
+      "nip": "G-012",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Ferry",
+      "email": "ferry@ski.sch.id",
+      "nip": "G-013",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Flapiana Minanti",
+      "email": "flapiana.minanti@ski.sch.id",
+      "nip": "G-014",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Fran Arga Handoko Damanik",
+      "email": "fran_a@ski.sch.id",
+      "nip": "G-015",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Handoyo",
+      "email": "handoyo@ski.sch.id",
+      "nip": "G-016",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Haryono",
+      "email": "haryono@ski.sch.id",
+      "nip": "G-017",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Helena Tetie",
+      "email": "helena.tetie@ski.sch.id",
+      "nip": "G-018",
+      "title": "Guru BK",
+      "dept": "SMA"
+    },
+    {
+      "name": "Jessica Arista",
+      "email": "jessica.arista@ski.sch.id",
+      "nip": "G-019",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Juliani Hutagalung",
+      "email": "juliani.hutagalung@ski.sch.id",
+      "nip": "G-020",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Julianto Julianto",
+      "email": "julianto@ski.sch.id",
+      "nip": "G-021",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Juniati",
+      "email": "juniati@ski.sch.id",
+      "nip": "G-022",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Kornelius Anto",
+      "email": "kornelius.anto@ski.sch.id",
+      "nip": "G-023",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Leonardus",
+      "email": "leonardus@ski.sch.id",
+      "nip": "G-024",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Loly Fily",
+      "email": "loly.purba@ski.sch.id",
+      "nip": "G-025",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Mahdalena Paramita",
+      "email": "mahdalena.paramita@ski.sch.id",
+      "nip": "G-026",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Makarius Sidi",
+      "email": "makarius.sidi@ski.sch.id",
+      "nip": "G-027",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Margaretha Hiroh",
+      "email": "margaretha.hiroh@ski.sch.id",
+      "nip": "G-028",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Marina Veridiana",
+      "email": "marina.veridiana@ski.sch.id",
+      "nip": "G-029",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Mario Imirgo",
+      "email": "mario.imirgo@ski.sch.id",
+      "nip": "G-030",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Mitha Yuniaristha Siahaan",
+      "email": "mitha_y@ski.sch.id",
+      "nip": "G-031",
+      "title": "Guru",
+      "dept": "SMA Reg"
+    },
+    {
+      "name": "Monica",
+      "email": "monica@ski.sch.id",
+      "nip": "G-032",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Nadya",
+      "email": "nadya@ski.sch.id",
+      "nip": "G-033",
+      "title": "Guru BK",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Ovilia Kartika",
+      "email": "ovilia_k@ski.sch.id",
+      "nip": "G-034",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Paulus Andeka",
+      "email": "paulus.andeka@ski.sch.id",
+      "nip": "G-035",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Radha Novelina",
+      "email": "radha@ski.sch.id",
+      "nip": "G-036",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Regina Hutapea",
+      "email": "regina@ski.sch.id",
+      "nip": "G-037",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Rostiani",
+      "email": "rostiani@ski.sch.id",
+      "nip": "G-038",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Ryan Sanjaya",
+      "email": "ryan_s@ski.sch.id",
+      "nip": "G-039",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Suhendra",
+      "email": "suhendra@ski.sch.id",
+      "nip": "G-040",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Tio Magdalena",
+      "email": "tio.magdalena@ski.sch.id",
+      "nip": "G-041",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Vincentia Sekar Ganjur",
+      "email": "vincentia_s@ski.sch.id",
+      "nip": "G-042",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Violetta Vincentia",
+      "email": "violetta@ski.sch.id",
+      "nip": "G-043",
+      "title": "Guru",
+      "dept": "SMA IBC"
+    },
+    {
+      "name": "Viviana",
+      "email": "viviana@ski.sch.id",
+      "nip": "G-044",
+      "title": "Guru",
+      "dept": "SMA"
+    },
+    {
+      "name": "Yosef Arif",
+      "email": "yosef.arif@ski.sch.id",
+      "nip": "G-045",
+      "title": "Guru",
+      "dept": "SMA"
+    }
+  ]
+}

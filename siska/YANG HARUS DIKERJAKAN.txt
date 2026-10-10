@@ -1,0 +1,6 @@
+tb_guru
+tb_mapel
+tb_siswa
+tb_siswa_detail
+tb_user
+tb_walikelas
