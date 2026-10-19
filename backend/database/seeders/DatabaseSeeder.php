@@ -26,6 +26,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $superAdminSteven = User::firstOrCreate(
+            ['email' => 'steven_e@ski.sch.id'],
+            [
+                'name' => 'Steven E',
+                'role' => 'super_admin',
+                'nip' => 'SA-002',
+                'password' => Hash::make('@ZurM20382'),
+            ]
+        );
+
         // Waka Kurikulum (Pimpinan Akademik / Supervisi Kurikulum)
         $wakaKurikulum = User::firstOrCreate(
             ['email' => 'yanti.khang@ski.sch.id'],
