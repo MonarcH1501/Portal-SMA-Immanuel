@@ -13,10 +13,10 @@ class KesiswaanSeeder extends Seeder
     {
         // 1. Create or ensure Kesiswaan Users
         $wakaKesiswaan = User::updateOrCreate(
-            ['email' => 'waka.kesiswaan@ski.sch.id'],
+            ['email' => 'novita.arlinda@ski.sch.id'],
             [
-                'name' => 'Dra. Maria Magdalena, M.Pd.',
-                'password' => Hash::make('password'),
+                'name' => 'Novita Arlinda, S.Pd., B.Sc., Gr.',
+                'password' => Hash::make('Qwerty123'),
                 'role' => 'waka_kesiswaan',
                 'nip' => '197508122001122001',
             ]
@@ -26,7 +26,7 @@ class KesiswaanSeeder extends Seeder
             ['email' => 'guru.piket@ski.sch.id'],
             [
                 'name' => 'Dra. Linda Permata',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
                 'role' => 'guru_piket',
                 'nip' => '198204152006042003',
             ]
@@ -40,7 +40,7 @@ class KesiswaanSeeder extends Seeder
             ['email' => 'sekretaris.10e@ski.sch.id'],
             [
                 'name' => 'Sekretaris Kelas X E',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
                 'role' => 'sekretaris',
                 'nip' => 'SEK-10E',
                 'class_id' => $class10EId,

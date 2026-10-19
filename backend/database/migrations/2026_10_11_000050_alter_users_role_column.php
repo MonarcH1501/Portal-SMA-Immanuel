@@ -14,6 +14,7 @@ return new class extends Migration
     {
         $driver = DB::getDriverName();
         if ($driver === 'pgsql') {
+            DB::statement("ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;");
             DB::statement("ALTER TABLE users ALTER COLUMN role TYPE VARCHAR(50);");
             DB::statement("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'guru';");
         } elseif ($driver === 'mysql') {

@@ -22,18 +22,29 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Super Admin IT SKI',
                 'role' => 'super_admin',
                 'nip' => 'SA-001',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
         // Waka Kurikulum (Pimpinan Akademik / Supervisi Kurikulum)
         $wakaKurikulum = User::firstOrCreate(
-            ['email' => 'waka.kurikulum@ski.sch.id'],
+            ['email' => 'yanti.khang@ski.sch.id'],
             [
-                'name' => 'Drs. Stefanus Hartanto, M.Si.',
+                'name' => 'Yanti, S.T., M.M.',
                 'role' => 'waka_kurikulum',
                 'nip' => 'WK-001',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
+            ]
+        );
+
+        // Waka Kesiswaan
+        $wakaKesiswaan = User::firstOrCreate(
+            ['email' => 'novita.arlinda@ski.sch.id'],
+            [
+                'name' => 'Novita Arlinda, S.Pd., B.Sc., Gr.',
+                'role' => 'waka_kesiswaan',
+                'nip' => 'WK-002',
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
@@ -44,7 +55,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Bambang Irawan, S.Kom.',
                 'role' => 'kurikulum',
                 'nip' => 'ADM-KUR-01',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
@@ -55,17 +66,17 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Bambang Irawan, S.Kom.',
                 'role' => 'kurikulum',
                 'nip' => 'ADM-KUR-01',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
         $kepsek = User::firstOrCreate(
-            ['email' => 'kepsek@ski.sch.id'],
+            ['email' => 'siauw.leng@ski.sch.id'],
             [
-                'name' => 'Dr. Hendra Wijaya, M.Pd.',
+                'name' => 'Siaw Leng, S.T., M.Si.',
                 'role' => 'kepsek',
                 'nip' => 'KS-001',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
@@ -75,7 +86,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Budi Santoso, S.Pd.',
                 'role' => 'wali_kelas', // Wali Kelas X E (Akun Demo)
                 'nip' => 'G-02',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
@@ -85,7 +96,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Anie, S.Th.',
                 'role' => 'guru', // Guru Pengampu Mapel Sampel PAK
                 'nip' => 'G-01',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Qwerty123'),
             ]
         );
 
@@ -105,7 +116,7 @@ class DatabaseSeeder extends Seeder
                     'name' => $t['name'],
                     'role' => 'guru',
                     'nip' => $t['nip'] ?? null,
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make('Qwerty123'),
                 ]
             );
         }
