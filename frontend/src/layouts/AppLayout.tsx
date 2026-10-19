@@ -19,17 +19,11 @@ export const AppLayout: React.FC = () => {
     return <Navigate to="/login" replace />;
   }
 
-  // Strict Role Route Boundaries
-  if (['waka_kesiswaan', 'guru_piket', 'sekretaris'].includes(currentUser.role)) {
-    const forbiddenForKesiswaan = ['/dashboard', '/gradebook', '/leger', '/rapor-mini', '/supervision', '/plotting', '/promotions', '/ppdb', '/master', '/roles'];
-    if (forbiddenForKesiswaan.some((path) => location.pathname.startsWith(path))) {
+  // Strict Role Route Boundaries (Khusus akun sekretaris kelas terkunci ke kesiswaan)
+  if (currentUser.role === 'sekretaris') {
+    const forbiddenForSekretaris = ['/dashboard', '/gradebook', '/leger', '/rapor-mini', '/supervision', '/plotting', '/promotions', '/ppdb', '/master', '/roles'];
+    if (forbiddenForSekretaris.some((path) => location.pathname.startsWith(path))) {
       return <Navigate to="/kesiswaan" replace />;
-    }
-  }
-
-  if (['waka_kurikulum', 'kurikulum'].includes(currentUser.role)) {
-    if (location.pathname.startsWith('/kesiswaan')) {
-      return <Navigate to="/dashboard" replace />;
     }
   }
 

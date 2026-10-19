@@ -10,7 +10,7 @@ export const DashboardPage: React.FC = () => {
 
   if (!currentUser) return null;
 
-  if (['waka_kesiswaan', 'guru_piket', 'sekretaris'].includes(currentUser.role)) {
+  if (currentUser.role === 'sekretaris') {
     return <Navigate to="/kesiswaan" replace />;
   }
 

@@ -51,8 +51,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const role = currentUser.role;
 
   // Role permissions
-  const isKesiswaanOnlyRole = ['waka_kesiswaan', 'guru_piket', 'sekretaris'].includes(role);
-  const canAccessKesiswaan = ['super_admin', 'admin', 'waka_kesiswaan', 'wali_kelas', 'guru', 'guru_piket', 'sekretaris'].includes(role);
+  const isKesiswaanOnlyRole = ['sekretaris'].includes(role);
+  const canAccessKesiswaan = ['super_admin', 'admin', 'waka_kurikulum', 'waka_kesiswaan', 'kurikulum', 'kepsek', 'wali_kelas', 'guru', 'guru_piket', 'sekretaris'].includes(role);
   const canAccessLegger = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek', 'wali_kelas'].includes(role) && !isKesiswaanOnlyRole;
   const canAccessSupervision = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(role) && !isKesiswaanOnlyRole;
   const canAccessPlotting = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role) && !isKesiswaanOnlyRole;

@@ -227,7 +227,7 @@ class KesiswaanController extends Controller
             ->where('academic_year_id', $yearId)
             ->select('student_id', DB::raw('SUM(points) as pts'))
             ->groupBy('student_id')
-            ->having('pts', '>=', 20)
+            ->havingRaw('SUM(points) >= 20')
             ->get()
             ->count();
 
