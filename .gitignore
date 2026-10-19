@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# Database & Archives
+*.sql
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+*.db
+*.rar
+*.zip
+*.7z
+*.tar.gz
+
+# School documents with confidential data (root files)
+/*.xlsx
+/*.xls
+/*.docx
+/*.doc
+/*.csv
+/*.pdf
+
+# Confidential school data folders
+/Daftar Nilai/
+/Kelas 11/
+/X E/
+/X E 2627/
+
+# Legacy SISKA system
+/siska/
+
+# AI tooling & scratch
+/graphify-out/
+/scratch/
+.system_generated/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
