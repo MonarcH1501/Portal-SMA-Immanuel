@@ -34,6 +34,9 @@
 # Legacy SISKA system
 /siska/
 
+# Documentation
+/docs/
+
 # AI tooling & scratch
 /graphify-out/
 /scratch/
