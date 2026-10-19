@@ -1,0 +1,6 @@
+/vendor
+/storage/*.key
+.env
+.env.*
+!.env.example
+tests

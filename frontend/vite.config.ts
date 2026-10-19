@@ -23,7 +23,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: path.resolve(import.meta.dirname, '../backend/public'),
+    outDir: process.env.VERCEL ? 'dist' : path.resolve(import.meta.dirname, '../backend/public'),
     emptyOutDir: false,
   },
 })
