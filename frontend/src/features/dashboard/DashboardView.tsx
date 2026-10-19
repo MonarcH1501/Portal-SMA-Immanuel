@@ -31,6 +31,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 }) => {
   const isPrivileged = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(currentUser.role);
 
+  const [loading, setLoading] = useState(isPrivileged);
   const [supervisionData, setSupervisionData] = useState<SupervisionData | null>(null);
   const [selectedClassModal, setSelectedClassModal] = useState<ClassSummary | null>(null);
 
@@ -41,9 +42,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   useEffect(() => {
     if (isPrivileged) {
+      setLoading(true);
       fetchSupervisionOverview()
         .then((res) => setSupervisionData(res))
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => setLoading(false));
     }
   }, [isPrivileged]);
 
@@ -312,7 +315,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* 3. Main Views */}
-      {isPrivileged ? (
+      {isPrivileged && loading ? (
+        <div className="bg-white rounded-xl border border-slate-200 p-12 flex flex-col items-center justify-center space-y-3 shadow-2xs">
+          <div className="w-7 h-7 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="text-xs font-semibold text-slate-700">Memuat Rekap Kelas...</div>
+          <div className="text-[11px] text-slate-400">Sinkronisasi data nilai dan progres seluruh rombel.</div>
+        </div>
+      ) : isPrivileged ? (
         <KurikulumDashboard
           levelStats={levelStats}
           subjectDistribution={subjectDistribution}

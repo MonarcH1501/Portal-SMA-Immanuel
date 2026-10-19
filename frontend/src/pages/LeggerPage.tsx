@@ -107,12 +107,20 @@ export const LeggerPage: React.FC = () => {
   if (!leggerData) return null;
 
   return (
-    <LeggerView
-      leggerData={leggerData}
-      classes={classesList}
-      selectedClassId={leggerData.class.id}
-      onSelectClass={(newClassId) => navigate(`/leger/${newClassId}`)}
-    />
+    <div className="relative">
+      {loading && (
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900/90 backdrop-blur-xs text-white px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-2 shadow-lg border border-slate-700">
+          <RefreshCw className="w-3.5 h-3.5 text-blue-400 animate-spin" />
+          <span>Memuat data kelas...</span>
+        </div>
+      )}
+      <LeggerView
+        leggerData={leggerData}
+        classes={classesList}
+        selectedClassId={leggerData.class.id}
+        onSelectClass={(newClassId) => navigate(`/leger/${newClassId}`)}
+      />
+    </div>
   );
 };
 

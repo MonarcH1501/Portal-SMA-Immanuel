@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
 
 class GradebookController extends Controller
 {
@@ -647,6 +648,15 @@ class GradebookController extends Controller
      */
     public function getSupervisionOverview(): JsonResponse
     {
+        $cacheKey = 'supervision_overview_cache';
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return response()->json([
+                'status' => 'success',
+                'data' => $cached,
+            ]);
+        }
+
         $totalClasses = DB::table('classes')->count();
         $totalStudents = DB::table('students')->where('status', 'aktif')->count();
         $totalGraduated = DB::table('students')->where('status', 'lulus')->count();
@@ -723,34 +733,33 @@ class GradebookController extends Controller
         }
 
         $classes = DB::table('classes')
-            ->leftJoin('class_students', 'classes.id', '=', 'class_students.class_id')
-            ->select(
-                'classes.id',
-                'classes.name',
-                'classes.level',
-                'classes.unit',
-                'classes.jurusan',
-                DB::raw('COUNT(class_students.id) as total_students')
-            )
-            ->groupBy('classes.id', 'classes.name', 'classes.level', 'classes.unit', 'classes.jurusan')
-            ->orderBy('classes.name')
-            ->get();
+            ->select('id', 'name', 'level', 'unit', 'jurusan')
+            ->orderBy('name')
+            ->get()
+            ->map(function ($cls) use ($classStudentCounts) {
+                $cls->total_students = $classStudentCounts[$cls->id] ?? 0;
+                return $cls;
+            });
 
         $overallPct = $totalExpectedGrades > 0 ? (int) round(($totalFilledGrades / $totalExpectedGrades) * 100) : 0;
 
+        $responseData = [
+            'kpis' => [
+                'total_classes' => $totalClasses,
+                'total_active_students' => $totalStudents,
+                'total_graduated' => $totalGraduated,
+                'total_teachers' => $totalTeachers,
+                'overall_completion' => $overallPct,
+            ],
+            'classes' => $classes,
+            'progress_list' => $progressList,
+        ];
+
+        Cache::put($cacheKey, $responseData, 60);
+
         return response()->json([
             'status' => 'success',
-            'data' => [
-                'kpis' => [
-                    'total_classes' => $totalClasses,
-                    'total_active_students' => $totalStudents,
-                    'total_graduated' => $totalGraduated,
-                    'total_teachers' => $totalTeachers,
-                    'overall_completion' => $overallPct,
-                ],
-                'classes' => $classes,
-                'progress_list' => $progressList,
-            ],
+            'data' => $responseData,
         ]);
     }
 
