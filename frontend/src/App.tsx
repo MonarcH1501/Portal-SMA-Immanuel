@@ -14,6 +14,7 @@ import {
   MasterDataPage,
   RoleAuthorizationPage,
   RaporMiniPage,
+  KesiswaanPage,
 } from './pages';
 
 export function App() {
@@ -27,6 +28,7 @@ export function App() {
           {/* Authenticated Workspace Layout */}
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/kesiswaan" element={<KesiswaanPage />} />
             <Route path="/gradebook" element={<GradebookPage />} />
             <Route path="/gradebook/:assignmentId" element={<GradebookPage />} />
             <Route path="/leger" element={<LeggerPage />} />

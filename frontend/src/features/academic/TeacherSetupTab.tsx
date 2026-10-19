@@ -27,9 +27,9 @@ export const TeacherSetupTab: React.FC<TeacherSetupTabProps> = ({
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-6">
       <div className="border-b border-slate-100 pb-4">
-        <h3 className="text-sm font-bold text-slate-900">Registrasi Akun Guru / Tenaga Pendidik Baru</h3>
+        <h3 className="text-sm font-bold text-slate-900">Tambah Akun Guru</h3>
         <p className="text-xs text-slate-500 mt-0.5">
-          Guru yang didaftarkan di sini akan dapat dipilih pada tahapan Plotting Penugasan Mengajar. Password bawaan akun adalah <code>password</code>.
+          Password awal akun: <code>password</code>.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export const TeacherSetupTab: React.FC<TeacherSetupTabProps> = ({
 
       {/* Rangkuman Guru Terdaftar */}
       <div className="pt-4 border-t border-slate-100">
-        <h4 className="text-xs font-bold text-slate-800 mb-2">Daftar Guru Terdaftar ({data.teachers.length})</h4>
+        <h4 className="text-xs font-bold text-slate-800 mb-2">Daftar Guru ({data.teachers.length})</h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 max-h-48 overflow-y-auto">
           {data.teachers.map((t) => (
             <div key={t.id} className="p-2.5 rounded-lg border border-slate-100 bg-slate-50/50 flex flex-col justify-between">

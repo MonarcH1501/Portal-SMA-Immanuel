@@ -19,8 +19,23 @@ export const AppLayout: React.FC = () => {
     return <Navigate to="/login" replace />;
   }
 
+  // Strict Role Route Boundaries
+  if (['waka_kesiswaan', 'guru_piket', 'sekretaris'].includes(currentUser.role)) {
+    const forbiddenForKesiswaan = ['/dashboard', '/gradebook', '/leger', '/rapor-mini', '/supervision', '/plotting', '/promotions', '/ppdb', '/master', '/roles'];
+    if (forbiddenForKesiswaan.some((path) => location.pathname.startsWith(path))) {
+      return <Navigate to="/kesiswaan" replace />;
+    }
+  }
+
+  if (['waka_kurikulum', 'kurikulum'].includes(currentUser.role)) {
+    if (location.pathname.startsWith('/kesiswaan')) {
+      return <Navigate to="/dashboard" replace />;
+    }
+  }
+
   // Derive activeNav tab from current route path
   const getActiveNav = (pathname: string): NavTab => {
+    if (pathname.startsWith('/kesiswaan')) return 'kesiswaan';
     if (pathname.startsWith('/gradebook')) return 'gradebook';
     if (pathname.startsWith('/leger')) return 'legger';
     if (pathname.startsWith('/rapor-mini')) return 'rapor-mini';
@@ -39,6 +54,9 @@ export const AppLayout: React.FC = () => {
     switch (nav) {
       case 'dashboard':
         navigate('/dashboard');
+        break;
+      case 'kesiswaan':
+        navigate('/kesiswaan');
         break;
       case 'gradebook': {
         const targetId = activeAssignment?.id || assignments[0]?.id || 1;

@@ -115,7 +115,7 @@ foreach ($data as $code => $subData) {
     } else {
         $insCa = $mysql->prepare("
             INSERT INTO course_assignments (academic_year_id, class_id, subject_id, teacher_id, kktp, weight_uh, weight_assignment, weight_tp_daily, weight_block, is_locked, created_at, updated_at) 
-            VALUES (1, 1, ?, ?, ?, 2.0, 1.0, 2.0, 1.0, 0, ?, ?)
+            VALUES (1, 1, ?, ?, ?, 0.70, 0.30, 0.80, 0.20, 0, ?, ?)
         ");
         $insCa->execute([$subId, $teacherId, $kktp, $now, $now]);
         $caId = $mysql->lastInsertId();

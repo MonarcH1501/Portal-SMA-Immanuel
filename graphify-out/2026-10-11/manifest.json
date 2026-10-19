@@ -1,0 +1,4778 @@
+{
+  "backend/app/Http/Controllers/Api/AcademicSetupController.php": {
+    "mtime": 1791624188.7370932,
+    "seen": 1791624759.3097813,
+    "ast_hash": "40e460d2873980da1283644cc6828709",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/AuthController.php": {
+    "mtime": 1791654759.7014246,
+    "seen": 1791654871.137308,
+    "ast_hash": "b9996814f296f99473d0d2c1359824fd",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/GradebookController.php": {
+    "mtime": 1791654749.0953977,
+    "seen": 1791654871.137308,
+    "ast_hash": "37d3eab8f29d3dbdb9fd23ee33710bf5",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/MasterDataController.php": {
+    "mtime": 1791634174.1583936,
+    "seen": 1791634839.260806,
+    "ast_hash": "267c41ab930d2f61f8310d05645cbc1f",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/PromotionController.php": {
+    "mtime": 1791624198.3239021,
+    "seen": 1791624759.3107815,
+    "ast_hash": "845a5bfeb423356effd5bad7ad9bbd67",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/RaporMiniController.php": {
+    "mtime": 1791630283.9413288,
+    "seen": 1791631567.8973677,
+    "ast_hash": "f62ea9ce6665b6c1045562eb9ad10612",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/RolePermissionController.php": {
+    "mtime": 1791653865.068353,
+    "seen": 1791654871.138316,
+    "ast_hash": "2821dab5adc6d9d22cb041c5a1d15a04",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Controller.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "25a307335c0719bc9a91b3f7babd186d",
+    "semantic_hash": ""
+  },
+  "backend/app/Models/Student.php": {
+    "mtime": 1791543780.6884272,
+    "seen": 1791621211.222922,
+    "ast_hash": "9f3dd4673c4eeaafbf419aa913a18bb8",
+    "semantic_hash": ""
+  },
+  "backend/app/Models/User.php": {
+    "mtime": 1791653775.5713525,
+    "seen": 1791654871.1393156,
+    "ast_hash": "e6eb106f647fb09eee27e715cd02a6e5",
+    "semantic_hash": ""
+  },
+  "backend/app/Providers/AppServiceProvider.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "c0094f35cad6bba7636002a62186dae4",
+    "semantic_hash": ""
+  },
+  "backend/app/Scripts/generate_rapor_mini.py": {
+    "mtime": 1791563840.5487247,
+    "seen": 1791621211.222922,
+    "ast_hash": "e6feb22e93a4d6b460685d3659df8501",
+    "semantic_hash": ""
+  },
+  "backend/app/Scripts/migrate_sqlite_to_mysql.php": {
+    "mtime": 1791619849.2533872,
+    "seen": 1791621211.222922,
+    "ast_hash": "1341e8c4d812e758dc05470b2a7837ea",
+    "semantic_hash": ""
+  },
+  "backend/app/Scripts/seed_rapor_mini_sample.py": {
+    "mtime": 1791621102.9950626,
+    "seen": 1791621211.222922,
+    "ast_hash": "ce1ed1f67ae9d8217c4f939e9e93996a",
+    "semantic_hash": ""
+  },
+  "backend/app/Services/GradingEngine.php": {
+    "mtime": 1791561571.263472,
+    "seen": 1791621211.222922,
+    "ast_hash": "660984c0015c0228c8e86906ebf99167",
+    "semantic_hash": ""
+  },
+  "backend/app/Services/RaporMiniService.php": {
+    "mtime": 1791564186.702256,
+    "seen": 1791621211.222922,
+    "ast_hash": "4cec74c46b9ed95846ade26535f7e495",
+    "semantic_hash": ""
+  },
+  "backend/artisan": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "e66bb13691f6184c762c196427d8e685",
+    "semantic_hash": ""
+  },
+  "backend/bootstrap/app.php": {
+    "mtime": 1791651792.6738505,
+    "seen": 1791652521.1937003,
+    "ast_hash": "12dede4bd60b777d536dd8cfd2df0792",
+    "semantic_hash": ""
+  },
+  "backend/bootstrap/providers.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "888c810b5a4720916f07aa05dd2c2dd3",
+    "semantic_hash": ""
+  },
+  "backend/composer.json": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "b370cf2d87c4de59dd4c1c90a1f0adbd",
+    "semantic_hash": ""
+  },
+  "backend/config/app.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "8befef279da74e4a8e393cb3d59fd354",
+    "semantic_hash": ""
+  },
+  "backend/config/auth.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "26354511ab860b301f2a3554bc388b91",
+    "semantic_hash": ""
+  },
+  "backend/config/cache.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "9775fa662b3c35e5f130b66f785155d2",
+    "semantic_hash": ""
+  },
+  "backend/config/database.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "594a01554ab7583541a8fb05a69f935f",
+    "semantic_hash": ""
+  },
+  "backend/config/filesystems.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "bde1aa1027f0448f17348dbd93f3d7ea",
+    "semantic_hash": ""
+  },
+  "backend/config/logging.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "57cabdaa04bc44810fedbea9ce77b052",
+    "semantic_hash": ""
+  },
+  "backend/config/mail.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "18601a927b48d38337ba2077426a7d60",
+    "semantic_hash": ""
+  },
+  "backend/config/queue.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "f98ce92e7bf51db1fabaf8a30e12fc5a",
+    "semantic_hash": ""
+  },
+  "backend/config/services.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "918f5aa09663e375f4570301a91548f9",
+    "semantic_hash": ""
+  },
+  "backend/config/session.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "5ea7169252ec3cc7fad471f5cd0d7678",
+    "semantic_hash": ""
+  },
+  "backend/database/factories/UserFactory.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "1c9f381f9c2bc3027971a3bfdbe99164",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/0001_01_01_000000_create_users_table.php": {
+    "mtime": 1791547072.10833,
+    "seen": 1791621211.222922,
+    "ast_hash": "b0b8f1b2ca9f37cfb46e43828a37d3d0",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/0001_01_01_000001_create_cache_table.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "6952fb360e8d8b84e6f47573e4459d48",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/0001_01_01_000002_create_jobs_table.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "b0603b9fa0a27473971da76bb0c42ee1",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/2026_10_08_094209_create_academic_structure_tables.php": {
+    "mtime": 1791543774.3009286,
+    "seen": 1791621211.222922,
+    "ast_hash": "f08ddd44c3aa2956379d548a866e105a",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/2026_10_09_191000_create_role_permissions_table.php": {
+    "mtime": 1791547544.2611306,
+    "seen": 1791621211.222922,
+    "ast_hash": "c11fc3d9d631417bcdb12b157941fb9d",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/2026_10_09_233000_create_student_attendances_and_rapor_config.php": {
+    "mtime": 1791563661.211933,
+    "seen": 1791621211.222922,
+    "ast_hash": "ed7e753efa68a121e4a45bd71ee5dc67",
+    "semantic_hash": ""
+  },
+  "backend/database/seeders/DatabaseSeeder.php": {
+    "mtime": 1791547093.1624582,
+    "seen": 1791621211.222922,
+    "ast_hash": "9d49efa277e2c966cda435c51aec741a",
+    "semantic_hash": ""
+  },
+  "backend/database/seeders/extracted_seed.json": {
+    "mtime": 1791542365.242181,
+    "seen": 1791621211.222922,
+    "ast_hash": "26c04c37c5e7c689ce68de78e8df1635",
+    "semantic_hash": ""
+  },
+  "backend/package.json": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "59ec21ff5f1f5b3acb8f2f82c8b6dc77",
+    "semantic_hash": ""
+  },
+  "backend/public/index.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "d8eda274115af5fd2aaa8230af329ef7",
+    "semantic_hash": ""
+  },
+  "backend/resources/js/app.js": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "b519d08ef66fd54910edbedba6181ec2",
+    "semantic_hash": ""
+  },
+  "backend/resources/views/welcome.blade.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "1a03818ea91deb4f3989c6c994e5867c",
+    "semantic_hash": ""
+  },
+  "backend/routes/api.php": {
+    "mtime": 1791653929.862107,
+    "seen": 1791654871.1511416,
+    "ast_hash": "25bacaa3f54e47a938ad9a9e3eda876c",
+    "semantic_hash": ""
+  },
+  "backend/routes/console.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "3c6ce2e6d16444282b24a9aa63885563",
+    "semantic_hash": ""
+  },
+  "backend/routes/web.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "84625c52e743b1a4178bb27b7afb3615",
+    "semantic_hash": ""
+  },
+  "backend/tests/Feature/ExampleTest.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "0f4d91c9c5bbcd4e2f46cf885acb7fb6",
+    "semantic_hash": ""
+  },
+  "backend/tests/TestCase.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "7e567dc27e68d5b57bae16af07f68907",
+    "semantic_hash": ""
+  },
+  "backend/tests/Unit/ExampleTest.php": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "3f679e9508c834f0ad95943455fcd836",
+    "semantic_hash": ""
+  },
+  "backend/vite.config.js": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "8ef22d264079dab94f6d36526b0cb1bc",
+    "semantic_hash": ""
+  },
+  "frontend/.oxlintrc.json": {
+    "mtime": 1791445694.6166787,
+    "seen": 1791621211.222922,
+    "ast_hash": "029f4905006c1fffd96bc863e2d98d3e",
+    "semantic_hash": ""
+  },
+  "frontend/package.json": {
+    "mtime": 1791529763.0583503,
+    "seen": 1791621211.222922,
+    "ast_hash": "7474ce732e701e4470699510712b7bb8",
+    "semantic_hash": ""
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1791652112.5983007,
+    "seen": 1791652521.2120214,
+    "ast_hash": "5d878477956998bf8ffa0faa9a383cdf",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/AcademicSetupView.tsx": {
+    "mtime": 1791539015.5351443,
+    "seen": 1791621211.222922,
+    "ast_hash": "6ebb20ae64b2ac443c92d140f90f4884",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/AnalyticsView.tsx": {
+    "mtime": 1791537441.4266465,
+    "seen": 1791621211.222922,
+    "ast_hash": "1f8407fbbe92639310c5ffc8c21f7aff",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/AttendanceModal.tsx": {
+    "mtime": 1791640203.099707,
+    "seen": 1791640691.453689,
+    "ast_hash": "9df1175fb8aa5b7dd7339150df9c220f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/DashboardView.tsx": {
+    "mtime": 1791538753.7297544,
+    "seen": 1791621211.222922,
+    "ast_hash": "af51c5e289ec601f9041bad31ec5dec7",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/GradebookTable.tsx": {
+    "mtime": 1791640253.164951,
+    "seen": 1791640691.4543252,
+    "ast_hash": "d7e13d0d96c56886516ed61af81041a4",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Header.tsx": {
+    "mtime": 1791644611.0175428,
+    "seen": 1791644756.3873274,
+    "ast_hash": "bbc5057510d8d78c810cf4b2522b606b",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/KkmSettingModal.tsx": {
+    "mtime": 1791640387.0329912,
+    "seen": 1791640691.4543252,
+    "ast_hash": "d51dcdcc1d5e63f57427fae7a6bb596b",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/LeggerView.tsx": {
+    "mtime": 1791644585.5370545,
+    "seen": 1791644756.3888645,
+    "ast_hash": "f056dd3ba56c69b61c9b69d271cda5cd",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/LoginView.tsx": {
+    "mtime": 1791634233.7224562,
+    "seen": 1791634839.2946956,
+    "ast_hash": "35cb8f850269f98018a9ce1f0419c5bc",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/MasterDataView.tsx": {
+    "mtime": 1791538930.189604,
+    "seen": 1791621211.222922,
+    "ast_hash": "358e83fcb82e26bf501029544e3abb42",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Navbar.tsx": {
+    "mtime": 1791640187.224553,
+    "seen": 1791640691.4555967,
+    "ast_hash": "fbffafb39729eb282e028df035bbffeb",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/PromotionWizardView.tsx": {
+    "mtime": 1791628119.1761634,
+    "seen": 1791628359.5791676,
+    "ast_hash": "e4742654871e451c7789605069e7d77e",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/RaporMiniCard.tsx": {
+    "mtime": 1791564410.1968071,
+    "seen": 1791621211.222922,
+    "ast_hash": "8f349634547ed2d946585109d98ae821",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/RaporSummaryTable.tsx": {
+    "mtime": 1791555443.9923093,
+    "seen": 1791621211.222922,
+    "ast_hash": "2209d558d5e95ceadab63539fb16fabc",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/RemedialModal.tsx": {
+    "mtime": 1791561631.113598,
+    "seen": 1791621211.222922,
+    "ast_hash": "3e00eac88f1954fbd3755e56dffc8426",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Sidebar.tsx": {
+    "mtime": 1791654424.9111142,
+    "seen": 1791654871.1581504,
+    "ast_hash": "5295c747c6f5ea7cc3ee82b76a0ebd96",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/SupervisionView.tsx": {
+    "mtime": 1791644596.6666176,
+    "seen": 1791644756.3898845,
+    "ast_hash": "3d48b1a291e7fdbee01ea0789ce64749",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/SwitchAccountModal.tsx": {
+    "mtime": 1791654454.2849329,
+    "seen": 1791654871.1581504,
+    "ast_hash": "2482eab909307deac1bec15ad577cb9b",
+    "semantic_hash": ""
+  },
+  "frontend/src/context/AppContext.tsx": {
+    "mtime": 1791630335.0942936,
+    "seen": 1791631567.91299,
+    "ast_hash": "d32069029f4cea4a1515497d8b8a582a",
+    "semantic_hash": ""
+  },
+  "frontend/src/context/AuthContext.tsx": {
+    "mtime": 1791538045.1240964,
+    "seen": 1791621211.222922,
+    "ast_hash": "29096838fb1e6103a5d54e717c0f6176",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/AcademicSetupView.tsx": {
+    "mtime": 1791628206.209843,
+    "seen": 1791628359.5801792,
+    "ast_hash": "bef57ed3e6150094274ca3c66afec5e8",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/CourseAssignmentTab.tsx": {
+    "mtime": 1791634534.3823955,
+    "seen": 1791634839.3010418,
+    "ast_hash": "5d0d6c2d3aa9f2535f935ba7ce7b5f3f",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/StudentSetupTab.tsx": {
+    "mtime": 1791640361.4300618,
+    "seen": 1791640691.4656742,
+    "ast_hash": "77dbe7f0d40475e6d5ba317c37312ad5",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/SubjectSetupTab.tsx": {
+    "mtime": 1791634627.463121,
+    "seen": 1791634839.3010418,
+    "ast_hash": "2194ccff9d46fc260809b9dedcdd6368",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/TeacherSetupTab.tsx": {
+    "mtime": 1791538970.824087,
+    "seen": 1791621211.222922,
+    "ast_hash": "7ecbba43e28dcca2de12ef46a3a01814",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/index.ts": {
+    "mtime": 1791628256.2718916,
+    "seen": 1791628359.5821648,
+    "ast_hash": "71d0d5a11595d935dd97e420f2a095b4",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/dashboard/ClassDetailModal.tsx": {
+    "mtime": 1791568882.6383297,
+    "seen": 1791621211.222922,
+    "ast_hash": "765190fa4971f4bdab5757e36fbebd35",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/dashboard/DashboardView.tsx": {
+    "mtime": 1791634245.6366136,
+    "seen": 1791634839.3010418,
+    "ast_hash": "4d1f9d6f91636589740699e0a499c6d7",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/dashboard/KurikulumDashboard.tsx": {
+    "mtime": 1791640417.0928526,
+    "seen": 1791640691.4694362,
+    "ast_hash": "a92279c480b7f9de92aadb06d8d7d07c",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/dashboard/TeacherDashboard.tsx": {
+    "mtime": 1791634479.3877323,
+    "seen": 1791634839.3010418,
+    "ast_hash": "279faada2688dff518e0ed2b0c8c056e",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/dashboard/index.ts": {
+    "mtime": 1791538750.7066321,
+    "seen": 1791621211.222922,
+    "ast_hash": "43d00da8e8a847be37c6d1b986e49355",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/dashboard/types.ts": {
+    "mtime": 1791538661.762561,
+    "seen": 1791621211.222922,
+    "ast_hash": "8df0ea3242f1acd40b4adec7fe5df668",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/gradebook/ClassStudentsModal.tsx": {
+    "mtime": 1791640348.529415,
+    "seen": 1791640691.4716363,
+    "ast_hash": "b05a9455471bfe61e1c56d2f2520f76b",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/gradebook/TpSettingModal.tsx": {
+    "mtime": 1791546784.8687532,
+    "seen": 1791621211.222922,
+    "ast_hash": "dab3b0c1fc917db824e7931b05a884e5",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/gradebook/index.ts": {
+    "mtime": 1791555259.4551086,
+    "seen": 1791621211.222922,
+    "ast_hash": "bf5d73bc208ab5cbf6a23a956f429fca",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/gradebook/types.ts": {
+    "mtime": 1791538064.4760616,
+    "seen": 1791621211.222922,
+    "ast_hash": "291b99b745911e4d79745add648b14f6",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/legger/index.ts": {
+    "mtime": 1791538213.085295,
+    "seen": 1791621211.222922,
+    "ast_hash": "c6706bab78abbb13b0724271fe04e4f3",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/ClassModal.tsx": {
+    "mtime": 1791644542.7112393,
+    "seen": 1791644756.396443,
+    "ast_hash": "a4af66a434021a800797dfbd48914de0",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/ClassesTab.tsx": {
+    "mtime": 1791644561.3045685,
+    "seen": 1791644756.396443,
+    "ast_hash": "c5de54d25faa1e72977500d71d200d92",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/MasterDataView.tsx": {
+    "mtime": 1791644632.86238,
+    "seen": 1791644756.396443,
+    "ast_hash": "bca2ddd56f9d52472af3f8b22a489b40",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/MasterStatsCards.tsx": {
+    "mtime": 1791550305.69493,
+    "seen": 1791621211.222922,
+    "ast_hash": "5f83fdec07e84d0412a134821c65fdcc",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/StudentModal.tsx": {
+    "mtime": 1791639704.9612472,
+    "seen": 1791640691.4765348,
+    "ast_hash": "a722486e18239b3c5714effb8565cfae",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/StudentsTab.tsx": {
+    "mtime": 1791640328.4115758,
+    "seen": 1791640691.4765348,
+    "ast_hash": "64fb4aa08b8fd79fa1df7c41ac0c5a4f",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/SubjectModal.tsx": {
+    "mtime": 1791640461.0003476,
+    "seen": 1791640691.4765348,
+    "ast_hash": "d23b99b04beb5fc5573175237fd9ee5f",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/SubjectsTab.tsx": {
+    "mtime": 1791634422.09602,
+    "seen": 1791634839.3085148,
+    "ast_hash": "21db55124430b20cf5ac97aad74a6c4a",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/UserModal.tsx": {
+    "mtime": 1791640473.9248936,
+    "seen": 1791640691.4788642,
+    "ast_hash": "e7bea994bf1130c05f95d835080010fd",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/UsersTab.tsx": {
+    "mtime": 1791634460.9986484,
+    "seen": 1791634839.3085148,
+    "ast_hash": "48b43946d1774bc2854326d36b23763b",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/master/index.ts": {
+    "mtime": 1791538921.0810323,
+    "seen": 1791621211.222922,
+    "ast_hash": "f652f7dccd4c4eef3c66170693fcdab1",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/rapor/index.ts": {
+    "mtime": 1791538210.6876812,
+    "seen": 1791621211.222922,
+    "ast_hash": "961e0984b665b6c9fc6f80ccf66e4aa3",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/PermissionMatrixTab.tsx": {
+    "mtime": 1791640426.2464771,
+    "seen": 1791640691.4837568,
+    "ast_hash": "9447de311b9377c44b4c9343da46d19e",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/RoleAuthorizationView.tsx": {
+    "mtime": 1791547785.2618632,
+    "seen": 1791621211.222922,
+    "ast_hash": "c58ce9f11dc8e1cdc3f26900e30dce62",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/RoleCardsOverview.tsx": {
+    "mtime": 1791547711.5411818,
+    "seen": 1791621211.222922,
+    "ast_hash": "fad1ac553d3e04595334a0e0096e2815",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/UserRoleAssignmentTab.tsx": {
+    "mtime": 1791634654.0964992,
+    "seen": 1791634839.3178396,
+    "ast_hash": "e67e2b3f3367be3e7e4fd14a7c4d1642",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/roles/index.ts": {
+    "mtime": 1791547796.0025847,
+    "seen": 1791621211.222922,
+    "ast_hash": "9f1915dc5a64e1a5c2882f463cf07d7e",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/supervision/index.ts": {
+    "mtime": 1791538225.6756804,
+    "seen": 1791621211.222922,
+    "ast_hash": "ecd7216fda4b918b890fa22c6cde9271",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/useApp.ts": {
+    "mtime": 1791538283.3796153,
+    "seen": 1791621211.222922,
+    "ast_hash": "41c9691940fabf39e424293498d34d6e",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/useAuth.ts": {
+    "mtime": 1791538049.4914522,
+    "seen": 1791621211.222922,
+    "ast_hash": "1febc47e049768c3549e602dab04a50f",
+    "semantic_hash": ""
+  },
+  "frontend/src/layouts/AppLayout.tsx": {
+    "mtime": 1791654434.8130565,
+    "seen": 1791654871.1722019,
+    "ast_hash": "d6b35d0c06e565f1a3d3ab0e35d405b8",
+    "semantic_hash": ""
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1791529876.9597468,
+    "seen": 1791621211.222922,
+    "ast_hash": "922fe6a5f482fc76e424639d196cc882",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/DashboardPage.tsx": {
+    "mtime": 1791654446.8535202,
+    "seen": 1791654871.1722019,
+    "ast_hash": "aa18192250b3881e82c8f7205c2adf50",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/GradebookPage.tsx": {
+    "mtime": 1791649043.587955,
+    "seen": 1791649166.0838597,
+    "ast_hash": "c3b92d340676f924dbc8ca6040814ab2",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/LeggerPage.tsx": {
+    "mtime": 1791630596.4342422,
+    "seen": 1791631567.9237852,
+    "ast_hash": "670cae231bb8773ceaefc2e49a5efa92",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/LoginPage.tsx": {
+    "mtime": 1791538317.7204106,
+    "seen": 1791621211.222922,
+    "ast_hash": "dc0b113ec2550a63644c8fe26b55ee19",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/MasterDataPage.tsx": {
+    "mtime": 1791538400.4996753,
+    "seen": 1791621211.222922,
+    "ast_hash": "dccada831d2b797c72c0e4c19b91a322",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/PlottingPage.tsx": {
+    "mtime": 1791623419.4522102,
+    "seen": 1791623914.769793,
+    "ast_hash": "b2f71d962fddd2c74cd0dec89213539a",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/PpdbPage.tsx": {
+    "mtime": 1791538393.0545413,
+    "seen": 1791621211.222922,
+    "ast_hash": "ea089697a52cb986e02799e862df9d76",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/PromotionsPage.tsx": {
+    "mtime": 1791633898.4937172,
+    "seen": 1791634839.3249276,
+    "ast_hash": "2dd14176c302b051bae02aad1c947b0d",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/RaporMiniPage.tsx": {
+    "mtime": 1791640317.3597617,
+    "seen": 1791640691.4995878,
+    "ast_hash": "06b7235ddc5093fca14be9b49d423ce3",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/RoleAuthorizationPage.tsx": {
+    "mtime": 1791547819.602981,
+    "seen": 1791621211.222922,
+    "ast_hash": "a81b52ee1666d99c1ef937771780f8a1",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/SupervisionPage.tsx": {
+    "mtime": 1791538379.320278,
+    "seen": 1791621211.222922,
+    "ast_hash": "59a28e50b36eddaf429698d31bde31fd",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/index.ts": {
+    "mtime": 1791652029.7512305,
+    "seen": 1791652521.2568762,
+    "ast_hash": "316c6135981f2d79a4b5c18503474d5e",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/academicService.ts": {
+    "mtime": 1791624620.9077628,
+    "seen": 1791624759.3389726,
+    "ast_hash": "ec1ab4154584879ccbcd110d5fad7436",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/api.ts": {
+    "mtime": 1791544148.3597727,
+    "seen": 1791621211.222922,
+    "ast_hash": "26bd5690d39105d71cd65ca781225f74",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/authService.ts": {
+    "mtime": 1791537991.72764,
+    "seen": 1791621211.222922,
+    "ast_hash": "834646f8be5ce8c1c4c515cd118e64a6",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/gradebookService.ts": {
+    "mtime": 1791555173.702566,
+    "seen": 1791621211.222922,
+    "ast_hash": "1acee67ed519b6177736b218f261098d",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/index.ts": {
+    "mtime": 1791538036.6161063,
+    "seen": 1791621211.222922,
+    "ast_hash": "aa7337d8ebe3aa8c46ae9b0b5f3b7bbf",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/leggerService.ts": {
+    "mtime": 1791538005.9822977,
+    "seen": 1791621211.222922,
+    "ast_hash": "d21ab4cd9989bc2406da46af85fcc562",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/masterService.ts": {
+    "mtime": 1791634179.277577,
+    "seen": 1791634839.3312798,
+    "ast_hash": "f585927f22bf9d9a08bca51c92df1b3b",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/raporMiniService.ts": {
+    "mtime": 1791564366.1218522,
+    "seen": 1791621211.222922,
+    "ast_hash": "deee660b2cd6a02a6bec20e7fd167394",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/roleService.ts": {
+    "mtime": 1791547698.7021458,
+    "seen": 1791621211.222922,
+    "ast_hash": "41ed1817f537c34741f75d90557fe1d6",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/supervisionService.ts": {
+    "mtime": 1791542553.1560957,
+    "seen": 1791621211.222922,
+    "ast_hash": "442eb8f7a9d70c0189a7eb3fd5b8c2ae",
+    "semantic_hash": ""
+  },
+  "frontend/src/types/gradebook.ts": {
+    "mtime": 1791654355.688385,
+    "seen": 1791654871.1790447,
+    "ast_hash": "a30ec84c0fe5267bc5201cd3d709c4d1",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.app.json": {
+    "mtime": 1791464596.9165792,
+    "seen": 1791621211.222922,
+    "ast_hash": "cbba5701a7110810bc2703776d8e7496",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1791445694.6661186,
+    "seen": 1791621211.222922,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.node.json": {
+    "mtime": 1791445694.668631,
+    "seen": 1791621211.222922,
+    "ast_hash": "f9cb81ddcea69ffdab672fc8c48dca66",
+    "semantic_hash": ""
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1791452460.3675036,
+    "seen": 1791621211.222922,
+    "ast_hash": "ffa0384efcd0cf49e28b2f30ff5f317d",
+    "semantic_hash": ""
+  },
+  "scratch/inspect_teachers.js": {
+    "mtime": 1791541199.6215277,
+    "seen": 1791621211.222922,
+    "ast_hash": "025e846c147ade73aa147beb212033e3",
+    "semantic_hash": ""
+  },
+  "scratch/sync_data.js": {
+    "mtime": 1791541332.7365196,
+    "seen": 1791621211.222922,
+    "ast_hash": "24b0d5d0bcd57f5d838c19bf64f7460e",
+    "semantic_hash": ""
+  },
+  "scratch/test_input.json": {
+    "mtime": 1791563876.8818789,
+    "seen": 1791621211.222922,
+    "ast_hash": "d7fb2d03437a960a47d2f18a45f64f9f",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1791627241.7169178,
+    "seen": 1791628359.596069,
+    "ast_hash": "dd5adaf19f8b3a0a03b4bfa83a67f1d0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/frontend-design/LICENSE.txt": {
+    "mtime": 1791525423.5523982,
+    "seen": 1791621211.222922,
+    "ast_hash": "29256199be2a609aac596980ffc11996",
+    "semantic_hash": ""
+  },
+  ".agents/skills/frontend-design/SKILL.md": {
+    "mtime": 1791525423.5523982,
+    "seen": 1791621211.222922,
+    "ast_hash": "9dab6b03d40b3a94a97a70bc65cf00f5",
+    "semantic_hash": ""
+  },
+  "backend/AGENTS.md": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "4b049823bd463671a9cbbe6d0fd9a302",
+    "semantic_hash": ""
+  },
+  "backend/CLAUDE.md": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "4b049823bd463671a9cbbe6d0fd9a302",
+    "semantic_hash": ""
+  },
+  "backend/README.md": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "d2661a31fed7f254f5b7d3b6fe19330a",
+    "semantic_hash": ""
+  },
+  "backend/public/robots.txt": {
+    "mtime": 1790776605.0,
+    "seen": 1791621211.222922,
+    "ast_hash": "b6216d61c03e6ce0c9aea6ca7808f7ca",
+    "semantic_hash": ""
+  },
+  "docs/DRAFT_PROPOSAL_TA_ITBSS.md": {
+    "mtime": 1791547770.2734554,
+    "seen": 1791621211.222922,
+    "ast_hash": "c78c83dc5d254b2017f8141101d6c533",
+    "semantic_hash": ""
+  },
+  "docs/MANUSKRIP_JURNAL_SINTA.md": {
+    "mtime": 1791547826.9080925,
+    "seen": 1791621211.222922,
+    "ast_hash": "0bb75d966dc3b25ab3ac26abcd76bdd2",
+    "semantic_hash": ""
+  },
+  "docs/PRD.md": {
+    "mtime": 1791438874.5531144,
+    "seen": 1791621211.222922,
+    "ast_hash": "de5b198c810e090745f88153a4de1a44",
+    "semantic_hash": ""
+  },
+  "docs/SRS.md": {
+    "mtime": 1791438907.4740655,
+    "seen": 1791621211.222922,
+    "ast_hash": "d826c57f8e77e5b78edfc168c50e62b4",
+    "semantic_hash": ""
+  },
+  "frontend/README.md": {
+    "mtime": 1791445694.6108525,
+    "seen": 1791621211.222922,
+    "ast_hash": "10495bfcc6c568eca4dab6dd5df795d3",
+    "semantic_hash": ""
+  },
+  "frontend/index.html": {
+    "mtime": 1791629127.8274143,
+    "seen": 1791629395.9438877,
+    "ast_hash": "ffc3c5060eee01d8c3d7810b51339710",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/0. REKAP - 10E_0a12d18d.md": {
+    "mtime": 1791621192.256545,
+    "seen": 1791621211.222922,
+    "ast_hash": "e814bf5248d9d5f9a6eb03c86a7bf789",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/0. Rapor Mini - 10E_f8931fcc.md": {
+    "mtime": 1791621192.7782595,
+    "seen": 1791621211.222922,
+    "ast_hash": "180c94f9f373a3910f2a2aff0d929978",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01 PAK 2526 Anie (1)_2cbed763.md": {
+    "mtime": 1791621191.2639825,
+    "seen": 1791621211.222922,
+    "ast_hash": "8c43c0755c94a603da33c6a88f3a442d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01 PAK 2526 Anie_d057ae49.md": {
+    "mtime": 1791621193.7478888,
+    "seen": 1791621211.222922,
+    "ast_hash": "5582e02dea6a7905198223a1e3365c5b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02 PKN 2526 Akuang_adcf42fa.md": {
+    "mtime": 1791621194.2334764,
+    "seen": 1791621211.222922,
+    "ast_hash": "c3a944eab619893c9b188555ab6d7ed0",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03 BIND 2526 Dela_3dec1860.md": {
+    "mtime": 1791621194.6703703,
+    "seen": 1791621211.222922,
+    "ast_hash": "654f7213f9c16e7ae468c5f575b234fc",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05 PKWU 2526 Regina_bea90a43.md": {
+    "mtime": 1791621195.050906,
+    "seen": 1791621211.222922,
+    "ast_hash": "ce87b0eb4911a79e34e489d65a422c00",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06 PENJASORKES 2526 Hiroh_e0c214fc.md": {
+    "mtime": 1791621195.4735138,
+    "seen": 1791621211.222922,
+    "ast_hash": "b4fc5e22d1323b50b60df88b0f381097",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07 TIK 2526 Fery_c52213df.md": {
+    "mtime": 1791621195.8777652,
+    "seen": 1791621211.222922,
+    "ast_hash": "9a585c296f178bb34f806472eaf16c11",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08 FISIKA 2526 Julianto_67aade21.md": {
+    "mtime": 1791621196.4227283,
+    "seen": 1791621211.222922,
+    "ast_hash": "90a3ee77fe83d8ef9fbbc88e6abca6b9",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09 KIMIA 2526 Deri_00d76805.md": {
+    "mtime": 1791621196.9026113,
+    "seen": 1791621211.222922,
+    "ast_hash": "b2342b9c24d5f0556cf8621ac4a5e5e2",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10 BIOLOGI 2526 Regina_26f19d59.md": {
+    "mtime": 1791621197.8075802,
+    "seen": 1791621211.222922,
+    "ast_hash": "4dd9a16c6e4fd5db0db2076f8453cdd8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11 SEJARAH 2526 Yosep_19bbb435.md": {
+    "mtime": 1791621198.504565,
+    "seen": 1791621211.222922,
+    "ast_hash": "d5ba6bba10aaa4ca00bd852ca4901b4e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12 GEOGRAFI 2526 Makarius_17f4ba2a.md": {
+    "mtime": 1791621198.903486,
+    "seen": 1791621211.222922,
+    "ast_hash": "00776a3021ae2101944cdb9a1ff827e8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/13 SOSIOLOGI 2526 Radha_ea91a4bd.md": {
+    "mtime": 1791621199.3207512,
+    "seen": 1791621211.222922,
+    "ast_hash": "ca08bececb83744365dc66bf8d103f58",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/14 EKONOMI 2526 Novita_46dfc90e.md": {
+    "mtime": 1791621199.7110765,
+    "seen": 1791621211.222922,
+    "ast_hash": "38b1722f9bd205a1b9fcd61d2a551c97",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/15 BING 2526 Suhendra_b0a86ff2.md": {
+    "mtime": 1791621200.5916672,
+    "seen": 1791621211.222922,
+    "ast_hash": "59ff048fb38e17049bb035b95f8390cb",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/16 MANDARIN 2526 Melvern_2a987fe5.md": {
+    "mtime": 1791621201.5042307,
+    "seen": 1791621211.222922,
+    "ast_hash": "22498fe1f99d6f57b51931245581a2d3",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Daftar nama dan kelas update 2627_12451230.md": {
+    "mtime": 1791621191.3825576,
+    "seen": 1791621211.222922,
+    "ast_hash": "1e75c2ce4f2bd170ea3b2bb3b7700cda",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Master Gabung IPA KUMER_1a2de1ad.md": {
+    "mtime": 1791621201.926257,
+    "seen": 1791621211.222922,
+    "ast_hash": "0098a08e12a39199d3d47227a115d470",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Master Gabung IPS KUMER_e5df929c.md": {
+    "mtime": 1791621202.4328449,
+    "seen": 1791621211.222922,
+    "ast_hash": "aeb12726d806640426547588d4da4f5a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Proposal_TA_STI_ITBSS_Portal_SKI_1856bfe4.md": {
+    "mtime": 1791621203.7436254,
+    "seen": 1791621211.222922,
+    "ast_hash": "b1d5bbcdb5087bd88c3c991ac753e06f",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Rapor Mini - 10 E_e3046251.md": {
+    "mtime": 1791621203.3664958,
+    "seen": 1791621211.222922,
+    "ast_hash": "10cbb3d20bda50121915c133e86af338",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Template Proposal TA STI ITBSS rev2_daf5e75e.md": {
+    "mtime": 1791621203.9046042,
+    "seen": 1791621211.222922,
+    "ast_hash": "2f6ad14db53820e5f3b0e0858ced0ed4",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/download_test_47ae87e2.md": {
+    "mtime": 1791621204.8923702,
+    "seen": 1791621211.222922,
+    "ast_hash": "09bd7b65d615f83e5525ee57b0302d37",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/rapor_mini_template_7bfb69cf.md": {
+    "mtime": 1791621203.5701087,
+    "seen": 1791621211.222922,
+    "ast_hash": "74a763bf7fd9b0ac3fe87b90fb37ea49",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/single_adelia_f8f25d6f.md": {
+    "mtime": 1791621204.9512124,
+    "seen": 1791621211.222922,
+    "ast_hash": "8c27438423030a2c756ee05b74b2a29e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/test_multi_clone_b8d49550.md": {
+    "mtime": 1791621205.0284724,
+    "seen": 1791621211.222922,
+    "ast_hash": "21631f4f4ca448cbb6803210801971b3",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/test_output_rapor_42788454.md": {
+    "mtime": 1791621205.0706954,
+    "seen": 1791621211.222922,
+    "ast_hash": "707cc8bca103c50641a5360b01bc187c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/test_script_output_688536b9.md": {
+    "mtime": 1791621205.1371603,
+    "seen": 1791621211.222922,
+    "ast_hash": "1aa646fe61c134548b00376212bbedfb",
+    "semantic_hash": ""
+  },
+  "frontend/public/favicon.svg": {
+    "mtime": 1791445694.6294117,
+    "seen": 1791621211.222922,
+    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "semantic_hash": ""
+  },
+  "frontend/public/icons.svg": {
+    "mtime": 1791445694.634953,
+    "seen": 1791621211.222922,
+    "ast_hash": "3b4fcfcf393eca4d264dca4a4663bc37",
+    "semantic_hash": ""
+  },
+  "frontend/src/assets/hero.png": {
+    "mtime": 1791445694.6472156,
+    "seen": 1791621211.222922,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": ""
+  },
+  "frontend/src/assets/react.svg": {
+    "mtime": 1791445694.652714,
+    "seen": 1791621211.222922,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": ""
+  },
+  "frontend/src/assets/vite.svg": {
+    "mtime": 1791445694.6561084,
+    "seen": 1791621211.222922,
+    "ast_hash": "9960a24288958394ac50e57ff638b036",
+    "semantic_hash": ""
+  },
+  "backend/app/Scripts/import_2627_to_mysql.php": {
+    "mtime": 1791622075.193902,
+    "seen": 1791622176.5003886,
+    "ast_hash": "073f89eed314176d97fd2dc44a45040e",
+    "semantic_hash": ""
+  },
+  "backend/app/Scripts/parse_2627_excel.py": {
+    "mtime": 1791621943.8846478,
+    "seen": 1791622176.5003886,
+    "ast_hash": "e084bf15a574dbddb607b3ceace85cce",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_245e25b7.md": {
+    "mtime": 1791622146.7506013,
+    "seen": 1791622176.584559,
+    "ast_hash": "dfecaf47e03e0978747f9099a2ad989b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_09024e53.md": {
+    "mtime": 1791622147.0467174,
+    "seen": 1791622176.584559,
+    "ast_hash": "9f427188cfef8530fcbaf38cf5bb33e6",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_88eb7b6d.md": {
+    "mtime": 1791622147.3650663,
+    "seen": 1791622176.5855644,
+    "ast_hash": "d29263c5431b9f0b8b0fdd6ce3bec843",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_acd1d75b.md": {
+    "mtime": 1791622147.6590939,
+    "seen": 1791622176.5855644,
+    "ast_hash": "8760219ea4d8f89091882a561894d6ef",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. PKWU 2627_f6ac83bc.md": {
+    "mtime": 1791622148.4172049,
+    "seen": 1791622176.5855644,
+    "ast_hash": "3075ae5c35c1491267a446546e11d72a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. PENJASORKES 2627_b5c18400.md": {
+    "mtime": 1791622149.1736808,
+    "seen": 1791622176.5870602,
+    "ast_hash": "8a309db7ea520b7a76ee158b211bbd5b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. TIK 2627_1d503034.md": {
+    "mtime": 1791622149.8017843,
+    "seen": 1791622176.5880551,
+    "ast_hash": "43980c6b38a962db64bc4afcd5a87584",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. FISIKA 2627_85a77372.md": {
+    "mtime": 1791622150.1072843,
+    "seen": 1791622176.5880551,
+    "ast_hash": "3d546fc3a01795272197423f6d8e9b91",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_7fbf50a0.md": {
+    "mtime": 1791622150.4316237,
+    "seen": 1791622176.5890517,
+    "ast_hash": "b268e2f4d64f4c48479e4a0374c1d8e8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_2794fbd3.md": {
+    "mtime": 1791622150.7543383,
+    "seen": 1791622176.5890517,
+    "ast_hash": "0628d875337a762b65e82e9ceeb2c6be",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. SEJARAH 2627_db9d5da3.md": {
+    "mtime": 1791622151.0550299,
+    "seen": 1791622176.5900514,
+    "ast_hash": "c4b71eb9cbd1ebc62f6fb953bc12905d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. GEOGRAFI 2627_0544aab6.md": {
+    "mtime": 1791622151.499029,
+    "seen": 1791622176.590418,
+    "ast_hash": "7f728142240f45b01b3e565b2576b991",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/13. SOSIOLOGI 2627_56d93b0c.md": {
+    "mtime": 1791622152.1464438,
+    "seen": 1791622176.590418,
+    "ast_hash": "c3afd4943ea57c3b1c19615a574e97d4",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/14. EKONOMI 2627_2de032e3.md": {
+    "mtime": 1791622152.773506,
+    "seen": 1791622176.5914898,
+    "ast_hash": "f3cfe6b799dd4ce891f2a0319c0e8131",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/15. BING 2627_51e3bdff.md": {
+    "mtime": 1791622153.1052125,
+    "seen": 1791622176.5914898,
+    "ast_hash": "e450613450a223dd38c20ba05a1d87c9",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/16. MANDARIN 2627_4e7da665.md": {
+    "mtime": 1791622153.4172034,
+    "seen": 1791622176.5925586,
+    "ast_hash": "01e2d5a1ae12ba699564669bb67a90c2",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/HomeroomAssignmentTab.tsx": {
+    "mtime": 1791634576.0295427,
+    "seen": 1791634839.3010418,
+    "ast_hash": "5f1b95b801f3b601286ce8e15610695a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_47439042.md": {
+    "mtime": 1791623875.6096237,
+    "seen": 1791623914.7883902,
+    "ast_hash": "820572326e7b395810a43930ce7e5d70",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_47b39044.md": {
+    "mtime": 1791623864.840941,
+    "seen": 1791623914.7883902,
+    "ast_hash": "865d39d4e2e8e19ece1d66d685085a6e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_48f0401b.md": {
+    "mtime": 1791623841.842193,
+    "seen": 1791623914.7883902,
+    "ast_hash": "bd522433d8c6191c605704baaef0d9ba",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_5d62db93.md": {
+    "mtime": 1791623853.5925143,
+    "seen": 1791623914.7883902,
+    "ast_hash": "9ad3aae9cd3c6bcbe9a049831e48ff03",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_77a9646e.md": {
+    "mtime": 1791623827.5592954,
+    "seen": 1791623914.7883902,
+    "ast_hash": "dfecaf47e03e0978747f9099a2ad989b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_a9a34031.md": {
+    "mtime": 1791623847.7049947,
+    "seen": 1791623914.7883902,
+    "ast_hash": "b2eba2f114956993b99838c51c88646a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_aabab5f6.md": {
+    "mtime": 1791623859.2564912,
+    "seen": 1791623914.7883902,
+    "ast_hash": "175189ed6f363d402d3c1f513971048d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_b4d8f8e0.md": {
+    "mtime": 1791623835.1698258,
+    "seen": 1791623914.7883902,
+    "ast_hash": "6057a5b05a46d25b7fe395de2497e1a1",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/01. PAK 2627_e5ea8688.md": {
+    "mtime": 1791623870.052891,
+    "seen": 1791623914.7883902,
+    "ast_hash": "ffdc524483aa480e0dd57711599eb6a8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_2f8b1f40.md": {
+    "mtime": 1791623870.7158446,
+    "seen": 1791623914.7883902,
+    "ast_hash": "e85835818319d041d40dc591b1fe7278",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_5c4bf5d1.md": {
+    "mtime": 1791623848.0436401,
+    "seen": 1791623914.7883902,
+    "ast_hash": "965946476a03a17ff1317c84e7e4d478",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_7172b71f.md": {
+    "mtime": 1791623835.4732084,
+    "seen": 1791623914.7883902,
+    "ast_hash": "041c216fa00f0ca2dca014c7aa71f3ba",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_8eb007b5.md": {
+    "mtime": 1791623859.603686,
+    "seen": 1791623914.7883902,
+    "ast_hash": "df3337dade8381daa28d8e33e2aa7388",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_9d2ff4ea.md": {
+    "mtime": 1791623865.4625306,
+    "seen": 1791623914.7883902,
+    "ast_hash": "8407c68a2fcda264a885ac84bc22065f",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_a98a236b.md": {
+    "mtime": 1791623827.9238565,
+    "seen": 1791623914.7883902,
+    "ast_hash": "9f427188cfef8530fcbaf38cf5bb33e6",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_b5923e41.md": {
+    "mtime": 1791623842.1536298,
+    "seen": 1791623914.7883902,
+    "ast_hash": "6aceca27afeff6539fc58edcb5b77c2b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_da4f0155.md": {
+    "mtime": 1791623875.9613473,
+    "seen": 1791623914.7883902,
+    "ast_hash": "741e492a9336098263daab3589a3ad79",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/02. PKN 2627_e1a9adb6.md": {
+    "mtime": 1791623853.93148,
+    "seen": 1791623914.7883902,
+    "ast_hash": "c242bc902ff2d638f268e6f0f3847b63",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_1b6bfc30.md": {
+    "mtime": 1791623848.366418,
+    "seen": 1791623914.7893898,
+    "ast_hash": "3fb5d55da42bff1ebb32995abc283227",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_808a46f0.md": {
+    "mtime": 1791623865.808668,
+    "seen": 1791623914.7893898,
+    "ast_hash": "440ad624624c89ccedcf971e8ff8f506",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_8c607894.md": {
+    "mtime": 1791623842.461529,
+    "seen": 1791623914.7893898,
+    "ast_hash": "2570cea0ecc1184907571ffb4c42b42e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_b0ffceab.md": {
+    "mtime": 1791623859.9475374,
+    "seen": 1791623914.7893898,
+    "ast_hash": "73039b417dea426e00568e942b2254e8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_b52ae30e.md": {
+    "mtime": 1791623876.3436828,
+    "seen": 1791623914.7893898,
+    "ast_hash": "53bf3e5c82ac770ca3a34b498e172e27",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_d9dca581.md": {
+    "mtime": 1791623871.4131234,
+    "seen": 1791623914.7893898,
+    "ast_hash": "c8e492fc477c505a4e8654730e969b49",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_eb81c753.md": {
+    "mtime": 1791623835.8454738,
+    "seen": 1791623914.7893898,
+    "ast_hash": "d1cd25c354f2ab1edbd576fc28857082",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_fa5ea471.md": {
+    "mtime": 1791623828.2623498,
+    "seen": 1791623914.7893898,
+    "ast_hash": "d29263c5431b9f0b8b0fdd6ce3bec843",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/03. BIND 2627_fe4566a3.md": {
+    "mtime": 1791623854.2367027,
+    "seen": 1791623914.7893898,
+    "ast_hash": "62c37db87d522e9bfc54db27d7c7032f",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_0539c201.md": {
+    "mtime": 1791623848.7099273,
+    "seen": 1791623914.7893898,
+    "ast_hash": "39200fb6bd58075586c6e991e7666f76",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_07afc222.md": {
+    "mtime": 1791623854.588956,
+    "seen": 1791623914.7893898,
+    "ast_hash": "27a1321b1ec1a64a37a80614f6b1a9d0",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_3855f43b.md": {
+    "mtime": 1791623842.7727857,
+    "seen": 1791623914.7893898,
+    "ast_hash": "50785ee82172a6f22cbc4b82014494dc",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_50a327f0.md": {
+    "mtime": 1791623876.6907911,
+    "seen": 1791623914.7893898,
+    "ast_hash": "37dadff4ae5ef1104f6268090d2cacfd",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_77298297.md": {
+    "mtime": 1791623828.5553315,
+    "seen": 1791623914.7893898,
+    "ast_hash": "8760219ea4d8f89091882a561894d6ef",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_8ce20ce2.md": {
+    "mtime": 1791623871.8172581,
+    "seen": 1791623914.7893898,
+    "ast_hash": "03b37e1e3631ff1775c4a7a84983e190",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_96092a39.md": {
+    "mtime": 1791623860.2977352,
+    "seen": 1791623914.7893898,
+    "ast_hash": "f802d67b423ad01540f9a3d51e8ba49c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_c242927b.md": {
+    "mtime": 1791623836.1716707,
+    "seen": 1791623914.7893898,
+    "ast_hash": "bb2c74c745327d66b94c5cefe6e8f44d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/04. MTK 2627_c53dac91.md": {
+    "mtime": 1791623866.1156201,
+    "seen": 1791623914.7893898,
+    "ast_hash": "a1d376ddac985afe681248d55aca48c0",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. BING 2627_0a044479.md": {
+    "mtime": 1791623876.9857926,
+    "seen": 1791623914.7893898,
+    "ast_hash": "d7f748eb05ebb0fd6b1ede10f628ea44",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. BING 2627_461433e0.md": {
+    "mtime": 1791623872.1296709,
+    "seen": 1791623914.7893898,
+    "ast_hash": "66286ad49c6757b7d3f8d7d492a0898e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. BING 2627_7c88a0a8.md": {
+    "mtime": 1791623866.4387941,
+    "seen": 1791623914.7893898,
+    "ast_hash": "e6d7807e86c0a44fcdbd9f202d52efa5",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. BING 2627_9ba79a79.md": {
+    "mtime": 1791623855.3399985,
+    "seen": 1791623914.7893898,
+    "ast_hash": "155ffc26e30ac7243588db4d1dc822ce",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. BING 2627_b106f578.md": {
+    "mtime": 1791623860.6622033,
+    "seen": 1791623914.7893898,
+    "ast_hash": "277c070e22811b973522e69d1f722c3f",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. PKWU 2627_2270c0f6.md": {
+    "mtime": 1791623849.026272,
+    "seen": 1791623914.7893898,
+    "ast_hash": "1d8d5309bcaba3c2b1dbec5ad6b890c8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. PKWU 2627_6af2f1cf.md": {
+    "mtime": 1791623843.0790358,
+    "seen": 1791623914.7893898,
+    "ast_hash": "520718477fb817b9d1c6c582ca468450",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. PKWU 2627_8615fbd4.md": {
+    "mtime": 1791623829.207731,
+    "seen": 1791623914.7893898,
+    "ast_hash": "3075ae5c35c1491267a446546e11d72a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/05. PKWU 2627_863cb72e.md": {
+    "mtime": 1791623836.499642,
+    "seen": 1791623914.7893898,
+    "ast_hash": "e2af018f020a8d27c7755d452321b5f9",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. PENJASORKES 2627_088cceb9.md": {
+    "mtime": 1791623849.337576,
+    "seen": 1791623914.7903898,
+    "ast_hash": "7ecd7ba8cc7758d6a0f76e0617a77e37",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. PENJASORKES 2627_521b1e40.md": {
+    "mtime": 1791623843.388717,
+    "seen": 1791623914.7903898,
+    "ast_hash": "a11bc7bcfcff439f3669a44fd4c72e93",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. PENJASORKES 2627_d92386c3.md": {
+    "mtime": 1791623837.1655107,
+    "seen": 1791623914.7903898,
+    "ast_hash": "452084c60bbcc973071adf83c45faed9",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. PENJASORKES 2627_f9a05064.md": {
+    "mtime": 1791623829.5364056,
+    "seen": 1791623914.7903898,
+    "ast_hash": "8a309db7ea520b7a76ee158b211bbd5b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. SEJARAH 2627_50fb3e8e.md": {
+    "mtime": 1791623872.4594572,
+    "seen": 1791623914.7903898,
+    "ast_hash": "b383db5f5f5d920da599f9d313f29bd4",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. SEJARAH 2627_646d0f89.md": {
+    "mtime": 1791623856.0324936,
+    "seen": 1791623914.7903898,
+    "ast_hash": "b86c112c1eb605e12d478c8f14f1d782",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. SEJARAH 2627_df6e1418.md": {
+    "mtime": 1791623877.2959569,
+    "seen": 1791623914.7903898,
+    "ast_hash": "53b6154ebe540467956f2aa9247b150a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. SEJARAH 2627_e030a33e.md": {
+    "mtime": 1791623861.1462715,
+    "seen": 1791623914.7903898,
+    "ast_hash": "d25d2080c10674b7c6e8c3d5a491d72f",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/06. SEJARAH 2627_f6bbb157.md": {
+    "mtime": 1791623866.7762463,
+    "seen": 1791623914.7903898,
+    "ast_hash": "18ece2d204c34780ad6e7dbff2de755a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. SBK 2627_32e5c2b2.md": {
+    "mtime": 1791623872.7989962,
+    "seen": 1791623914.7903898,
+    "ast_hash": "5b8d6e81f7632264ef1eebec89b673e1",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. SBK 2627_945e9dd6.md": {
+    "mtime": 1791623877.632057,
+    "seen": 1791623914.7903898,
+    "ast_hash": "daa2f0d1ccf3c0373744cfbd0f5d710f",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. SBK 2627_a1b86df1.md": {
+    "mtime": 1791623861.8395233,
+    "seen": 1791623914.7903898,
+    "ast_hash": "4c1f8157db2b99b6cb4521baf60cecd2",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. SBK 2627_afbc1180.md": {
+    "mtime": 1791623867.354159,
+    "seen": 1791623914.7903898,
+    "ast_hash": "c078ce5065d1b1b025e83e7127045a71",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. SBK 2627_d456cae3.md": {
+    "mtime": 1791623856.500258,
+    "seen": 1791623914.7903898,
+    "ast_hash": "b6348c12a5a59df0f2dd7b42f69566ab",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. TIK 2627_8cb8252e.md": {
+    "mtime": 1791623849.6303017,
+    "seen": 1791623914.79139,
+    "ast_hash": "13783cd87fef38c259258e4ccc4c2274",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. TIK 2627_b1c48dbd.md": {
+    "mtime": 1791623837.831877,
+    "seen": 1791623914.79139,
+    "ast_hash": "d6b6ba96b963c547ce2513b414ab0b07",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. TIK 2627_ca3a4430.md": {
+    "mtime": 1791623843.6846712,
+    "seen": 1791623914.79139,
+    "ast_hash": "4e724da2762fdd0a3645ad7ad79f07ad",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/07. TIK 2627_ef0d5ed0.md": {
+    "mtime": 1791623829.9320247,
+    "seen": 1791623914.79139,
+    "ast_hash": "43980c6b38a962db64bc4afcd5a87584",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. FISIKA 2627_08deaaf5.md": {
+    "mtime": 1791623843.9933457,
+    "seen": 1791623914.79139,
+    "ast_hash": "fe7e7ba7ff205df41f810ac6962c17b1",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. FISIKA 2627_171170a3.md": {
+    "mtime": 1791623838.2104673,
+    "seen": 1791623914.79139,
+    "ast_hash": "9a9718ad8c4d0e9f28d4478a0c7164fc",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. FISIKA 2627_371b1860.md": {
+    "mtime": 1791623849.941309,
+    "seen": 1791623914.79139,
+    "ast_hash": "69c916a3634686293fcd9e5a796aff6d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. FISIKA 2627_d0190107.md": {
+    "mtime": 1791623830.3107617,
+    "seen": 1791623914.79139,
+    "ast_hash": "3d546fc3a01795272197423f6d8e9b91",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. PENJASORKES 2627_02dda39f.md": {
+    "mtime": 1791623873.313849,
+    "seen": 1791623914.79139,
+    "ast_hash": "aa3d2409ed579f10cc0cccd8d002c958",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. PENJASORKES 2627_1177e41a.md": {
+    "mtime": 1791623856.7962058,
+    "seen": 1791623914.79139,
+    "ast_hash": "38783d6cfbbda361a6502574e675e25c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. PENJASORKES 2627_26b544ad.md": {
+    "mtime": 1791623868.179021,
+    "seen": 1791623914.79139,
+    "ast_hash": "a86b0dd1bd9cafc870924756926de1aa",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. PENJASORKES 2627_5c8a641e.md": {
+    "mtime": 1791623862.4129755,
+    "seen": 1791623914.79139,
+    "ast_hash": "efa145d901eeaa1f213634e7337d4e9c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/08. PENJASORKES 2627_da069b8c.md": {
+    "mtime": 1791623877.961825,
+    "seen": 1791623914.79139,
+    "ast_hash": "7b3b60dd9157fc123a9a15449926fa6a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. EKONOMI 2627_6506f3bf.md": {
+    "mtime": 1791623878.280485,
+    "seen": 1791623914.79139,
+    "ast_hash": "d75913ecd047b83ca29448ee2fd005c5",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. EKONOMI 2627_8911d8ff.md": {
+    "mtime": 1791623873.9835255,
+    "seen": 1791623914.79139,
+    "ast_hash": "631be2a06aa7305a885599b0992071e7",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_2f7f086f.md": {
+    "mtime": 1791623831.0126479,
+    "seen": 1791623914.79139,
+    "ast_hash": "b268e2f4d64f4c48479e4a0374c1d8e8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_49ef9675.md": {
+    "mtime": 1791623844.3058527,
+    "seen": 1791623914.79139,
+    "ast_hash": "2b527fc745da7a0fe110a8d8a96e6a0b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_7df4d8b3.md": {
+    "mtime": 1791623862.7732844,
+    "seen": 1791623914.79139,
+    "ast_hash": "46e4edf1cdc66dafb54f611843c7ea21",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_9eff7813.md": {
+    "mtime": 1791623850.3059475,
+    "seen": 1791623914.79239,
+    "ast_hash": "8057909ac7a29fd748af5baf0c753ff5",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_b8675c70.md": {
+    "mtime": 1791623838.5201602,
+    "seen": 1791623914.79239,
+    "ast_hash": "c77d9edba9b47325b0dc42c18dfc8284",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_c5eacc16.md": {
+    "mtime": 1791623868.656867,
+    "seen": 1791623914.79239,
+    "ast_hash": "b46ee75edb2ee2f8b077ba80d52fec01",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/09. KIMIA 2627_e9974846.md": {
+    "mtime": 1791623857.140453,
+    "seen": 1791623914.79239,
+    "ast_hash": "e3b08872bacc5d4bc30d5a0628667bea",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_156c0b92.md": {
+    "mtime": 1791623844.6482286,
+    "seen": 1791623914.79239,
+    "ast_hash": "828408d7f29df2113a682cd52f5b469b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_32b08ab9.md": {
+    "mtime": 1791623857.4760268,
+    "seen": 1791623914.79239,
+    "ast_hash": "6e92cfb0b2f09d750d3de095586b0a79",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_39a54b95.md": {
+    "mtime": 1791623831.730812,
+    "seen": 1791623914.79239,
+    "ast_hash": "0628d875337a762b65e82e9ceeb2c6be",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_63791420.md": {
+    "mtime": 1791623863.1569884,
+    "seen": 1791623914.79239,
+    "ast_hash": "f5af37256f71137c0f3d63b72e9ae641",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_80652a58.md": {
+    "mtime": 1791623869.007052,
+    "seen": 1791623914.79239,
+    "ast_hash": "4a07fba0bca5113b451cf1ea17be8360",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_e229d073.md": {
+    "mtime": 1791623838.830907,
+    "seen": 1791623914.79239,
+    "ast_hash": "3ec428c56fc624fd18438f53775ac15e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. BIOLOGI 2627_e28af052.md": {
+    "mtime": 1791623850.9601846,
+    "seen": 1791623914.79239,
+    "ast_hash": "84d371d4a0172a1a3bf948348bf76eb8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. SOSIOLOGI 2627_01c8c152.md": {
+    "mtime": 1791623874.6307957,
+    "seen": 1791623914.79239,
+    "ast_hash": "a42f2aff9a57a8b3c7c1419645c04d94",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/10. SOSIOLOGI 2627_4bcc8c69.md": {
+    "mtime": 1791623878.6194825,
+    "seen": 1791623914.79239,
+    "ast_hash": "0a7f9a2b216427de58d23b225330140c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. MANDARIN 2627_8c21d4b6.md": {
+    "mtime": 1791623878.9663825,
+    "seen": 1791623914.7933905,
+    "ast_hash": "d5467f2b37bb33e19114ba32f739eb89",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. MANDARIN 2627_c2112e2d.md": {
+    "mtime": 1791623874.9749532,
+    "seen": 1791623914.7933905,
+    "ast_hash": "713ddc265e7c7650bc87563b0bec4632",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. MATEMATIKA TK LANJUT 2627_1a48b741.md": {
+    "mtime": 1791623857.858723,
+    "seen": 1791623914.7933905,
+    "ast_hash": "8636568d2c70c91c84612677ae39af56",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. MATEMATIKA TK LANJUT 2627_1da89a3f.md": {
+    "mtime": 1791623869.4110131,
+    "seen": 1791623914.7933905,
+    "ast_hash": "315b32b405a778d2bc0e704c1ad51030",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. MATEMATIKA TK LANJUT 2627_e603a326.md": {
+    "mtime": 1791623863.638372,
+    "seen": 1791623914.7933905,
+    "ast_hash": "032ea2a1f28d2a9c9dd3dca443408088",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. SEJARAH 2627_64a1e514.md": {
+    "mtime": 1791623851.6181288,
+    "seen": 1791623914.7933905,
+    "ast_hash": "9195c311ef32a4f815473163bacf6a6c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. SEJARAH 2627_664a201e.md": {
+    "mtime": 1791623839.144668,
+    "seen": 1791623914.7933905,
+    "ast_hash": "8fc656cc57a47a6afd8b501da889cc75",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. SEJARAH 2627_ea106624.md": {
+    "mtime": 1791623832.1556633,
+    "seen": 1791623914.7933905,
+    "ast_hash": "c4b71eb9cbd1ebc62f6fb953bc12905d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/11. SEJARAH 2627_f28ce1cb.md": {
+    "mtime": 1791623845.0655148,
+    "seen": 1791623914.7933905,
+    "ast_hash": "f0d9c8df8fe59b557d46a7d5086b1531",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. FISIKA 2627_87822b75.md": {
+    "mtime": 1791623864.1476762,
+    "seen": 1791623914.7933905,
+    "ast_hash": "d62ad8d279393f9afa56ab5508a16992",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. FISIKA 2627_eb9d8b0d.md": {
+    "mtime": 1791623858.5511637,
+    "seen": 1791623914.7933905,
+    "ast_hash": "76d5b526c15d7eb9eadad13b74b460e8",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. GEOGRAFI 2627_1a9b198c.md": {
+    "mtime": 1791623845.4146953,
+    "seen": 1791623914.7933905,
+    "ast_hash": "aa8821be617704e6d91f9437d900411a",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. GEOGRAFI 2627_1add8305.md": {
+    "mtime": 1791623832.6029415,
+    "seen": 1791623914.7933905,
+    "ast_hash": "7f728142240f45b01b3e565b2576b991",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. GEOGRAFI 2627_27e6ec29.md": {
+    "mtime": 1791623879.551013,
+    "seen": 1791623914.7933905,
+    "ast_hash": "0728b7c295930e3bf9fa0a74e56d0a25",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. GEOGRAFI 2627_3d0d75a1.md": {
+    "mtime": 1791623851.9782498,
+    "seen": 1791623914.7933905,
+    "ast_hash": "973820d2b76375937571810bb512190e",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. GEOGRAFI 2627_3fae934d.md": {
+    "mtime": 1791623839.4516735,
+    "seen": 1791623914.7933905,
+    "ast_hash": "88069ecaca85c296e1f76e1874edd44b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. TIK 2627_1bfcfd99.md": {
+    "mtime": 1791623869.7210834,
+    "seen": 1791623914.7933905,
+    "ast_hash": "30e78915c4fd9bbc100a8aa8d4c24a82",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/12. TIK 2627_abd6d45d.md": {
+    "mtime": 1791623875.2907355,
+    "seen": 1791623914.7933905,
+    "ast_hash": "ba1e19ad42ca33cadb1caf7ac084d890",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/13. SOSIOLOGI 2627_1da28e07.md": {
+    "mtime": 1791623845.8580477,
+    "seen": 1791623914.7943904,
+    "ast_hash": "92b4b760dd7eac624c60e70e67b1c3ff",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/13. SOSIOLOGI 2627_622df0b3.md": {
+    "mtime": 1791623833.0416324,
+    "seen": 1791623914.7943904,
+    "ast_hash": "c3afd4943ea57c3b1c19615a574e97d4",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/13. SOSIOLOGI 2627_89ece2e5.md": {
+    "mtime": 1791623852.306796,
+    "seen": 1791623914.7943904,
+    "ast_hash": "d39ef9c89bed1923bafae4a7b136f2b9",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/13. SOSIOLOGI 2627_b7e98ccd.md": {
+    "mtime": 1791623840.134107,
+    "seen": 1791623914.7943904,
+    "ast_hash": "f965cd40a95db03ad1841b77fab345cc",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/14. EKONOMI 2627_03d83261.md": {
+    "mtime": 1791623833.3989477,
+    "seen": 1791623914.7943904,
+    "ast_hash": "f3cfe6b799dd4ce891f2a0319c0e8131",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/14. EKONOMI 2627_3ca08df7.md": {
+    "mtime": 1791623852.616102,
+    "seen": 1791623914.7943904,
+    "ast_hash": "17bb8ab41c9abce7f23be6ad39a3c24b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/14. EKONOMI 2627_838ca2ec.md": {
+    "mtime": 1791623846.50984,
+    "seen": 1791623914.7943904,
+    "ast_hash": "5f9728ba4099cf485d3b052096b56290",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/14. EKONOMI 2627_e92a87c4.md": {
+    "mtime": 1791623840.7527528,
+    "seen": 1791623914.7943904,
+    "ast_hash": "2ab533ec5af82b1eadb4c67da05b16bd",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/15. BING 2627_37ea24ef.md": {
+    "mtime": 1791623841.2308047,
+    "seen": 1791623914.7953901,
+    "ast_hash": "3537b9be5fb5bde87a308eca02ba6057",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/15. BING 2627_b7af1e64.md": {
+    "mtime": 1791623852.9397712,
+    "seen": 1791623914.7953901,
+    "ast_hash": "4f939b1961e389948de1a7041f0c7708",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/15. BING 2627_cd1380bf.md": {
+    "mtime": 1791623847.11051,
+    "seen": 1791623914.7953901,
+    "ast_hash": "0bbfd3a656ac81dc2a9e48e49c39c8fa",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/15. BING 2627_e370b190.md": {
+    "mtime": 1791623834.0930908,
+    "seen": 1791623914.7953901,
+    "ast_hash": "e450613450a223dd38c20ba05a1d87c9",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/16. MANDARIN 2627_01678591.md": {
+    "mtime": 1791623834.7946415,
+    "seen": 1791623914.7953901,
+    "ast_hash": "01e2d5a1ae12ba699564669bb67a90c2",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/16. MANDARIN 2627_54acc37e.md": {
+    "mtime": 1791623847.4161656,
+    "seen": 1791623914.7963963,
+    "ast_hash": "1e3ff7618872da7ebf0fefce7720366b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/16. MANDARIN 2627_c3712271.md": {
+    "mtime": 1791623841.5348377,
+    "seen": 1791623914.7963963,
+    "ast_hash": "954a06e69c73f82027a8ed549488bfec",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/16. MANDARIN 2627_e7a45790.md": {
+    "mtime": 1791623853.2594526,
+    "seen": 1791623914.7963963,
+    "ast_hash": "988cc5b0be12ccbc67f34c5224cc2fb9",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/academic/ClassCurriculumModal.tsx": {
+    "mtime": 1791639660.0879488,
+    "seen": 1791640691.4636896,
+    "ast_hash": "80fe34d09ee7de3ae03b24b7abee22c1",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/promotions/ElectivesTab.tsx": {
+    "mtime": 1791639619.3448212,
+    "seen": 1791640691.480683,
+    "ast_hash": "4b2c7c5a38ae103333c56fbfd791988c",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/promotions/GraduationTab.tsx": {
+    "mtime": 1791628087.0158243,
+    "seen": 1791628359.5877297,
+    "ast_hash": "63a03d9c90ad82be331a58785f92718d",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/promotions/PromotionsView.tsx": {
+    "mtime": 1791633848.6325958,
+    "seen": 1791634839.3162422,
+    "ast_hash": "273f6a83326e603504221245053fe1a8",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/promotions/RolloverTab.tsx": {
+    "mtime": 1791639629.4866316,
+    "seen": 1791640691.4827547,
+    "ast_hash": "7a61ed1fa1eb6c58405e0e53b4f706ec",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/promotions/index.ts": {
+    "mtime": 1791628114.6816833,
+    "seen": 1791628359.5877297,
+    "ast_hash": "a70c091d27b50d2351d6729346d52e17",
+    "semantic_hash": ""
+  },
+  ".agents/skills/DESIGN.MD": {
+    "mtime": 1791627783.9963872,
+    "seen": 1791628359.596069,
+    "ast_hash": "0e62577ad139662ad88fabac9eec332c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/brandkit/SKILL.md": {
+    "mtime": 1791627213.8790264,
+    "seen": 1791628359.596069,
+    "ast_hash": "7491f8fb77b0ebf517b758d096ac4ab4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design-taste-frontend-v1/SKILL.md": {
+    "mtime": 1791627213.8951068,
+    "seen": 1791628359.596069,
+    "ast_hash": "05b271f9985412ac9c081a0511bb6cbe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/design-taste-frontend/SKILL.md": {
+    "mtime": 1791627213.8967347,
+    "seen": 1791628359.596069,
+    "ast_hash": "648c8bf98f84fbe7f14bf2da035c57fe",
+    "semantic_hash": ""
+  },
+  ".agents/skills/full-output-enforcement/SKILL.md": {
+    "mtime": 1791627213.8871012,
+    "seen": 1791628359.596069,
+    "ast_hash": "2072dc2c1357dc9cd6384d1f441e05c3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/gpt-taste/SKILL.md": {
+    "mtime": 1791627213.8810263,
+    "seen": 1791628359.596069,
+    "ast_hash": "e2a7560cbfce7a853dd8f65eca12c103",
+    "semantic_hash": ""
+  },
+  ".agents/skills/high-end-visual-design/SKILL.md": {
+    "mtime": 1791627213.8891094,
+    "seen": 1791628359.596069,
+    "ast_hash": "64f7c1069a5a3d18797950d8fac7b63a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/image-to-code/SKILL.md": {
+    "mtime": 1791627213.883085,
+    "seen": 1791628359.596069,
+    "ast_hash": "b18a810930da9c6b558b15c85bc74007",
+    "semantic_hash": ""
+  },
+  ".agents/skills/imagegen-frontend-mobile/SKILL.md": {
+    "mtime": 1791627213.883085,
+    "seen": 1791628359.596069,
+    "ast_hash": "6253c18387ca5d561a945ffe14e70d54",
+    "semantic_hash": ""
+  },
+  ".agents/skills/imagegen-frontend-web/SKILL.md": {
+    "mtime": 1791627213.8850937,
+    "seen": 1791628359.596069,
+    "ast_hash": "728f55ab7e44330e78aac4ca8331d83a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/industrial-brutalist-ui/SKILL.md": {
+    "mtime": 1791627213.880026,
+    "seen": 1791628359.596069,
+    "ast_hash": "da7f92d7e3b8b526ecbd71009fe973ca",
+    "semantic_hash": ""
+  },
+  ".agents/skills/minimalist-ui/SKILL.md": {
+    "mtime": 1791627213.8871012,
+    "seen": 1791628359.596069,
+    "ast_hash": "32f8681f79a681d00a4b72ddce4415b1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/redesign-existing-projects/SKILL.md": {
+    "mtime": 1791627213.8891094,
+    "seen": 1791628359.596069,
+    "ast_hash": "c8d729e3e807df37dcd5e6262c9b8843",
+    "semantic_hash": ""
+  },
+  ".agents/skills/stitch-design-taste/DESIGN.md": {
+    "mtime": 1791627213.8920689,
+    "seen": 1791628359.596069,
+    "ast_hash": "7f8c91aeecc8983b687965c2fc23438c",
+    "semantic_hash": ""
+  },
+  ".agents/skills/stitch-design-taste/SKILL.md": {
+    "mtime": 1791627213.892751,
+    "seen": 1791628359.596069,
+    "ast_hash": "fcbb4f37d67a66a53013b484dcfc9f25",
+    "semantic_hash": ""
+  },
+  "frontend/logo.png": {
+    "mtime": 1791628810.771724,
+    "seen": 1791629395.9855552,
+    "ast_hash": "2eed2354623d29c477c161124b7a5140",
+    "semantic_hash": ""
+  },
+  "frontend/public/logo.png": {
+    "mtime": 1791628810.771724,
+    "seen": 1791629395.9865592,
+    "ast_hash": "2eed2354623d29c477c161124b7a5140",
+    "semantic_hash": ""
+  },
+  "frontend/src/assets/logo.png": {
+    "mtime": 1791628810.771724,
+    "seen": 1791629395.9865592,
+    "ast_hash": "2eed2354623d29c477c161124b7a5140",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Pagination.tsx": {
+    "mtime": 1791634192.2239974,
+    "seen": 1791634839.2999952,
+    "ast_hash": "709d42af8035dbf620a43c63171a59f1",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/usePagination.ts": {
+    "mtime": 1791644654.9376073,
+    "seen": 1791644756.4014275,
+    "ast_hash": "eb53f84a98df5d7c222f67f31a85f7af",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Controllers/Api/KesiswaanController.php": {
+    "mtime": 1791656453.7577024,
+    "seen": 1791656616.5709555,
+    "ast_hash": "7abeb386be407f89d577cd8dd55e1eff",
+    "semantic_hash": ""
+  },
+  "backend/app/Http/Middleware/EnsureCurriculumAccess.php": {
+    "mtime": 1791653875.4039435,
+    "seen": 1791654871.138316,
+    "ast_hash": "1eab5305093d5258f4a255680f67e04e",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/2026_10_11_000050_alter_users_role_column.php": {
+    "mtime": 1791651516.3342872,
+    "seen": 1791652521.2049973,
+    "ast_hash": "741ec312c353d71fe1bfe543671de85c",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/2026_10_11_000100_create_kesiswaan_tables.php": {
+    "mtime": 1791651433.5777805,
+    "seen": 1791652521.2049973,
+    "ast_hash": "b65a36f14cdfc879027a7f3d175f3261",
+    "semantic_hash": ""
+  },
+  "backend/database/seeders/KesiswaanSeeder.php": {
+    "mtime": 1791654134.308268,
+    "seen": 1791654871.150097,
+    "ast_hash": "8cf53fd968992d562686cc468b045ad5",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/kesiswaan/AttendanceTab.tsx": {
+    "mtime": 1791656477.3465927,
+    "seen": 1791656616.5951629,
+    "ast_hash": "3856fa2970d13bb18f86dfb66514ed9d",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/kesiswaan/BukuMerahTab.tsx": {
+    "mtime": 1791655702.0977058,
+    "seen": 1791655918.0587986,
+    "ast_hash": "33c5a10593028b2ca845a31e7198ba1e",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/kesiswaan/KesiswaanOverviewTab.tsx": {
+    "mtime": 1791655581.3175707,
+    "seen": 1791655918.0587986,
+    "ast_hash": "ae9dff3696f5cb02c98c2cf25b0ae98f",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/kesiswaan/ViolationsTab.tsx": {
+    "mtime": 1791656498.3678224,
+    "seen": 1791656616.5951629,
+    "ast_hash": "10255f8e6c12bd62a7cea2c62b26bdc4",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/kesiswaan/index.ts": {
+    "mtime": 1791652008.8525918,
+    "seen": 1791652521.2351584,
+    "ast_hash": "1b55007cc676532177cf1cef655b7edb",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/KesiswaanPage.tsx": {
+    "mtime": 1791655558.5506065,
+    "seen": 1791655918.0670726,
+    "ast_hash": "c88a13d81430c9246dd492834199cf88",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/kesiswaanService.ts": {
+    "mtime": 1791654388.7779284,
+    "seen": 1791654871.1774917,
+    "ast_hash": "e40601a6644c42db943a07ae262cafe9",
+    "semantic_hash": ""
+  },
+  "frontend/src/types/kesiswaan.ts": {
+    "mtime": 1791654364.9933202,
+    "seen": 1791654871.1790447,
+    "ast_hash": "54b3e696a0e1e3f2b29fb12455c02942",
+    "semantic_hash": ""
+  },
+  "scratch/get_users.php": {
+    "mtime": 1791650826.5291467,
+    "seen": 1791652521.2737567,
+    "ast_hash": "d49a370efb73d33bf75333e4e06c22fe",
+    "semantic_hash": ""
+  },
+  "scratch/inspect_siska.py": {
+    "mtime": 1791650559.8508303,
+    "seen": 1791652521.2737567,
+    "ast_hash": "f854f29779dcb4c974ca3511e003fc4f",
+    "semantic_hash": ""
+  },
+  "scratch/inspect_violations.py": {
+    "mtime": 1791650686.782534,
+    "seen": 1791652521.2737567,
+    "ast_hash": "391e1d031944618f552465357ee0f6e7",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/index.php": {
+    "mtime": 1554222624.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "50dd0a96baaeab121efb445582de3ad4",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/koneksi.php": {
+    "mtime": 1663559685.1019235,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b62ddcc305a82b2080c69a6296c918c2",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/conn.php": {
+    "mtime": 1663559657.1968882,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5ccddef75efdc2ecdf5b2c7b55036e8d",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/index.php": {
+    "mtime": 1562916550.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "7f743c79d96cfad926fee8fa22919a2c",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/SpreadsheetReader.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d37026989ea1bec9e4656ed880eb9d79",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/SpreadsheetReader_CSV.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "91074f03187a41b59b4d7092f5cb8a03",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/SpreadsheetReader_ODS.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "60dcfe4e94a34135f60cfeb39a3abf9f",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/SpreadsheetReader_XLS.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "111767734746509e925f811e66bc4012",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/SpreadsheetReader_XLSX.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "bca0b0c8ce7650f5c55681e68d62b770",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/composer.json": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "21afbc648d81a9d050eb89d627ee7404",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/php-excel-reader/excel_reader2.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "069bd298b641486a80ffc5e988123ca4",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/test.php": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "edad7814fc5e669f4d55225a91a8a606",
+    "semantic_hash": ""
+  },
+  "siska/admin/index.php": {
+    "mtime": 1657603115.4273505,
+    "seen": 1791652521.2752712,
+    "ast_hash": "ce57f8c1c8c0e0b11564fd3094fb2da6",
+    "semantic_hash": ""
+  },
+  "siska/cek_login.php": {
+    "mtime": 1657603108.5549214,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5f61de880347d8fec2360fc0483ab9bc",
+    "semantic_hash": ""
+  },
+  "siska/conn.php": {
+    "mtime": 1663559619.0473561,
+    "seen": 1791652521.2752712,
+    "ast_hash": "a29634ed98bd0507de78c8bcbc586903",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/jquery.js": {
+    "mtime": 1562840408.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "c4947a075fc0882e5c3ab58c9394e391",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/gijgo.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "06a9e1a13819e3777c0a1115ea1169f4",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/gijgo.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "261c5b91fdec568ff41e3e6dbb95a397",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.bg-bg.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "fd6c9624c7c669960fbeef2e4af30a8f",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.bg-bg.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5dc767115ec1006d1d016cb000c59a82",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.de-de.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "221f77c06a57bf94ebd49483766f7784",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.de-de.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "e34e0236deebf513d0a5ac31840fec5a",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.es-es.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2d23ad1f60f2f81ae2565e6a56eb1b3d",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.es-es.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b198334831fa7cb8f8b55f7fb20a54fe",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.fr-fr.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "9955589519f9b8bb96e7ba5fcc04b388",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.fr-fr.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b423b6f9251d4914a954d5bddfa039a0",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.it-it.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b34ec969df611c7cf1a6c6fc91a5d745",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.it-it.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "529ce86e92c3e78e5b83c7b0e84683ce",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.ja-jp.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "84634419cf5012768e57610e8f22df3b",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.ja-jp.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "6d5083d6c2df38a391415fdcb4a431bc",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.pt-br.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "cd4f8cc3d26af796f059a3a10130fe0f",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.pt-br.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d045cd6b2f4de76f1fc5618aba03d4aa",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.ru-ru.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "a1a7ac3ef6a765cbce85b9ba94e59e1d",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.ru-ru.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "54a8f7f1e95bcafc6ef8c63454c8094d",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.tr-tr.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "6b92db293a68a022f0cd550ad217f9fa",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.tr-tr.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d20cb30d6101726d365a695448797a35",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.zh-cn.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2083501c496017fdb9be67adda8ec6ad",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.zh-cn.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "bd09ba882cbefb0a977cc27f6d7599b1",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.zh-tw.js": {
+    "mtime": 1552445342.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "731c4f8029d97adbd213a94fc71ee950",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/js/messages/messages.zh-tw.min.js": {
+    "mtime": 1552445344.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "335c15dbe676e78af591909d20440812",
+    "semantic_hash": ""
+  },
+  "siska/guru/data_prestasi.php": {
+    "mtime": 1701317420.5086572,
+    "seen": 1791652521.2752712,
+    "ast_hash": "f204146be8d69ad7b34c21176b8801a0",
+    "semantic_hash": ""
+  },
+  "siska/guru/edit_ekskul.php": {
+    "mtime": 1657603109.1316102,
+    "seen": 1791652521.2752712,
+    "ast_hash": "a5b481671e4fdcf5f54937e6c5393ee2",
+    "semantic_hash": ""
+  },
+  "siska/guru/edit_prestasi.php": {
+    "mtime": 1695971925.44362,
+    "seen": 1791652521.2752712,
+    "ast_hash": "8f82212adbd0c425a8d49f267e4761c2",
+    "semantic_hash": ""
+  },
+  "siska/guru/ekskul.php": {
+    "mtime": 1657603109.140612,
+    "seen": 1791652521.2752712,
+    "ast_hash": "4b5fc5c3e742641155e34e717ba0e6f1",
+    "semantic_hash": ""
+  },
+  "siska/guru/getEkskul.php": {
+    "mtime": 1626270862.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "a51662b62c11e2f4d37981667986fb33",
+    "semantic_hash": ""
+  },
+  "siska/guru/getEkskul2.php": {
+    "mtime": 1626270880.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "82e7c69603cf9ec01399b8a07d3f55f7",
+    "semantic_hash": ""
+  },
+  "siska/guru/hapus_prestasi.php": {
+    "mtime": 1626270892.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "8f8f12af3e009d8c7b03a5e89e23128a",
+    "semantic_hash": ""
+  },
+  "siska/guru/index.php": {
+    "mtime": 1657872372.637882,
+    "seen": 1791652521.2752712,
+    "ast_hash": "3707f1917cf017acbba51cd8e795cb16",
+    "semantic_hash": ""
+  },
+  "siska/guru/input_prestasi.php": {
+    "mtime": 1657961047.0093615,
+    "seen": 1791652521.2752712,
+    "ast_hash": "99ce6e278c49810af3a61d0983d4bc19",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/batal.js": {
+    "mtime": 1626266064.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "311eab9e19154159ed1d2d0535ad72f9",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/bootstrap_prestasi.js": {
+    "mtime": 1517227836.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "fb81549ee2896513a1ed5714b1b1a0f0",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/config.js": {
+    "mtime": 1626265794.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2f2312cb45d546970057599fad662346",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/config_perilaku.js": {
+    "mtime": 1563957536.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "9e02819589fa89e10c9565c2f718d24f",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/getData.js": {
+    "mtime": 1564480552.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "0ac118e62c12602e6fc4e7e213a2ded8",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/jquery.min.js": {
+    "mtime": 1529573056.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2f6b11a7e914718e0290410e85366fe9",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/jquery_prestasi.js": {
+    "mtime": 1517227836.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "8777f761b8463a858236c246bedbce92",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/js/select2.full.min.js": {
+    "mtime": 1563628602.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "0a96cf2d3a193019a91b76f2073f9214",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/js/select2.js": {
+    "mtime": 1564722616.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "030f4c8c5ddf55982ed698f25254276f",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/script_prestasi.js": {
+    "mtime": 1565783458.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "251b3f0d51427b71122169ecf5245ed3",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/select2.full.js": {
+    "mtime": 1564641944.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d351819b40bb4d87d965427e0ba63ebd",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/select2.full.min.js": {
+    "mtime": 1563628602.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "0a96cf2d3a193019a91b76f2073f9214",
+    "semantic_hash": ""
+  },
+  "siska/guru/js/select2.js": {
+    "mtime": 1564722616.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "030f4c8c5ddf55982ed698f25254276f",
+    "semantic_hash": ""
+  },
+  "siska/guru/option_kelas.php": {
+    "mtime": 1626270956.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "84d3f779acc38663a9ebea27582ea075",
+    "semantic_hash": ""
+  },
+  "siska/guru/option_perilaku.php": {
+    "mtime": 1626270966.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "6b9b1cb3b6985722483ebab6399f8961",
+    "semantic_hash": ""
+  },
+  "siska/guru/perilaku.php": {
+    "mtime": 1657874878.279927,
+    "seen": 1791652521.2752712,
+    "ast_hash": "35959d218edbcb6dbdcdc4f05e388f4e",
+    "semantic_hash": ""
+  },
+  "siska/guru/prestasi.php": {
+    "mtime": 1728267582.9719532,
+    "seen": 1791652521.2752712,
+    "ast_hash": "ad7e594d5eb4cb274e6bf4c365c65cb3",
+    "semantic_hash": ""
+  },
+  "siska/guru/remove.php": {
+    "mtime": 1626271082.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5425254fd8f0df9b9fefa4fed715ecca",
+    "semantic_hash": ""
+  },
+  "siska/guru/simpan_ekskul.php": {
+    "mtime": 1626271090.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "069d3778935087bfa16252767761c075",
+    "semantic_hash": ""
+  },
+  "siska/guru/simpan_perilaku.php": {
+    "mtime": 1657962915.2487648,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d1737ca11585a4bfd423c7da763918b8",
+    "semantic_hash": ""
+  },
+  "siska/guru/simpan_presensi.php": {
+    "mtime": 1630042728.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "ea226debbf5637d29fe9669060cb4b3c",
+    "semantic_hash": ""
+  },
+  "siska/guru/update_prestasi.php": {
+    "mtime": 1626271122.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "82d4c698c5c986c3bb2be48773c05976",
+    "semantic_hash": ""
+  },
+  "siska/guru/view_prestasi.php": {
+    "mtime": 1637914669.4464984,
+    "seen": 1791652521.2752712,
+    "ast_hash": "cb3c3abcb98491bdc05e69ac43c3ebe6",
+    "semantic_hash": ""
+  },
+  "siska/index.php": {
+    "mtime": 1657603132.5386155,
+    "seen": 1791652521.2752712,
+    "ast_hash": "8707dc3372f4eb2c2cb71c413cb968cc",
+    "semantic_hash": ""
+  },
+  "siska/kalkulasikehadiran.php": {
+    "mtime": 1657603116.6098757,
+    "seen": 1791652521.2752712,
+    "ast_hash": "c06a0b135eef5b4757775ce2ac53a506",
+    "semantic_hash": ""
+  },
+  "siska/koneksi.php": {
+    "mtime": 1663559677.856546,
+    "seen": 1791652521.2752712,
+    "ast_hash": "27af75bef8f09dfe3e10ccc10b838d35",
+    "semantic_hash": ""
+  },
+  "siska/lib/bootstrap-min-maxcdn.js": {
+    "mtime": 1563418620.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "fb0e635db142b1b9fce20fe2370ec6cc",
+    "semantic_hash": ""
+  },
+  "siska/lib/bootstrap.js": {
+    "mtime": 1562844002.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "95697eefe013ce1a1e69c14105d09696",
+    "semantic_hash": ""
+  },
+  "siska/lib/config.js": {
+    "mtime": 1563510234.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2f2312cb45d546970057599fad662346",
+    "semantic_hash": ""
+  },
+  "siska/lib/font-awesome-solid.js": {
+    "mtime": 1562840974.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "9c676f7ae151a1a6e7ed28fa41ca6b2f",
+    "semantic_hash": ""
+  },
+  "siska/lib/font-awesome.js": {
+    "mtime": 1562841042.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "aa5c136a133ff39dce030ead932ed956",
+    "semantic_hash": ""
+  },
+  "siska/lib/jquery-1.12.4.js": {
+    "mtime": 1562843538.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5694e28b6051be4f9fa6994be5183191",
+    "semantic_hash": ""
+  },
+  "siska/lib/jquery-cdn.js": {
+    "mtime": 1562843128.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "21d1ba1a6c9af33fc33f06b224480e9d",
+    "semantic_hash": ""
+  },
+  "siska/lib/jquery-min-google.js": {
+    "mtime": 1563418694.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "25a4757b2ef1bec5f437944a7e33ff77",
+    "semantic_hash": ""
+  },
+  "siska/lib/jquery.min.js": {
+    "mtime": 1529573056.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2f6b11a7e914718e0290410e85366fe9",
+    "semantic_hash": ""
+  },
+  "siska/lib/popper.js": {
+    "mtime": 1562843160.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "544f53792f8b038a21a040075b0d9ba8",
+    "semantic_hash": ""
+  },
+  "siska/logout.php": {
+    "mtime": 1657602592.1099145,
+    "seen": 1791652521.2752712,
+    "ast_hash": "bc115f3173939005a8bbc99d48bc35ef",
+    "semantic_hash": ""
+  },
+  "siska/piket/BAK/getData.js": {
+    "mtime": 1658108025.7669706,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b03bded5f47a1df7604739fbfa41127d",
+    "semantic_hash": ""
+  },
+  "siska/piket/BAK/getTambahAbsen.php": {
+    "mtime": 1658108581.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "c11d52f29f0a9a8d36dc7b95fa79ae14",
+    "semantic_hash": ""
+  },
+  "siska/piket/BAK/index.php": {
+    "mtime": 1658107973.6986592,
+    "seen": 1791652521.2752712,
+    "ast_hash": "48a2e4ce368390548057391858f3927e",
+    "semantic_hash": ""
+  },
+  "siska/piket/ajax_user.php": {
+    "mtime": 1658114810.2047164,
+    "seen": 1791652521.2752712,
+    "ast_hash": "737fe9dd3e2090c3547c3538820fcde3",
+    "semantic_hash": ""
+  },
+  "siska/piket/get_siswa.php": {
+    "mtime": 1658115325.7413633,
+    "seen": 1791652521.2752712,
+    "ast_hash": "8bfbeb3cc159e3493242ddd09aa82b47",
+    "semantic_hash": ""
+  },
+  "siska/piket/index.php": {
+    "mtime": 1658137731.7454343,
+    "seen": 1791652521.2752712,
+    "ast_hash": "43cd85eadd37886561190f5df43d3bb9",
+    "semantic_hash": ""
+  },
+  "siska/piket/jquery.js": {
+    "mtime": 1515651050.5282502,
+    "seen": 1791652521.2752712,
+    "ast_hash": "10092eee563dec2dca82b77d2cf5a1ae",
+    "semantic_hash": ""
+  },
+  "siska/piket/simpan_spesial.php": {
+    "mtime": 1658136057.7803133,
+    "seen": 1791652521.2752712,
+    "ast_hash": "785adf609f93b07d227aab3514d671b3",
+    "semantic_hash": ""
+  },
+  "siska/rekappresensi.php": {
+    "mtime": 1752736968.7725866,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5d3c878ccac5d29238ef25719d3b71a0",
+    "semantic_hash": ""
+  },
+  "siska/sekretaris/absen.php": {
+    "mtime": 1657872784.2667558,
+    "seen": 1791652521.2752712,
+    "ast_hash": "47c6c32ed6591d06ddc18529f95c99d3",
+    "semantic_hash": ""
+  },
+  "siska/sekretaris/index.php": {
+    "mtime": 1658800640.0776742,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5408b1a2a3d39b0f9bdb648584939fdf",
+    "semantic_hash": ""
+  },
+  "siska/sekretaris/looping.js": {
+    "mtime": 1563949096.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d065f5c27b1e95ca92fa0146cc97e055",
+    "semantic_hash": ""
+  },
+  "siska/sekretaris/simpan_absen.php": {
+    "mtime": 1657971349.830915,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2c881ac2e3f43aa3c43f8063214b4df0",
+    "semantic_hash": ""
+  },
+  "siska/sekretaris/tes.php": {
+    "mtime": 1568017150.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d628e00c98f72e1a0de7f69a2082a112",
+    "semantic_hash": ""
+  },
+  "siska/tanggal.php": {
+    "mtime": 1638244604.624655,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2ba7070891eafff41f17d4e506899993",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/absen_semester.php": {
+    "mtime": 1657603109.559211,
+    "seen": 1791652521.2752712,
+    "ast_hash": "1747a502a2ff66fd7698e7654c5f68cd",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/absenfiktif.php": {
+    "mtime": 1657965726.079785,
+    "seen": 1791652521.2752712,
+    "ast_hash": "f6b7f24c1c89938cecd0ec19e52842cd",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/absenfiktif2.php": {
+    "mtime": 1657965725.5010529,
+    "seen": 1791652521.2752712,
+    "ast_hash": "26563777d8dfb522774d5c5e8a9c7bd5",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/editAbsen.php": {
+    "mtime": 1657965724.912749,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b894210a019e5a49d66fd4d76cc9e024",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/ekskul.php": {
+    "mtime": 1657603109.564212,
+    "seen": 1791652521.2752712,
+    "ast_hash": "6f0e1635e676fd383ebb8733f9fb45c5",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getAbsen.php": {
+    "mtime": 1764647905.2795506,
+    "seen": 1791652521.2752712,
+    "ast_hash": "fdbc06acfbdecdc8dd2765be97702fe0",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getData.js": {
+    "mtime": 1637295281.1316295,
+    "seen": 1791652521.2752712,
+    "ast_hash": "66ab4d94b1e75de4a670d9c200ab31ad",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getDetailPerilaku.php": {
+    "mtime": 1666930758.0741885,
+    "seen": 1791652521.2752712,
+    "ast_hash": "d71bc09f524ea588fb06c5ae36456862",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getEditAbsen.php": {
+    "mtime": 1657965728.9977298,
+    "seen": 1791652521.2752712,
+    "ast_hash": "407ad702e6a39022f584ffedc699545d",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getEditTerlambat.php": {
+    "mtime": 1657965714.118228,
+    "seen": 1791652521.2752712,
+    "ast_hash": "a0482fb0d137fb377955353c83ced328",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getPerilaku.php": {
+    "mtime": 1752487337.8861194,
+    "seen": 1791652521.2752712,
+    "ast_hash": "0c4181c673a825d1895117e2c898c1c8",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getRekap.js": {
+    "mtime": 1568080284.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "7e3f04569edaf383ba2557d8cc8390d6",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getSemester.php": {
+    "mtime": 1664517978.1840453,
+    "seen": 1791652521.2752712,
+    "ast_hash": "3c4b5a190691a8c1e84dd8560d62173b",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getTambahAbsen.php": {
+    "mtime": 1694484522.2862904,
+    "seen": 1791652521.2752712,
+    "ast_hash": "bc8387b12dae8315247cec40a1b7319c",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getTambahTerlambat.php": {
+    "mtime": 1568077416.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "b26296dc1eab115df3eff81407d8228f",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/getTerlambat.php": {
+    "mtime": 1664348575.0876398,
+    "seen": 1791652521.2752712,
+    "ast_hash": "a8ec3618405c380f8d282a8d0b8054ff",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/hapusAbsen.php": {
+    "mtime": 1650537588.073556,
+    "seen": 1791652521.2752712,
+    "ast_hash": "fcab8b83b4a74494169120573924de99",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/hapusTerlambat.php": {
+    "mtime": 1568078744.0,
+    "seen": 1791652521.2752712,
+    "ast_hash": "8c63dcfb1cf23137c3c5bc3e0ce21794",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/index.php": {
+    "mtime": 1664430217.401172,
+    "seen": 1791652521.2752712,
+    "ast_hash": "5521c6b08f26ff98143150d26f9be1cb",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/perilaku.php": {
+    "mtime": 1657603109.5862174,
+    "seen": 1791652521.2752712,
+    "ast_hash": "e57ccc0822bd0f93dd80cd230907d05f",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/prestasi.php": {
+    "mtime": 1701317216.9958138,
+    "seen": 1791652521.2752712,
+    "ast_hash": "f83eeb46059e8463f6ee3e22d633fd78",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/sikapsosial.php": {
+    "mtime": 1639131707.8318326,
+    "seen": 1791652521.2752712,
+    "ast_hash": "0ffed9ee4a49927e74ed02160f9d180e",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/simpanAbsen.php": {
+    "mtime": 1657971337.5117514,
+    "seen": 1791652521.2752712,
+    "ast_hash": "f8e811efd92eccef0bb56731c42e549b",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/simpanPerilaku.php": {
+    "mtime": 1657965714.22325,
+    "seen": 1791652521.2752712,
+    "ast_hash": "54a7b71999720ac32b03d32a19135c70",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/terlambat.php": {
+    "mtime": 1694568576.6285655,
+    "seen": 1791652521.2752712,
+    "ast_hash": "2de0859e8520def08dc88b3a1b649301",
+    "semantic_hash": ""
+  },
+  "siska/walikelas/terlambat_semester.php": {
+    "mtime": 1657603109.6032226,
+    "seen": 1791652521.2752712,
+    "ast_hash": "342d53b1424018304e3b668441e00f62",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Contoh_0b256e19.md": {
+    "mtime": 1791652478.8997545,
+    "seen": 1791652521.388092,
+    "ast_hash": "0df9dc3c21e82f680647b5ec021d5897",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Contoh_732ed97a.md": {
+    "mtime": 1791652479.3856883,
+    "seen": 1791652521.388092,
+    "ast_hash": "0df9dc3c21e82f680647b5ec021d5897",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/DATA 8355 SISWA KELAS  10 _acecf35b.md": {
+    "mtime": 1791652479.6466804,
+    "seen": 1791652521.388092,
+    "ast_hash": "668824395b894e85dedbb182825264ab",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Pembagian Tugas Mengajar 2021 SMA Reguler Revisi 18 JUNI_abbd0d5a.md": {
+    "mtime": 1791652485.3451686,
+    "seen": 1791652521.3897572,
+    "ast_hash": "e8d3edbf8e64bc2ad63858d17bc33855",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/form 8355 2020-2021 (XI)_bfdc2824.md": {
+    "mtime": 1791652485.4596772,
+    "seen": 1791652521.3924258,
+    "ast_hash": "9ca084da134f96fbd8e92a23d0f3cc74",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/form 8355 2020-2021 (XII)_2c2715bc.md": {
+    "mtime": 1791652485.6033306,
+    "seen": 1791652521.3924258,
+    "ast_hash": "8893d17d0d597375928710e9bc10aab6",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/kall_05097a99.md": {
+    "mtime": 1791652485.640671,
+    "seen": 1791652521.393047,
+    "ast_hash": "1c13892b40c8e9f2127ff7cdecddcbfd",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/mahasiswa_be391873.md": {
+    "mtime": 1791652479.4142103,
+    "seen": 1791652521.393047,
+    "ast_hash": "dbe0483ecc199fe22546f3618648ceac",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/tb_mapel_82c82fa9.md": {
+    "mtime": 1791652479.4810293,
+    "seen": 1791652521.39424,
+    "ast_hash": "19b86104d1502e073093c478d97447c3",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/tb_pelanggaran_buku_merah_5adc7887.md": {
+    "mtime": 1791652479.528366,
+    "seen": 1791652521.39424,
+    "ast_hash": "ceed3fd23bc646700a8adbaad4527584",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/bootstrap-3/index.html": {
+    "mtime": 1498555342.0,
+    "seen": 1791652521.3954508,
+    "ast_hash": "fd748416d400b5b0403af47f76a22bf7",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/bootstrap-3/index2.html": {
+    "mtime": 1510021814.0,
+    "seen": 1791652521.3954508,
+    "ast_hash": "55367ddca15898008b2df61e3679c001",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/bootstrap-3/index3.html": {
+    "mtime": 1510021804.0,
+    "seen": 1791652521.3954508,
+    "ast_hash": "2bdf7db1e93df7fddb90ba58d1076782",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/bootstrap-3/index4.html": {
+    "mtime": 1498555286.0,
+    "seen": 1791652521.3954508,
+    "ast_hash": "b039478ab85e4d62b9c026588a597316",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/bootstrap-3/index5.html": {
+    "mtime": 1498555324.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "f2b2de81e2446f59315a022bc89418b2",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/index.html": {
+    "mtime": 1529372918.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "68522cdc90542c08b166ff7831dcd30a",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/index2.html": {
+    "mtime": 1529372918.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "a5a3749103cc186469cfb1136b160141",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/index3.html": {
+    "mtime": 1529374272.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "109cdd350912636aaaf16a5baa8486b6",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/index4.html": {
+    "mtime": 1529377984.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "2ecfafe22f886f4f8d0df2f4422228ee",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sidebar/index5.html": {
+    "mtime": 1529315034.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "81bb83b679b4eb70f5ea29fe2a0aba1a",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/sort data.html": {
+    "mtime": 1562168680.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "3393a48eeef2b11d25a9ddfdfa82ff1e",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/CHANGELOG.md": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "8d3327b7b2503cd99605cc27159cc5e6",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/LICENSE.md": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "49eef9903e4efc707f0f8865a74baac9",
+    "semantic_hash": ""
+  },
+  "siska/Referensi/test_impor/spreadsheet-reader-master/README.md": {
+    "mtime": 1430333698.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "a9ec0f0966fb0ccd11ee2af7f87fc510",
+    "semantic_hash": ""
+  },
+  "siska/Tabel Untuk SISKA/Yang Perlu Di Lengkapi Setiap Tahun.txt": {
+    "mtime": 1657694168.1791365,
+    "seen": 1791652521.3960183,
+    "ast_hash": "3a2458ab694636885769fe5f9c76bef1",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/catatan.txt": {
+    "mtime": 1625655756.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "7aebfce26ba32afbf8146fa439e16e43",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/list user.txt": {
+    "mtime": 1626036590.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "85ab72c1c871962154dad1db8a372e94",
+    "semantic_hash": ""
+  },
+  "siska/YANG HARUS DIKERJAKAN.txt": {
+    "mtime": 1689562001.4209082,
+    "seen": 1791652521.3960183,
+    "ast_hash": "3e4fdb3b61470779c4834c29b554c528",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/Jadwal Rekap Guru 2021 2022 revisi 5 Juli.pdf": {
+    "mtime": 1625534566.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "a01076fb45d7dbcde767204f0f9068ca",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/Jadwal Rekap Kelas 2021 2022 revisi 5 Juli.pdf": {
+    "mtime": 1625557466.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "a442b6fff09491f372f8d77f5e1df9a8",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/Jadwal per Guru 2021 2022 revisi 5 Juli.pdf": {
+    "mtime": 1626972828.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "abfa5cefa684780c49622e782426a071",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/Jadwal per Guru 21 22 (setelah UB Ganjil) revisi 1.pdf": {
+    "mtime": 1632706097.1185336,
+    "seen": 1791652521.3960183,
+    "ast_hash": "3cb6498b8031ae06d023ae4d0c2e54c7",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/Jadwal per Kelas 2021 2022 revisi 5 Juli.pdf": {
+    "mtime": 1626972832.0,
+    "seen": 1791652521.3960183,
+    "ast_hash": "38b8e560a0da66d1511e72a6dce0dacb",
+    "semantic_hash": ""
+  },
+  "siska/Template Source Data/Jadwal per Kelas 21 22 (setelah UB Ganjil) revisi 1.pdf": {
+    "mtime": 1632706117.4493883,
+    "seen": 1791652521.3960183,
+    "ast_hash": "fc58fbf6d1eac68e77fcf01c0d9cf29a",
+    "semantic_hash": ""
+  },
+  "siska/datepicker/fonts/gijgo-material.svg": {
+    "mtime": 1521625956.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "3e9113d1e218ef8d772be0704852ea37",
+    "semantic_hash": ""
+  },
+  "siska/guru/images/Contoh Baru.jpeg": {
+    "mtime": 1565767058.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e4949bdb5f9077bfed982ca9b7bfadbd",
+    "semantic_hash": ""
+  },
+  "siska/guru/images/loading.gif": {
+    "mtime": 1529573056.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "084ab4fed5430cb2606661fa22192529",
+    "semantic_hash": ""
+  },
+  "siska/images/Contoh 1.jpg": {
+    "mtime": 1565076774.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "40764d49d892bca22959e11f65f9f1d5",
+    "semantic_hash": ""
+  },
+  "siska/images/Contoh 2.jpg": {
+    "mtime": 1565076626.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "60c5e01476f244f2eef27c00a69ce63f",
+    "semantic_hash": ""
+  },
+  "siska/images/Contoh Baru.jpeg": {
+    "mtime": 1565756082.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e4949bdb5f9077bfed982ca9b7bfadbd",
+    "semantic_hash": ""
+  },
+  "siska/images/loading.gif": {
+    "mtime": 1529573056.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "084ab4fed5430cb2606661fa22192529",
+    "semantic_hash": ""
+  },
+  "siska/images/pencil.png": {
+    "mtime": 1564484634.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "60759ba134558d0120de483e30c8d4e5",
+    "semantic_hash": ""
+  },
+  "siska/images/trash.png": {
+    "mtime": 1565001552.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "df9fc458b64126c8b8d36cfd58901586",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2019-08-15-11_22_37_PRESTASI_GURU01.jpg": {
+    "mtime": 1565842958.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "60c5e01476f244f2eef27c00a69ce63f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-07-22-02_12_32_PRESTASI_GURU26.jpeg": {
+    "mtime": 1626937954.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8ec3dc739815e9a782dbd468fe123be7",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-09-08-08_52_24_PRESTASI_GURU10.jpeg": {
+    "mtime": 1631065946.0,
+    "seen": 1791652521.4030185,
+    "ast_hash": "35faeed0e539e5fa23a7816e6a55ff7e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-03_44_07_PRESTASI_novitaarlinda.jpeg": {
+    "mtime": 1638953047.1023283,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8f40ccdd58ccffcdea5d767be9189143",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-03_44_15_PRESTASI_novitaarlinda.jpeg": {
+    "mtime": 1638953055.8377452,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8f40ccdd58ccffcdea5d767be9189143",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-09_10_08_PRESTASI_GURU21.JPG": {
+    "mtime": 1638929408.6485593,
+    "seen": 1791652521.4030185,
+    "ast_hash": "af35bf178673a935996d2e458083d20b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-09_15_59_PRESTASI_GURU21.jpeg": {
+    "mtime": 1638929759.4560466,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8b8850ed5769e9c41549994e189ef761",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-09_34_12_PRESTASI_GURU25.jpeg": {
+    "mtime": 1638930852.862358,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8f40ccdd58ccffcdea5d767be9189143",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-09_38_14_PRESTASI_GURU33.jpeg": {
+    "mtime": 1638931094.900377,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e287a6e3dea6b2cc6dfe12fdd6c01d0e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-08-09_57_20_PRESTASI_GURU25.jpeg": {
+    "mtime": 1638932240.309487,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e287a6e3dea6b2cc6dfe12fdd6c01d0e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_42_15_PRESTASI_GURU13.jpg": {
+    "mtime": 1639114934.7952871,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0bd26f71d206bfe5486406d6602c2f0a",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_42_52_PRESTASI_GURU13.jpg": {
+    "mtime": 1639114972.4857576,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0bd26f71d206bfe5486406d6602c2f0a",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_47_12_PRESTASI_GURU13.jpg": {
+    "mtime": 1639115232.9193623,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aa3c2fcf74000afd61dd3d9214d63e2d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_47_50_PRESTASI_GURU13.jpg": {
+    "mtime": 1639115270.2491431,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aa3c2fcf74000afd61dd3d9214d63e2d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_48_27_PRESTASI_GURU13.jpg": {
+    "mtime": 1639115307.7665854,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aa3c2fcf74000afd61dd3d9214d63e2d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_49_11_PRESTASI_GURU13.jpg": {
+    "mtime": 1639115351.642573,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aa3c2fcf74000afd61dd3d9214d63e2d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-10-12_49_52_PRESTASI_GURU13.jpg": {
+    "mtime": 1639115392.222654,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aa3c2fcf74000afd61dd3d9214d63e2d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-14-03_12_23_PRESTASI_GURU13.png": {
+    "mtime": 1639426343.881352,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c19be62c59d9d4265673ac5ec12aaa54",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-14-03_13_46_PRESTASI_GURU13.png": {
+    "mtime": 1639426426.1284928,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c19be62c59d9d4265673ac5ec12aaa54",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-14-03_14_42_PRESTASI_GURU13.png": {
+    "mtime": 1639426482.3365102,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c19be62c59d9d4265673ac5ec12aaa54",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-14-03_24_02_PRESTASI_GURU13.png": {
+    "mtime": 1639427042.9101138,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c19be62c59d9d4265673ac5ec12aaa54",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-14-03_24_31_PRESTASI_GURU13.png": {
+    "mtime": 1639427071.8076205,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c19be62c59d9d4265673ac5ec12aaa54",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2021-12-14-03_27_28_PRESTASI_GURU13.jpg": {
+    "mtime": 1639427248.9598691,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aa3c2fcf74000afd61dd3d9214d63e2d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-01-10-04_01_44_PRESTASI_GURU25.jpeg": {
+    "mtime": 1641805304.5095527,
+    "seen": 1791652521.4030185,
+    "ast_hash": "f44dd588be0dc5695b2a25ff9a22741f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-01-10-04_05_27_PRESTASI_GURU25.jpeg": {
+    "mtime": 1641805527.0775895,
+    "seen": 1791652521.4030185,
+    "ast_hash": "f44dd588be0dc5695b2a25ff9a22741f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-07-16-03_43_57_PRESTASI_GURU15.jpg": {
+    "mtime": 1657961037.5218766,
+    "seen": 1791652521.4030185,
+    "ast_hash": "2865ecc87e4d88b94f91c34ba2f7185f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-08-18-01_53_46_PRESTASI_GURU10.jpeg": {
+    "mtime": 1660805626.3005364,
+    "seen": 1791652521.4030185,
+    "ast_hash": "4a95f14a4f18e6ec8fd118a77c27f6a9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-11-29-06_57_38_PRESTASI_GURU10.png": {
+    "mtime": 1669679858.117168,
+    "seen": 1791652521.4030185,
+    "ast_hash": "428439c051a5c3c59aef4df6a37a7d3e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-02-01_03_19_PRESTASI_GURU4.jpeg": {
+    "mtime": 1669960999.8382435,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c475f49748fe797d3dbc93e26766bbc9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-02-01_04_58_PRESTASI_GURU15.jpeg": {
+    "mtime": 1669961098.9191973,
+    "seen": 1791652521.4030185,
+    "ast_hash": "9cee5ba04dd2ecb4a9d2308af559cb96",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-05-06_01_50_PRESTASI_GURU26.jpeg": {
+    "mtime": 1670238110.4500678,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c767b9627452b6b70e764b04fb951dc6",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-05-07_36_47_PRESTASI_GURU16.jpeg": {
+    "mtime": 1670200607.4161012,
+    "seen": 1791652521.4030185,
+    "ast_hash": "43a4c3ebc2dc65ac438e09f9dcc7bb8d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-05-07_37_31_PRESTASI_GURU16.jpeg": {
+    "mtime": 1670200651.65307,
+    "seen": 1791652521.4030185,
+    "ast_hash": "43a4c3ebc2dc65ac438e09f9dcc7bb8d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-05-07_38_20_PRESTASI_GURU16.jpeg": {
+    "mtime": 1670200700.0152478,
+    "seen": 1791652521.4030185,
+    "ast_hash": "43a4c3ebc2dc65ac438e09f9dcc7bb8d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-09-10_59_16_PRESTASI_GURU25.png": {
+    "mtime": 1670558356.8739657,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c492e7fec4263bf5f7d0088018f949bd",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-09-11_00_33_PRESTASI_GURU25.png": {
+    "mtime": 1670558433.1551225,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c492e7fec4263bf5f7d0088018f949bd",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-09-11_01_40_PRESTASI_GURU25.png": {
+    "mtime": 1670558500.9518776,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c492e7fec4263bf5f7d0088018f949bd",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-10_33_18_PRESTASI_GURU13.jpeg": {
+    "mtime": 1670815998.3847563,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8d7aaf782c4f56e213574cde5561e840",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-10_34_34_PRESTASI_GURU13.jpeg": {
+    "mtime": 1670816074.0505388,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8d7aaf782c4f56e213574cde5561e840",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-10_36_01_PRESTASI_GURU13.jpeg": {
+    "mtime": 1670816161.1706417,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8d7aaf782c4f56e213574cde5561e840",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-10_37_14_PRESTASI_GURU13.jpeg": {
+    "mtime": 1670816234.344947,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8d7aaf782c4f56e213574cde5561e840",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-10_39_10_PRESTASI_GURU13.jpeg": {
+    "mtime": 1670816350.0025575,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8d7aaf782c4f56e213574cde5561e840",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-10_40_37_PRESTASI_GURU13.jpeg": {
+    "mtime": 1670816437.1517138,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8d7aaf782c4f56e213574cde5561e840",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-12-11_41_35_PRESTASI_GURU33.jpeg": {
+    "mtime": 1670820095.7421374,
+    "seen": 1791652521.4030185,
+    "ast_hash": "f49e9642eba9176d73f8d4c6a1ef9aca",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-04_48_34_PRESTASI_GURU15.jpeg": {
+    "mtime": 1670924914.1852179,
+    "seen": 1791652521.4030185,
+    "ast_hash": "eb08e6397b57ec4ad6cd5b96e7fbc869",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-09_26_34_PRESTASI_GURU24.jpg": {
+    "mtime": 1670898394.565874,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49ef2554ce5b6cd702f8d88c5d47f4eb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-09_29_55_PRESTASI_GURU24.jpg": {
+    "mtime": 1670898595.3905308,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49ef2554ce5b6cd702f8d88c5d47f4eb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-09_32_15_PRESTASI_GURU24.jpg": {
+    "mtime": 1670898735.9558387,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49ef2554ce5b6cd702f8d88c5d47f4eb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-09_37_29_PRESTASI_GURU24.jpg": {
+    "mtime": 1670899049.853907,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49ef2554ce5b6cd702f8d88c5d47f4eb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-10_34_12_PRESTASI_GURU16.png": {
+    "mtime": 1670902452.0239983,
+    "seen": 1791652521.4030185,
+    "ast_hash": "6f60cec72b26fac18845adb359bc2d29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-10_35_15_PRESTASI_GURU16.png": {
+    "mtime": 1670902515.3447702,
+    "seen": 1791652521.4030185,
+    "ast_hash": "6f60cec72b26fac18845adb359bc2d29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-10_58_46_PRESTASI_GURU16.png": {
+    "mtime": 1670903926.1852202,
+    "seen": 1791652521.4030185,
+    "ast_hash": "6f60cec72b26fac18845adb359bc2d29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-11_07_31_PRESTASI_GURU16.png": {
+    "mtime": 1670904451.4788134,
+    "seen": 1791652521.4030185,
+    "ast_hash": "6f60cec72b26fac18845adb359bc2d29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-11_20_55_PRESTASI_GURU16.png": {
+    "mtime": 1670905255.627239,
+    "seen": 1791652521.4030185,
+    "ast_hash": "6f60cec72b26fac18845adb359bc2d29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-11_21_49_PRESTASI_GURU16.png": {
+    "mtime": 1670905309.6229067,
+    "seen": 1791652521.4030185,
+    "ast_hash": "6f60cec72b26fac18845adb359bc2d29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-12_10_38_PRESTASI_GURU7.jpeg": {
+    "mtime": 1670908238.4278467,
+    "seen": 1791652521.4030185,
+    "ast_hash": "ac5a555e25b40fde7c0931a303f12b84",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-12_13_08_PRESTASI_GURU7.jpeg": {
+    "mtime": 1670908388.6430874,
+    "seen": 1791652521.4030185,
+    "ast_hash": "5c7b46ffd44bd34e140131c5c901dbba",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-12_17_13_PRESTASI_GURU7.jpeg": {
+    "mtime": 1670908633.3710513,
+    "seen": 1791652521.4030185,
+    "ast_hash": "4c3b2dd2f8133f40992cd70142e81e56",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-12_23_04_PRESTASI_GURU7.jpeg": {
+    "mtime": 1670908984.111915,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c46f5c28eb4f38107d189f8b5632c2e5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-13-12_28_40_PRESTASI_GURU7.jpeg": {
+    "mtime": 1670909320.4493942,
+    "seen": 1791652521.4030185,
+    "ast_hash": "7b17747a2f575d7c1ac686605a361200",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-10_02_07_PRESTASI_GURU25.png": {
+    "mtime": 1670986927.0299258,
+    "seen": 1791652521.4030185,
+    "ast_hash": "9e2420f17324e8ee54c7e7d7ddd1691c",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-10_03_48_PRESTASI_GURU25.png": {
+    "mtime": 1670987028.16309,
+    "seen": 1791652521.4030185,
+    "ast_hash": "9e2420f17324e8ee54c7e7d7ddd1691c",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-10_47_31_PRESTASI_GURU25.jpg": {
+    "mtime": 1670989651.887836,
+    "seen": 1791652521.4030185,
+    "ast_hash": "9db3ab96ac2dafd33a3a14773ae90e29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-10_49_26_PRESTASI_GURU25.jpg": {
+    "mtime": 1670989766.3460834,
+    "seen": 1791652521.4030185,
+    "ast_hash": "9db3ab96ac2dafd33a3a14773ae90e29",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-10_56_08_PRESTASI_GURU25.jpg": {
+    "mtime": 1670990167.4874728,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f443b6a80af39a18fd80b347ad89975",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-10_58_23_PRESTASI_GURU25.jpg": {
+    "mtime": 1670990303.2267747,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f443b6a80af39a18fd80b347ad89975",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2022-12-14-11_28_32_PRESTASI_GURU25.jpg": {
+    "mtime": 1670992111.9837468,
+    "seen": 1791652521.4030185,
+    "ast_hash": "4d2d16c709686a5408546e4617d176da",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-01-05-04_27_30_PRESTASI_GURU25.jpeg": {
+    "mtime": 1672910850.3400967,
+    "seen": 1791652521.4030185,
+    "ast_hash": "beb2d78959a3daada1f840719571d2c3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-01-05-04_28_10_PRESTASI_GURU25.jpeg": {
+    "mtime": 1672910890.6692262,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0b61ae7535450c7476e9468ba0bd243a",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-03-20-11_01_15_PRESTASI_GURU16.jpeg": {
+    "mtime": 1679284874.950205,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0dde06a77a1461825c87b65f2d6190a3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-22-10_18_18_PRESTASI_GURU19.jpeg": {
+    "mtime": 1684725498.3755329,
+    "seen": 1791652521.4030185,
+    "ast_hash": "ab255045d2adf279e82e66fb9cbfd271",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-25-07_44_34_PRESTASI_GURU10.jpeg": {
+    "mtime": 1684975474.2611942,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8aa9d70213484b73cf0c7b24ee8bad81",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-25-07_48_05_PRESTASI_GURU10.jpeg": {
+    "mtime": 1684975685.444291,
+    "seen": 1791652521.4030185,
+    "ast_hash": "eac1a8112776f894ebcf4cb24537fc64",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-30-04_10_26_PRESTASI_GURU25.jpeg": {
+    "mtime": 1685437826.5201945,
+    "seen": 1791652521.4030185,
+    "ast_hash": "1a30a0edacc9880e50d5c017e5c5c512",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-30-05_12_37_PRESTASI_GURU25.jpeg": {
+    "mtime": 1685441557.349496,
+    "seen": 1791652521.4030185,
+    "ast_hash": "58fb89e45b356f07bfdb8bacb57a338f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-30-05_25_49_PRESTASI_GURU25.jpeg": {
+    "mtime": 1685442349.5355797,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c0c7a5cb334a17ce0fdbb05f61f8f403",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-30-10_59_32_PRESTASI_GURU25.jpeg": {
+    "mtime": 1685419172.6004663,
+    "seen": 1791652521.4030185,
+    "ast_hash": "1b282f8d1c3c5851022d70e971fa8ab6",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-31-09_21_57_PRESTASI_GURU32.jpg": {
+    "mtime": 1685499717.5598392,
+    "seen": 1791652521.4030185,
+    "ast_hash": "cdc13327f2739d26de3e7442cf0d5e18",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-05-31-09_25_50_PRESTASI_GURU32.jpg": {
+    "mtime": 1685499950.0679922,
+    "seen": 1791652521.4030185,
+    "ast_hash": "cdc13327f2739d26de3e7442cf0d5e18",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-05-10_16_35_PRESTASI_GURU21.jpeg": {
+    "mtime": 1685934995.9164705,
+    "seen": 1791652521.4030185,
+    "ast_hash": "1b8e95bcf37142f3f647c6b361a413ba",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-05-10_17_51_PRESTASI_GURU21.jpeg": {
+    "mtime": 1685935071.3359923,
+    "seen": 1791652521.4030185,
+    "ast_hash": "1b8e95bcf37142f3f647c6b361a413ba",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-05-10_18_54_PRESTASI_GURU21.jpeg": {
+    "mtime": 1685935134.4029262,
+    "seen": 1791652521.4030185,
+    "ast_hash": "1b8e95bcf37142f3f647c6b361a413ba",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-11-06_56_59_PRESTASI_GURU2.jpeg": {
+    "mtime": 1686441419.2409284,
+    "seen": 1791652521.4030185,
+    "ast_hash": "8780c0ca2834ad16b667ef19fbc9dc5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-11-07_01_08_PRESTASI_GURU2.jpeg": {
+    "mtime": 1686441668.7368138,
+    "seen": 1791652521.4030185,
+    "ast_hash": "fecb9a3b3db1f7a16477773759cab591",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-11-07_12_30_PRESTASI_GURU2.jpeg": {
+    "mtime": 1686442350.0870912,
+    "seen": 1791652521.4030185,
+    "ast_hash": "68f29353c3420178d42ed1af5ef60fb9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-12-02_37_40_PRESTASI_GURU13.jpeg": {
+    "mtime": 1686555460.747555,
+    "seen": 1791652521.4030185,
+    "ast_hash": "09a72d0f18b79c9fd61b0376e35caf76",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-12-02_38_28_PRESTASI_GURU13.jpeg": {
+    "mtime": 1686555508.813033,
+    "seen": 1791652521.4030185,
+    "ast_hash": "09a72d0f18b79c9fd61b0376e35caf76",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-12-02_39_16_PRESTASI_GURU13.jpeg": {
+    "mtime": 1686555556.0803292,
+    "seen": 1791652521.4030185,
+    "ast_hash": "09a72d0f18b79c9fd61b0376e35caf76",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-12-10_31_42_PRESTASI_GURU32.png": {
+    "mtime": 1686540702.8919015,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0a34729979a6d30b5ce13a5c92529a34",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-13-03_32_45_PRESTASI_GURU25.jpeg": {
+    "mtime": 1686645165.6729648,
+    "seen": 1791652521.4030185,
+    "ast_hash": "2361741260b1b7b8edb03bfb3d7e6424",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-06-13-10_50_20_PRESTASI_GURU7.jpeg": {
+    "mtime": 1686628220.0762434,
+    "seen": 1791652521.4030185,
+    "ast_hash": "f5ad1a7d68244df9cec900f7007a1ce7",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-08-28-12_22_01_PRESTASI_kevinalbertsetiawan.jpg": {
+    "mtime": 1693156921.434981,
+    "seen": 1791652521.4030185,
+    "ast_hash": "ad49662788000e9ae0fce632912e6fe9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-08-28-12_23_19_PRESTASI_GURU16.jpg": {
+    "mtime": 1693156999.1245942,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c1af15863cd70b0d36497c79b32e7382",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-09-12-08_29_45_PRESTASI_GURU19.jpeg": {
+    "mtime": 1694482185.7427585,
+    "seen": 1791652521.4030185,
+    "ast_hash": "7637b780b59110d7208db00b1e2f0b42",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-09-12-08_36_12_PRESTASI_GURU19.jpeg": {
+    "mtime": 1694482572.522814,
+    "seen": 1791652521.4030185,
+    "ast_hash": "f4cb056f8a5168624142f212404cd50c",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-09-19-10_02_07_PRESTASI_GURU16.jpg": {
+    "mtime": 1695135727.8372793,
+    "seen": 1791652521.4030185,
+    "ast_hash": "f7f4fcd24dae97d5f49e392cef4167f9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-10-09-06_30_25_PRESTASI_GURU16.jpg": {
+    "mtime": 1696851025.2853599,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e042e24aed34e884eca6a8f467a8b74c",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-10-20-07_47_25_PRESTASI_GURU16.jpg": {
+    "mtime": 1697762845.1500342,
+    "seen": 1791652521.4030185,
+    "ast_hash": "642632a29af263aa711cfae055f079a5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-11-21-02_41_57_PRESTASI_GURU25.jpeg": {
+    "mtime": 1700552516.5691495,
+    "seen": 1791652521.4030185,
+    "ast_hash": "a59b9619db0e96c7321ab092f531bc83",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-11-21-02_43_50_PRESTASI_GURU25.jpeg": {
+    "mtime": 1700552630.803128,
+    "seen": 1791652521.4030185,
+    "ast_hash": "a59b9619db0e96c7321ab092f531bc83",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-11-21-02_44_52_PRESTASI_GURU25.jpeg": {
+    "mtime": 1700552692.4137645,
+    "seen": 1791652521.4030185,
+    "ast_hash": "a59b9619db0e96c7321ab092f531bc83",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-11-30-10_58_14_PRESTASI_GURU19.jpeg": {
+    "mtime": 1701316694.4571412,
+    "seen": 1791652521.4030185,
+    "ast_hash": "c5583e1b82545c88c45cea6b21cbecce",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-09_01_53_PRESTASI_GURU2.jpeg": {
+    "mtime": 1701396113.6578646,
+    "seen": 1791652521.4030185,
+    "ast_hash": "9f498594facefa2dcdcff9c3d0d53335",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-09_09_27_PRESTASI_GURU2.jpeg": {
+    "mtime": 1701396567.0594482,
+    "seen": 1791652521.4030185,
+    "ast_hash": "d7a815ce51ca4a0973ba9bd1963e7379",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-09_10_26_PRESTASI_GURU2.jpeg": {
+    "mtime": 1701396626.4025197,
+    "seen": 1791652521.4030185,
+    "ast_hash": "715fd947eb6395a1998989caef5dbed3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-09_14_17_PRESTASI_GURU2.jpeg": {
+    "mtime": 1701396857.8064349,
+    "seen": 1791652521.4030185,
+    "ast_hash": "ef5339b76bee67b225968dda467fc0a9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-09_17_38_PRESTASI_ardyansyahibraham.PNG": {
+    "mtime": 1701397058.9761927,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e3594be5b255fd1496f045a4f51d9d57",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-11_41_49_PRESTASI_GURU19.jpeg": {
+    "mtime": 1701405709.485715,
+    "seen": 1791652521.4030185,
+    "ast_hash": "1c9a16bae21da4d7ad9b960ec769f3e7",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-01-11_43_16_PRESTASI_GURU19.jpeg": {
+    "mtime": 1701405796.2650352,
+    "seen": 1791652521.4030185,
+    "ast_hash": "95f55063841e94320284d1403db12707",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-05-03_47_46_PRESTASI_GURU12.jpeg": {
+    "mtime": 1701766066.3228836,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e6068bdcec0daa98de932e0361361da8",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-08-08_33_42_PRESTASI_GURU5.jpeg": {
+    "mtime": 1701999222.8351467,
+    "seen": 1791652521.4030185,
+    "ast_hash": "aefb1dae05da68b57363659daeb70e9c",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-09-11_15_22_PRESTASI_GURU16.png": {
+    "mtime": 1702095322.7244678,
+    "seen": 1791652521.4030185,
+    "ast_hash": "511100f5c96d94fdd30a18fafb6fc6ff",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-09-11_23_20_PRESTASI_GURU7.jpeg": {
+    "mtime": 1702139000.408155,
+    "seen": 1791652521.4030185,
+    "ast_hash": "96e5ed253f33223c46344269b2d56972",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-09-11_24_36_PRESTASI_GURU7.jpeg": {
+    "mtime": 1702139076.110324,
+    "seen": 1791652521.4030185,
+    "ast_hash": "96e5ed253f33223c46344269b2d56972",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-09-11_27_42_PRESTASI_GURU7.jpeg": {
+    "mtime": 1702139262.4829848,
+    "seen": 1791652521.4030185,
+    "ast_hash": "b73919ccaa1daa442a0077eab0b7d3eb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-09-11_32_55_PRESTASI_GURU7.jpeg": {
+    "mtime": 1702139575.1196823,
+    "seen": 1791652521.4030185,
+    "ast_hash": "086b4f94e26452c06c77b8478c5cdd9d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-09-11_40_39_PRESTASI_GURU16.jpeg": {
+    "mtime": 1702096839.0220077,
+    "seen": 1791652521.4030185,
+    "ast_hash": "51f7660c1c7a517085eaede2408103cb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-08_43_16_PRESTASI_GURU10.jpg": {
+    "mtime": 1702258996.266569,
+    "seen": 1791652521.4030185,
+    "ast_hash": "3cd6bae9a3d9a60307d0bbb4114dbbe5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-08_52_47_PRESTASI_GURU33.jpeg": {
+    "mtime": 1702259567.691327,
+    "seen": 1791652521.4030185,
+    "ast_hash": "e603687354b0826427bb425c04039c08",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-08_55_24_PRESTASI_GURU33.jpeg": {
+    "mtime": 1702259724.5003307,
+    "seen": 1791652521.4030185,
+    "ast_hash": "2cec13b31b012f2ebe2ecda2a0b7ea6e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-09_01_52_PRESTASI_GURU33.jpeg": {
+    "mtime": 1702260112.2738502,
+    "seen": 1791652521.4030185,
+    "ast_hash": "2c2a2844dec690d929647507e99b7c68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-09_03_36_PRESTASI_GURU33.jpeg": {
+    "mtime": 1702260216.2095015,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0dc25a73726f24cd5a3a6b9147c6d096",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-09_05_19_PRESTASI_GURU33.jpeg": {
+    "mtime": 1702260319.4421222,
+    "seen": 1791652521.4030185,
+    "ast_hash": "14eac44d903eab138de9199d990005a2",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_49_53_PRESTASI_GURU21.png": {
+    "mtime": 1702270193.955595,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49e75b398eced7c6dba78d7a11f016ac",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_50_58_PRESTASI_GURU21.png": {
+    "mtime": 1702270258.8298411,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49e75b398eced7c6dba78d7a11f016ac",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_52_00_PRESTASI_GURU21.png": {
+    "mtime": 1702270320.7040362,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49e75b398eced7c6dba78d7a11f016ac",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_52_43_PRESTASI_GURU21.png": {
+    "mtime": 1702270363.2660131,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49e75b398eced7c6dba78d7a11f016ac",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_53_52_PRESTASI_GURU21.png": {
+    "mtime": 1702270432.5151596,
+    "seen": 1791652521.4030185,
+    "ast_hash": "49e75b398eced7c6dba78d7a11f016ac",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_56_21_PRESTASI_GURU21.png": {
+    "mtime": 1702270581.575826,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_58_22_PRESTASI_GURU21.png": {
+    "mtime": 1702270702.4962142,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_59_02_PRESTASI_GURU21.png": {
+    "mtime": 1702270742.0738523,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-11_59_57_PRESTASI_GURU21.png": {
+    "mtime": 1702270797.1044643,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-12_01_51_PRESTASI_GURU21.png": {
+    "mtime": 1702270911.634409,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-12_02_43_PRESTASI_GURU21.png": {
+    "mtime": 1702270963.7588148,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-11-12_03_23_PRESTASI_GURU21.png": {
+    "mtime": 1702271003.5865343,
+    "seen": 1791652521.4030185,
+    "ast_hash": "0f4d4c90a1bca4d96b139173dc92dd68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-04_50_42_PRESTASI_GURU25.jpg": {
+    "mtime": 1702374642.6687636,
+    "seen": 1791652521.4030185,
+    "ast_hash": "3dd59c099f544eb3d255fe0b16efb957",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-05_01_21_PRESTASI_GURU25.jpg": {
+    "mtime": 1702375281.8805864,
+    "seen": 1791652521.4030185,
+    "ast_hash": "bceed843693a47773e04a595233fb3a1",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-05_03_47_PRESTASI_GURU25.jpg": {
+    "mtime": 1702375427.1616466,
+    "seen": 1791652521.4030185,
+    "ast_hash": "dace470e9e58236a506c477e003aedb0",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-05_07_15_PRESTASI_GURU25.jpg": {
+    "mtime": 1702375635.1593604,
+    "seen": 1791652521.4041328,
+    "ast_hash": "b0935f13bf90670612306ca5b016bea9",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-05_08_21_PRESTASI_GURU25.jpg": {
+    "mtime": 1702375701.9555624,
+    "seen": 1791652521.4041328,
+    "ast_hash": "a8d6f43e0f43a26d6e7d283b62b61936",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-05_18_14_PRESTASI_GURU25.jpg": {
+    "mtime": 1702376294.4021451,
+    "seen": 1791652521.4041328,
+    "ast_hash": "8004574b79ef1976678bf86013c5b781",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-09_23_39_PRESTASI_GURU16.png": {
+    "mtime": 1702347819.381714,
+    "seen": 1791652521.4041328,
+    "ast_hash": "78779b43c536f7a5060ef41da5ae0080",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-09_27_37_PRESTASI_GURU24.png": {
+    "mtime": 1702348057.6132317,
+    "seen": 1791652521.4041328,
+    "ast_hash": "7fb9834add6d7c34d1c0637542f1e522",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-12-09_32_33_PRESTASI_GURU25.png": {
+    "mtime": 1702348353.051686,
+    "seen": 1791652521.4041328,
+    "ast_hash": "7fb9834add6d7c34d1c0637542f1e522",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-13-07_10_30_PRESTASI_GURU24.jpeg": {
+    "mtime": 1702469429.9503362,
+    "seen": 1791652521.4041328,
+    "ast_hash": "74b4a9b112bbe1edecc98bfef5d7b63d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-13-07_50_27_PRESTASI_GURU25.jpeg": {
+    "mtime": 1702428627.1802628,
+    "seen": 1791652521.4041328,
+    "ast_hash": "2c2a2844dec690d929647507e99b7c68",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-13-10_47_21_PRESTASI_GURU25.png": {
+    "mtime": 1702439241.773381,
+    "seen": 1791652521.4041328,
+    "ast_hash": "7fb9834add6d7c34d1c0637542f1e522",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2023-12-13-12_31_13_PRESTASI_GURU24.jpg": {
+    "mtime": 1702445473.4936738,
+    "seen": 1791652521.4041328,
+    "ast_hash": "abb75d8863cc0b8c904d7ea9367ad05c",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-01-26-07_57_23_PRESTASI_GURU19.jpeg": {
+    "mtime": 1706230643.2126994,
+    "seen": 1791652521.4041328,
+    "ast_hash": "145bea9b7b0e1ca2594388e6b3d74f5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-01-26-07_58_12_PRESTASI_GURU19.jpeg": {
+    "mtime": 1706230692.790311,
+    "seen": 1791652521.4041328,
+    "ast_hash": "145bea9b7b0e1ca2594388e6b3d74f5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-01-26-07_58_44_PRESTASI_GURU19.jpeg": {
+    "mtime": 1706230724.8993838,
+    "seen": 1791652521.4041328,
+    "ast_hash": "145bea9b7b0e1ca2594388e6b3d74f5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-01-26-07_59_31_PRESTASI_GURU19.jpeg": {
+    "mtime": 1706230771.664454,
+    "seen": 1791652521.4041328,
+    "ast_hash": "145bea9b7b0e1ca2594388e6b3d74f5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-01-26-08_00_06_PRESTASI_GURU19.jpeg": {
+    "mtime": 1706230806.6797085,
+    "seen": 1791652521.4041328,
+    "ast_hash": "145bea9b7b0e1ca2594388e6b3d74f5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-01-26-08_00_33_PRESTASI_GURU19.jpeg": {
+    "mtime": 1706230833.9606006,
+    "seen": 1791652521.4041328,
+    "ast_hash": "145bea9b7b0e1ca2594388e6b3d74f5f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-16-03_17_21_PRESTASI_GURU16.png": {
+    "mtime": 1713255441.723349,
+    "seen": 1791652521.4041328,
+    "ast_hash": "9f96d5b46d5d3a3212b72e45fe00a7b5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-16-03_20_32_PRESTASI_GURU16.png": {
+    "mtime": 1713255632.1744928,
+    "seen": 1791652521.4041328,
+    "ast_hash": "9c209eab5875aed2205febdbbba0decc",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-16-03_42_43_PRESTASI_GURU16.png": {
+    "mtime": 1713256963.879395,
+    "seen": 1791652521.4041328,
+    "ast_hash": "643dd2e551f360631ff65b64edc0d93e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-29-08_57_50_PRESTASI_GURU2.jpeg": {
+    "mtime": 1714399070.9200993,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f4eb346a349f1d5730bffdcbf2e56286",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-29-09_07_02_PRESTASI_GURU2.jpeg": {
+    "mtime": 1714399622.4259696,
+    "seen": 1791652521.4041328,
+    "ast_hash": "8cb63c33c4cf2e24edaf9d3802c2d9d3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-29-09_08_07_PRESTASI_GURU2.jpeg": {
+    "mtime": 1714399687.9091804,
+    "seen": 1791652521.4041328,
+    "ast_hash": "8cb63c33c4cf2e24edaf9d3802c2d9d3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-04-29-09_20_59_PRESTASI_GURU2.jpeg": {
+    "mtime": 1714400459.255591,
+    "seen": 1791652521.4041328,
+    "ast_hash": "04fc41dbc5513abfd6efe04795633394",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-05-03-10_40_42_PRESTASI_GURU16.jpg": {
+    "mtime": 1714707642.2494745,
+    "seen": 1791652521.4041328,
+    "ast_hash": "bc120e46e39c2900915a74ff3cd174ed",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-05-13-08_56_51_PRESTASI_GURU25.jpeg": {
+    "mtime": 1715565411.1755128,
+    "seen": 1791652521.4041328,
+    "ast_hash": "900386aa5bab97ada88690e370905258",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-04-10_51_47_PRESTASI_GURU13.png": {
+    "mtime": 1717473107.65719,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f6442a696b32a19d9c51bc44f1282281",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-04-10_52_34_PRESTASI_GURU13.png": {
+    "mtime": 1717473154.0160208,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f6442a696b32a19d9c51bc44f1282281",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-04-10_53_17_PRESTASI_GURU13.png": {
+    "mtime": 1717473197.5779738,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f6442a696b32a19d9c51bc44f1282281",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-05-02_13_23_PRESTASI_GURU5.jpg": {
+    "mtime": 1717571603.6157844,
+    "seen": 1791652521.4041328,
+    "ast_hash": "d25af3b4a3c13be849a69a51ca2988ea",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_36_40_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987000.2803974,
+    "seen": 1791652521.4041328,
+    "ast_hash": "4f273af5bd470eadf4806618284d419d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_37_40_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987060.342275,
+    "seen": 1791652521.4041328,
+    "ast_hash": "4f273af5bd470eadf4806618284d419d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_38_40_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987120.247833,
+    "seen": 1791652521.4041328,
+    "ast_hash": "4f273af5bd470eadf4806618284d419d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_39_15_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987155.575548,
+    "seen": 1791652521.4041328,
+    "ast_hash": "4f273af5bd470eadf4806618284d419d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_42_49_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987369.7138176,
+    "seen": 1791652521.4041328,
+    "ast_hash": "5dfc30157b0fcc890ebe15324974dcfa",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_43_25_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987405.072778,
+    "seen": 1791652521.4041328,
+    "ast_hash": "5dfc30157b0fcc890ebe15324974dcfa",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_44_11_PRESTASI_GURU21.jpeg": {
+    "mtime": 1717987451.30664,
+    "seen": 1791652521.4041328,
+    "ast_hash": "5dfc30157b0fcc890ebe15324974dcfa",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_49_12_PRESTASI_GURU21.png": {
+    "mtime": 1717987752.522047,
+    "seen": 1791652521.4041328,
+    "ast_hash": "acb5ba36adfa1f0d7b08b44d64be9dfd",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-09_50_09_PRESTASI_GURU21.png": {
+    "mtime": 1717987809.521415,
+    "seen": 1791652521.4041328,
+    "ast_hash": "acb5ba36adfa1f0d7b08b44d64be9dfd",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-10-12_04_21_PRESTASI_GURU32.jpg": {
+    "mtime": 1717995861.01641,
+    "seen": 1791652521.4041328,
+    "ast_hash": "462c8a15178da885eaf86095771594ab",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-06-13-10_33_29_PRESTASI_GURU2.PNG": {
+    "mtime": 1718249609.3522809,
+    "seen": 1791652521.4041328,
+    "ast_hash": "62707218a4caed43b5dd3d861e643fe3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-10-07-09_37_40_PRESTASI_GURU16.jpg": {
+    "mtime": 1728268660.5255263,
+    "seen": 1791652521.4041328,
+    "ast_hash": "102eec18b6bbb5e6647b7ca99e3b0835",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-10-28-10_14_48_PRESTASI_GURU19.jpg": {
+    "mtime": 1730085288.6453536,
+    "seen": 1791652521.4041328,
+    "ast_hash": "be4ead92859a06777c98b162ee0a68fc",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-10-28-10_15_29_PRESTASI_GURU19.jpg": {
+    "mtime": 1730085329.7542884,
+    "seen": 1791652521.4041328,
+    "ast_hash": "e14d849f96da212ec6078902930cdc41",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-10-28-10_17_35_PRESTASI_GURU19.jpeg": {
+    "mtime": 1730085455.862377,
+    "seen": 1791652521.4041328,
+    "ast_hash": "bbd06045f5aad18e6933e23cba91319b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-10-28-10_18_33_PRESTASI_GURU19.jpeg": {
+    "mtime": 1730085513.5960734,
+    "seen": 1791652521.4041328,
+    "ast_hash": "bbd06045f5aad18e6933e23cba91319b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-02-09_47_07_PRESTASI_GURU25.jpg": {
+    "mtime": 1733107627.6905975,
+    "seen": 1791652521.4041328,
+    "ast_hash": "d6d44012f6e099df2c809df211a3142f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-09-07_52_05_PRESTASI_GURU25.jpg": {
+    "mtime": 1733705525.2552285,
+    "seen": 1791652521.4041328,
+    "ast_hash": "8d982e9a6e27c003091ee9b4d2ee474b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-09-07_53_36_PRESTASI_GURU25.jpg": {
+    "mtime": 1733705616.7698703,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f6ae1f53ed5622621fbfe745b2f8b0df",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-09-12_27_30_PRESTASI_GURU2.jpeg": {
+    "mtime": 1733722050.1318474,
+    "seen": 1791652521.4041328,
+    "ast_hash": "ad96df804771a72b810627d237a95cd1",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-09-12_48_04_PRESTASI_GURU2.jpeg": {
+    "mtime": 1733723284.4267867,
+    "seen": 1791652521.4041328,
+    "ast_hash": "408cfbde98dbc7f3572dd743f61ef11f",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-11-08_52_15_PRESTASI_GURU25.jpg": {
+    "mtime": 1733881935.0857854,
+    "seen": 1791652521.4041328,
+    "ast_hash": "b0c06088295229f1573481054b3a64be",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-11-08_53_54_PRESTASI_GURU25.jpg": {
+    "mtime": 1733882034.9451866,
+    "seen": 1791652521.4041328,
+    "ast_hash": "1e2608b8d916b628432c1e6d09135a65",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-11-09_14_11_PRESTASI_GURU7.jpeg": {
+    "mtime": 1733883251.5430512,
+    "seen": 1791652521.4041328,
+    "ast_hash": "5b2abcdf11ac6bdbcd30088fa2d72aa5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2024-12-11-09_15_40_PRESTASI_GURU7.jpeg": {
+    "mtime": 1733883340.2305515,
+    "seen": 1791652521.4041328,
+    "ast_hash": "5b2abcdf11ac6bdbcd30088fa2d72aa5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-04-07-09_00_01_PRESTASI_GURU21.jpeg": {
+    "mtime": 1743991201.7368495,
+    "seen": 1791652521.4041328,
+    "ast_hash": "cdfcddb054b3184ed086b108696da090",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-05-26-10_19_00_PRESTASI_GURU19.jpeg": {
+    "mtime": 1748229540.7933798,
+    "seen": 1791652521.4041328,
+    "ast_hash": "83672406da31392e043698614081ba34",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-05-26-10_19_55_PRESTASI_GURU19.jpeg": {
+    "mtime": 1748229595.1989243,
+    "seen": 1791652521.4041328,
+    "ast_hash": "83672406da31392e043698614081ba34",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-05-26-10_49_45_PRESTASI_GURU19.jpeg": {
+    "mtime": 1748231385.7852094,
+    "seen": 1791652521.4041328,
+    "ast_hash": "e066aef3ea78f98a52b4931a3881e3a7",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-05-26-10_51_47_PRESTASI_GURU19.jpeg": {
+    "mtime": 1748231507.5961337,
+    "seen": 1791652521.4041328,
+    "ast_hash": "dcd5b7eeba8027f571d0d3229426c822",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-05-28-10_05_33_PRESTASI_GURU21.jpeg": {
+    "mtime": 1748401533.8168337,
+    "seen": 1791652521.4041328,
+    "ast_hash": "83d74ba582ac87d39a2cc70040351ab8",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-06-09-10_51_30_PRESTASI_GURU33.jpg": {
+    "mtime": 1749441090.2016723,
+    "seen": 1791652521.4041328,
+    "ast_hash": "801ac3f98718f2deb0917471ea5cabb4",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-21-09_02_52_PRESTASI_GURU14.JPG": {
+    "mtime": 1763690572.838679,
+    "seen": 1791652521.4041328,
+    "ast_hash": "976855c2a2050239c87a28a43c127c87",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-21-09_15_08_PRESTASI_GURU27.jpeg": {
+    "mtime": 1763691308.1272125,
+    "seen": 1791652521.4041328,
+    "ast_hash": "6504393b3842a7c49ab27591518be269",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-26-11_12_09_PRESTASI_GURU5.jpg": {
+    "mtime": 1764130329.8480206,
+    "seen": 1791652521.4041328,
+    "ast_hash": "25a3b86747478878993e28d12e1b4c3d",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-26-11_15_06_PRESTASI_GURU5.jpg": {
+    "mtime": 1764130506.209358,
+    "seen": 1791652521.4041328,
+    "ast_hash": "4c33d74c0f93fdce690109a3b21763c5",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-27-08_11_57_PRESTASI_GURU30.png": {
+    "mtime": 1764205917.7115352,
+    "seen": 1791652521.4041328,
+    "ast_hash": "8d6c4821acfe66bcb1d3e7f63649e722",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-27-08_14_57_PRESTASI_GURU30.png": {
+    "mtime": 1764206097.9293811,
+    "seen": 1791652521.4041328,
+    "ast_hash": "8d6c4821acfe66bcb1d3e7f63649e722",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-27-08_16_48_PRESTASI_GURU30.jpeg": {
+    "mtime": 1764206208.1547809,
+    "seen": 1791652521.4041328,
+    "ast_hash": "33d176d86dc77d8e014a719eade4dfa6",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-11-27-08_17_26_PRESTASI_GURU30.jpeg": {
+    "mtime": 1764206246.7902243,
+    "seen": 1791652521.4041328,
+    "ast_hash": "33d176d86dc77d8e014a719eade4dfa6",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-04-11_16_10_PRESTASI_GURU34.jpeg": {
+    "mtime": 1764821770.8031168,
+    "seen": 1791652521.4041328,
+    "ast_hash": "97363286ffc0269ea9e19c07074636d1",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-04-11_28_24_PRESTASI_GURU34.jpeg": {
+    "mtime": 1764822504.1212156,
+    "seen": 1791652521.4041328,
+    "ast_hash": "7c180e767f49e407865996c9b40e0fc2",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-05-09_09_39_PRESTASI_GURU22.png": {
+    "mtime": 1764900579.0841732,
+    "seen": 1791652521.4041328,
+    "ast_hash": "e9d054403cb400c26f0e2d8f6319c743",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-05-09_10_55_PRESTASI_GURU22.png": {
+    "mtime": 1764900655.1982167,
+    "seen": 1791652521.4041328,
+    "ast_hash": "e9d054403cb400c26f0e2d8f6319c743",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-09-12_11_36_PRESTASI_GURU54.jpeg": {
+    "mtime": 1765257096.6885924,
+    "seen": 1791652521.4041328,
+    "ast_hash": "1942971b6d4636f4b33ed2a4f54754a2",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_01_52_PRESTASI_GURU99.png": {
+    "mtime": 1765328512.5454178,
+    "seen": 1791652521.4041328,
+    "ast_hash": "dbef679e79b3599d17544212ca203751",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_27_19_PRESTASI_GURU99.png": {
+    "mtime": 1765330039.573496,
+    "seen": 1791652521.4041328,
+    "ast_hash": "3685e01d104ab31e1c34cf8adb6e1cff",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_30_05_PRESTASI_GURU99.jpeg": {
+    "mtime": 1765330205.7506063,
+    "seen": 1791652521.4041328,
+    "ast_hash": "a7f7127a3bdb366714dd11a4e05f5d82",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_32_22_PRESTASI_GURU99.jpeg": {
+    "mtime": 1765330342.1640086,
+    "seen": 1791652521.4041328,
+    "ast_hash": "56f217f7dd6e40bb3527f717f2263168",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_34_08_PRESTASI_GURU99.png": {
+    "mtime": 1765330448.4937618,
+    "seen": 1791652521.4041328,
+    "ast_hash": "3685e01d104ab31e1c34cf8adb6e1cff",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_36_17_PRESTASI_GURU3.jpg": {
+    "mtime": 1765330577.981186,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f8f5c7e7500119971c7834cd0287a75e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_37_45_PRESTASI_GURU3.jpg": {
+    "mtime": 1765330665.5982268,
+    "seen": 1791652521.4041328,
+    "ast_hash": "ffe593ed017f084093d323f87d2de846",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-08_41_36_PRESTASI_GURU3.jpg": {
+    "mtime": 1765330896.9544544,
+    "seen": 1791652521.4041328,
+    "ast_hash": "1fd2f6ac9c2f8a44502e34917d072b7a",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-09_09_09_PRESTASI_kevinalbertsetiawan.png": {
+    "mtime": 1765332549.8520396,
+    "seen": 1791652521.4041328,
+    "ast_hash": "3685e01d104ab31e1c34cf8adb6e1cff",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-10-09_38_09_PRESTASI_GURU99.jpeg": {
+    "mtime": 1765334289.5247915,
+    "seen": 1791652521.4041328,
+    "ast_hash": "192978652076d3f4b45ff4a5d3de15a0",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-02_03_43_PRESTASI_GURU44.jpeg": {
+    "mtime": 1765436623.991472,
+    "seen": 1791652521.4041328,
+    "ast_hash": "198560cee434985e7e5730426f5773da",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-02_07_43_PRESTASI_GURU44.jpeg": {
+    "mtime": 1765436863.5358715,
+    "seen": 1791652521.4041328,
+    "ast_hash": "97d556f8f5eeb39bd5dddaa72f5190b7",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-06_21_10_PRESTASI_GURU37.jpeg": {
+    "mtime": 1765452070.4487884,
+    "seen": 1791652521.4041328,
+    "ast_hash": "e4d9432714676a1a4c6b183a2ebad5df",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-06_25_25_PRESTASI_GURU37.jpeg": {
+    "mtime": 1765452325.7171211,
+    "seen": 1791652521.4041328,
+    "ast_hash": "f65d39bae11fe96b50167dea12f1c3f7",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-06_26_44_PRESTASI_GURU37.jpeg": {
+    "mtime": 1765452404.212983,
+    "seen": 1791652521.4041328,
+    "ast_hash": "2a9cf6ce1a772fd0a5333c146a0dd1bb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-06_28_56_PRESTASI_GURU37.jpeg": {
+    "mtime": 1765452536.4480772,
+    "seen": 1791652521.4041328,
+    "ast_hash": "e9b8722d0c095da3dc1deabe4067a8d4",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-09_11_58_PRESTASI_GURU99.jpeg": {
+    "mtime": 1765419118.5817049,
+    "seen": 1791652521.4041328,
+    "ast_hash": "599978b519bb722cdc93217a280d2c65",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-09_23_06_PRESTASI_GURU99.png": {
+    "mtime": 1765419786.6270676,
+    "seen": 1791652521.4041328,
+    "ast_hash": "bf3837e0ae77c2692094b97b2a774b6e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-09_24_04_PRESTASI_GURU99.png": {
+    "mtime": 1765419844.1472075,
+    "seen": 1791652521.4041328,
+    "ast_hash": "bf3837e0ae77c2692094b97b2a774b6e",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-09_32_37_PRESTASI_GURU99.jpeg": {
+    "mtime": 1765420357.121747,
+    "seen": 1791652521.4041328,
+    "ast_hash": "fed4eff24af968da2e4f99b936a59a1b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-09_33_40_PRESTASI_GURU99.jpeg": {
+    "mtime": 1765420420.6758249,
+    "seen": 1791652521.4041328,
+    "ast_hash": "df5fc64b61ea480a4c307bc74deb5eeb",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-09_53_31_PRESTASI_GURU99.jpg": {
+    "mtime": 1765421611.7815537,
+    "seen": 1791652521.4041328,
+    "ast_hash": "5a3a27fb5c938f29b7a623daa8f75547",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-11_40_30_PRESTASI_GURU50.jpeg": {
+    "mtime": 1765428030.6334803,
+    "seen": 1791652521.4041328,
+    "ast_hash": "eeeebcb6604dbe97e7056a0cc10cf20b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2025-12-11-12_50_45_PRESTASI_GURU25.jpeg": {
+    "mtime": 1765432245.7838752,
+    "seen": 1791652521.4041328,
+    "ast_hash": "1f28cac69e95be30c42e45fde37e2fa6",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-01_04_35_PRESTASI_GURU50.jpeg": {
+    "mtime": 1781676275.8337562,
+    "seen": 1791652521.4041328,
+    "ast_hash": "c2fb63395dce338fdfe4ae35e4cb4093",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-07_21_23_PRESTASI_kevinalbertsetiawan.jpeg": {
+    "mtime": 1781698883.6693463,
+    "seen": 1791652521.4041328,
+    "ast_hash": "0b4425f88a278747077b045204849ab3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-07_42_54_PRESTASI_GURU99.png": {
+    "mtime": 1781700174.1301684,
+    "seen": 1791652521.4041328,
+    "ast_hash": "36cab2591d857bcb8d68ee4833c7404b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-07_44_56_PRESTASI_GURU99.png": {
+    "mtime": 1781700296.6509254,
+    "seen": 1791652521.4041328,
+    "ast_hash": "36cab2591d857bcb8d68ee4833c7404b",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-08_06_54_PRESTASI_GURU99.jpg": {
+    "mtime": 1781701614.7492456,
+    "seen": 1791652521.4041328,
+    "ast_hash": "4a63f6eddfda2fe94ce34640901e6673",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-08_38_42_PRESTASI_GURU99.jpeg": {
+    "mtime": 1781703522.719293,
+    "seen": 1791652521.4041328,
+    "ast_hash": "066fdb88bd57000e26a1350bef855218",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-12_54_20_PRESTASI_GURU50.jpeg": {
+    "mtime": 1781675660.4459822,
+    "seen": 1791652521.4041328,
+    "ast_hash": "c2fb63395dce338fdfe4ae35e4cb4093",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-17-12_55_40_PRESTASI_GURU50.jpeg": {
+    "mtime": 1781675740.0368817,
+    "seen": 1791652521.4041328,
+    "ast_hash": "165387806c4f3cbb2302c65b465784d8",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-18-10_18_29_PRESTASI_GURU25.jpeg": {
+    "mtime": 1781752709.9039323,
+    "seen": 1791652521.4041328,
+    "ast_hash": "787aa99e83da17d3ef8e23da891c512a",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-18-12_17_41_PRESTASI_GURU3.jpg": {
+    "mtime": 1781759861.9357288,
+    "seen": 1791652521.4041328,
+    "ast_hash": "abd07d68cf5d211b7e5316b077f3e6a8",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-18-12_22_25_PRESTASI_GURU3.jpg": {
+    "mtime": 1781760145.7515764,
+    "seen": 1791652521.4041328,
+    "ast_hash": "a63e8b87303a5e102100d77ca68b3c72",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-18-12_25_37_PRESTASI_anggunchristafera.jpg": {
+    "mtime": 1781760337.3467567,
+    "seen": 1791652521.4041328,
+    "ast_hash": "b677c9d243f32cb7eb3b2f5c543895c3",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-19-08_00_28_PRESTASI_GURU14.jpeg": {
+    "mtime": 1781830828.9221575,
+    "seen": 1791652521.4041328,
+    "ast_hash": "a48f67827c762e028360304bc580f8ff",
+    "semantic_hash": ""
+  },
+  "siska/uploads/2026-06-19-08_01_24_PRESTASI_GURU14.jpeg": {
+    "mtime": 1781830884.2241836,
+    "seen": 1791652521.4041328,
+    "ast_hash": "a28c6967b775539cc9f539d0939a4bc2",
+    "semantic_hash": ""
+  },
+  "backend/database/migrations/2026_10_11_000200_add_secretary_and_class_bindings.php": {
+    "mtime": 1791653759.6238177,
+    "seen": 1791654871.1488185,
+    "ast_hash": "22cc6b8a18e35b9158959754e10c683f",
+    "semantic_hash": ""
+  }
+}

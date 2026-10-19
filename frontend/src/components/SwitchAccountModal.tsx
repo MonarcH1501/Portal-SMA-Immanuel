@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users2, X, ArrowRight, LogOut } from 'lucide-react';
+import { Users2, X, LogOut } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 
 export const SwitchAccountModal: React.FC = () => {
@@ -26,10 +26,6 @@ export const SwitchAccountModal: React.FC = () => {
           </button>
         </div>
 
-        <p className="text-xs text-slate-500">
-          Pilih pengguna untuk menguji kewenangan dan adaptasi menu:
-        </p>
-
         <div className="space-y-1.5 max-h-72 overflow-y-auto">
           {users.map((u) => {
             const isActive = u.id === currentUser.id;
@@ -50,12 +46,21 @@ export const SwitchAccountModal: React.FC = () => {
                       {u.name}
                     </span>
                     <span className="text-[10px] px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded border border-slate-200 uppercase font-bold">
-                      {u.role === 'kurikulum' ? 'TU Admin' : u.role === 'waka_kurikulum' ? 'Waka Kurikulum' : u.role.replace('_', ' ')}
+                      {u.role === 'kurikulum'
+                        ? 'TU Admin'
+                        : u.role === 'waka_kurikulum'
+                        ? 'Waka Kurikulum'
+                        : u.role === 'waka_kesiswaan'
+                        ? 'Waka Kesiswaan'
+                        : u.role === 'guru_piket'
+                        ? 'Guru Piket'
+                        : u.role === 'sekretaris'
+                        ? 'Sekretaris'
+                        : u.role.replace('_', ' ')}
                     </span>
                   </div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{u.email}</div>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
               </button>
             );
           })}

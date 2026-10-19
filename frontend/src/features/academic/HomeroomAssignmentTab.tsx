@@ -204,8 +204,8 @@ export const HomeroomAssignmentTab: React.FC<HomeroomAssignmentTabProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Rombel Kelas</div>
-            <div className="text-2xl font-black text-slate-900 mt-0.5">{stats.total} Rombel</div>
+            <div className="text-xs font-semibold text-slate-500">Total Rombel</div>
+            <div className="text-2xl font-black text-slate-900 mt-0.5">{stats.total}</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
             <Users className="w-5 h-5" />
@@ -214,8 +214,8 @@ export const HomeroomAssignmentTab: React.FC<HomeroomAssignmentTabProps> = ({
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Sudah Ada Wali Kelas</div>
-            <div className="text-2xl font-black text-emerald-700 mt-0.5">{stats.assigned} Rombel</div>
+            <div className="text-xs font-semibold text-emerald-600">Terisi</div>
+            <div className="text-2xl font-black text-emerald-700 mt-0.5">{stats.assigned}</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
             <CheckCircle2 className="w-5 h-5" />
@@ -224,8 +224,8 @@ export const HomeroomAssignmentTab: React.FC<HomeroomAssignmentTabProps> = ({
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Belum Diplot</div>
-            <div className="text-2xl font-black text-amber-700 mt-0.5">{stats.unassigned} Rombel</div>
+            <div className="text-xs font-semibold text-amber-600">Belum Diplot</div>
+            <div className="text-2xl font-black text-amber-700 mt-0.5">{stats.unassigned}</div>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
             <AlertCircle className="w-5 h-5" />

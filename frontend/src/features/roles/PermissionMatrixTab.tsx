@@ -10,7 +10,6 @@ import {
   Check,
   Lock,
   Loader2,
-  Sparkles,
 } from 'lucide-react';
 
 interface PermissionMatrixTabProps {
@@ -123,7 +122,7 @@ export const PermissionMatrixTab: React.FC<PermissionMatrixTabProps> = ({
             ) : (
               <Save className="w-3.5 h-3.5" />
             )}
-            <span>Simpan Matriks Otorisasi</span>
+            <span>Simpan</span>
           </button>
         </div>
       </div>
@@ -167,10 +166,9 @@ export const PermissionMatrixTab: React.FC<PermissionMatrixTabProps> = ({
                       className="py-2.5 px-4 text-xs text-blue-900 bg-blue-50/50"
                     >
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                         <span>{group.category}</span>
                         <span className="text-[11px] font-normal text-slate-500">
-                          — {group.description}
+                          - {group.description}
                         </span>
                       </div>
                     </td>
@@ -250,25 +248,20 @@ export const PermissionMatrixTab: React.FC<PermissionMatrixTabProps> = ({
 
       {/* Footer Info */}
       <div className="p-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-slate-600">
+        <div className="flex items-center gap-4">
+          <span className="inline-flex items-center gap-1.5 text-slate-600">
             <span className="w-3 h-3 bg-emerald-600 rounded-xs inline-block" />
             <span>Diizinkan</span>
           </span>
-          <span className="text-slate-300">•</span>
-          <span className="inline-flex items-center gap-1 text-slate-600">
+          <span className="inline-flex items-center gap-1.5 text-slate-600">
             <span className="w-3 h-3 bg-slate-200 border border-slate-300 rounded-xs inline-block" />
             <span>Ditolak / Nonaktif</span>
           </span>
-          <span className="text-slate-300">•</span>
-          <span className="inline-flex items-center gap-1 text-slate-600">
+          <span className="inline-flex items-center gap-1.5 text-slate-600">
             <span className="w-3 h-3 bg-rose-100 border border-rose-300 rounded-xs inline-block" />
             <span>Kunci Super Admin</span>
           </span>
         </div>
-        <span>
-          Perubahan izin disimpan ke basis data dan langsung dievaluasi oleh sistem kontrol portal.
-        </span>
       </div>
     </div>
   );

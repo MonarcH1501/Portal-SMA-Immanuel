@@ -113,9 +113,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     return (
       <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-2xs">
         <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-        <h4 className="font-bold text-slate-700 text-sm">Belum Ada Mata Pelajaran yang Diampu</h4>
+        <h4 className="font-bold text-slate-700 text-sm">Belum Ada Mapel</h4>
         <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-          Akun Anda telah terdaftar di Master Data Guru. Penugasan kelas dan mata pelajaran akan diatur oleh Tim Kurikulum.
+          Penugasan diatur oleh Kurikulum.
         </p>
       </div>
     );
@@ -148,7 +148,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <Users className="w-3.5 h-3.5 text-slate-400" />
                 <span>42 Siswa</span>
               </div>
-              <span className="text-slate-300">•</span>
               <div>
                 KKM: <span className="font-bold text-blue-800">{item.kktp}</span>
               </div>
@@ -161,12 +160,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               className="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Isi Nilai Siswa</span>
+              <span>Isi Nilai</span>
             </button>
             <button
               type="button"
               onClick={() => onOpenLegger(item.class_id)}
-              title="Lihat Legger Rapor Kelas"
+              title="Buka Legger"
               className="py-2 px-2.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer border border-slate-200"
             >
               <GraduationCap className="w-3.5 h-3.5" />

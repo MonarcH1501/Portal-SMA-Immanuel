@@ -57,10 +57,10 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold tracking-tight">
-                Atur KKM & Kesepakatan Belajar
+                Atur KKM Mapel
               </h3>
               <p className="text-[11px] text-blue-200">
-                Kelas {assignment.class_name} • {assignment.subject_name}
+                Kelas {assignment.class_name} - {assignment.subject_name}
               </p>
             </div>
           </div>
@@ -89,11 +89,11 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
               <strong className="text-slate-900">{assignment.teacher_name}</strong>
             </div>
             <div className="flex justify-between">
-              <span>Standar Kurikulum Sekolah:</span>
+              <span>Standar Kurikulum:</span>
               <span className="font-semibold text-slate-700">KKM {defaultStandardKkm}</span>
             </div>
             <div className="flex justify-between">
-              <span>KKM Aktif Saat Ini:</span>
+              <span>KKM Aktif:</span>
               <span className="font-bold text-blue-700">
                 KKM {assignment.kktp} {assignment.kktp !== defaultStandardKkm ? '(Kesepakatan)' : '(Standar)'}
               </span>
@@ -123,10 +123,7 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
                   className="mt-0.5 text-blue-600 focus:ring-blue-500 cursor-pointer"
                 />
                 <div className="text-xs">
-                  <div className="font-semibold">Ikuti Standar Sekolah (KKM {defaultStandardKkm})</div>
-                  <div className="text-slate-500 text-[11px] mt-0.5">
-                    Gunakan batas kelulusan seragam sesuai ketetapan kurikulum sekolah.
-                  </div>
+                  <div className="font-semibold">Standar Sekolah (KKM {defaultStandardKkm})</div>
                 </div>
               </label>
 
@@ -143,14 +140,11 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
                   className="mt-0.5 text-blue-600 focus:ring-blue-500 cursor-pointer"
                 />
                 <div className="text-xs flex-1">
-                  <div className="font-semibold">KKM Khusus / Kesepakatan Guru & Siswa</div>
-                  <div className="text-slate-500 text-[11px] mt-0.5">
-                    Opsional untuk kelas ini jika ada kesepakatan target ketuntasan tersendiri.
-                  </div>
+                  <div className="font-semibold">KKM Kesepakatan Kelas</div>
 
                   {isCustom && (
                     <div className="mt-3 flex items-center gap-2">
-                      <span className="text-xs text-slate-600 font-medium">Nilai KKM:</span>
+                      <span className="text-xs text-slate-600 font-medium">Nilai:</span>
                       <input
                         type="number"
                         min="50"
@@ -160,7 +154,7 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
                         className="w-20 px-2.5 py-1 text-center font-bold font-mono text-sm bg-white border border-blue-400 rounded-md focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                         required
                       />
-                      <span className="text-[11px] text-slate-400 font-mono">(Skala 50 - 100)</span>
+                      <span className="text-[11px] text-slate-400 font-mono">(50 - 100)</span>
                     </div>
                   )}
                 </div>
@@ -171,7 +165,7 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
           <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-md text-[11px] text-amber-900 flex items-start gap-2">
             <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
-              Perubahan KKM akan langsung memperbarui predikat rapor dan batas remedial siswa pada mata pelajaran ini.
+              Perubahan KKM memperbarui batas remedial kelas ini.
             </span>
           </div>
 
@@ -191,7 +185,7 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
               className="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white rounded-lg transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-70"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{loading ? 'Menyimpan...' : 'Simpan KKM'}</span>
+              <span>{loading ? 'Menyimpan...' : 'Simpan'}</span>
             </button>
           </div>
         </form>

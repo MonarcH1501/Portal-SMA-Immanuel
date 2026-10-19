@@ -55,11 +55,8 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-blue-600" />
-                <span>Keterisian Nilai per Jenjang Kelas</span>
+                <span>Keterisian Nilai Jenjang</span>
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Progres pengisian nilai per jenjang kelas
-              </p>
             </div>
             <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
               Total {classSummaries.length} Kelas
@@ -120,7 +117,7 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
               <span>Status Kesiapan Nilai Rapor</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Total {subjectDistribution.total} penugasan mata pelajaran di sekolah
+              {subjectDistribution.total} total penugasan
             </p>
           </div>
 
@@ -129,19 +126,16 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
             <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-center">
               <div className="text-lg font-black text-emerald-800">{subjectDistribution.complete}</div>
               <div className="text-[10px] font-bold text-emerald-700 uppercase mt-0.5">Lengkap</div>
-              <div className="text-[10px] text-emerald-600">Siap Cetak</div>
             </div>
 
             <div className="p-3 rounded-lg bg-blue-50 border border-blue-200 text-center">
               <div className="text-lg font-black text-blue-800">{subjectDistribution.inProgress}</div>
               <div className="text-[10px] font-bold text-blue-700 uppercase mt-0.5">Sedang Diisi</div>
-              <div className="text-[10px] text-blue-600">Proses Guru</div>
             </div>
 
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
               <div className="text-lg font-black text-slate-700">{subjectDistribution.pending}</div>
               <div className="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Belum Ada</div>
-              <div className="text-[10px] text-slate-400">Menunggu</div>
             </div>
           </div>
 
@@ -162,9 +156,6 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
             <h3 className="font-bold text-slate-900 text-sm">
               Daftar Kelas
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Progres dan status keterisian nilai per kelas
-            </p>
           </div>
           <span className="text-xs font-semibold text-slate-600">
             Menampilkan {classSummaries.length} Kelas
@@ -249,7 +240,7 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
                         type="button"
                         onClick={() => onSelectClassModal(c)}
                         className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-md text-[11px] font-semibold transition-colors cursor-pointer flex items-center gap-1"
-                        title="Lihat daftar guru dan mata pelajaran di kelas ini"
+                        title="Daftar Mapel"
                       >
                         <Layers className="w-3 h-3 text-blue-600" />
                         <span>Cek Mapel ({c.total_subjects})</span>
@@ -258,7 +249,7 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
                         type="button"
                         onClick={() => onOpenLegger(c.class_id)}
                         className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-[11px] font-semibold transition-colors cursor-pointer border border-slate-200 flex items-center gap-1"
-                        title="Buka Legger Rapor Kelas"
+                        title="Buka Legger"
                       >
                         <GraduationCap className="w-3 h-3" />
                         <span>Legger</span>

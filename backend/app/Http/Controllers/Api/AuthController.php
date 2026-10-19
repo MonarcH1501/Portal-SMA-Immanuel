@@ -44,6 +44,7 @@ class AuthController extends Controller
                     'email' => $user->email,
                     'role' => $user->role,
                     'nip' => $user->nip,
+                    'class_id' => $user->class_id,
                 ],
             ],
         ]);
@@ -72,6 +73,7 @@ class AuthController extends Controller
                 'email' => $user->email,
                 'role' => $user->role,
                 'nip' => $user->nip,
+                'class_id' => $user->class_id,
             ],
         ]);
     }

@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
+  ShieldAlert,
   KeyRound,
   FileText,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ import type { User } from '../types/gradebook';
 
 export type NavTab =
   | 'dashboard'
+  | 'kesiswaan'
   | 'gradebook'
   | 'legger'
   | 'rapor-mini'
@@ -49,27 +51,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const role = currentUser.role;
 
   // Role permissions
-  const canAccessLegger = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek', 'wali_kelas'].includes(role);
-  const canAccessSupervision = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(role);
-  const canAccessPlotting = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role);
-  const canAccessPromotions = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(role);
-  const canAccessPpdb = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role);
-  const canAccessMaster = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role);
+  const isKesiswaanOnlyRole = ['waka_kesiswaan', 'guru_piket', 'sekretaris'].includes(role);
+  const canAccessKesiswaan = ['super_admin', 'admin', 'waka_kesiswaan', 'wali_kelas', 'guru', 'guru_piket', 'sekretaris'].includes(role);
+  const canAccessLegger = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek', 'wali_kelas'].includes(role) && !isKesiswaanOnlyRole;
+  const canAccessSupervision = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(role) && !isKesiswaanOnlyRole;
+  const canAccessPlotting = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role) && !isKesiswaanOnlyRole;
+  const canAccessPromotions = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(role) && !isKesiswaanOnlyRole;
+  const canAccessPpdb = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role) && !isKesiswaanOnlyRole;
+  const canAccessMaster = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(role) && !isKesiswaanOnlyRole;
 
   const getRoleBadge = (userRole: string) => {
     switch (userRole) {
       case 'super_admin':
-        return 'Super Admin';
       case 'admin':
         return 'Super Admin';
       case 'waka_kurikulum':
         return 'Waka Kurikulum';
+      case 'waka_kesiswaan':
+        return 'Waka Kesiswaan';
       case 'kurikulum':
         return 'TU Admin';
       case 'kepsek':
         return 'Kepala Sekolah';
       case 'wali_kelas':
         return 'Wali Kelas';
+      case 'guru_piket':
+        return 'Guru Piket';
+      case 'sekretaris':
+        return 'Sekretaris';
       default:
         return 'Guru Mapel';
     }
@@ -153,101 +162,133 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* 3. Navigation Links */}
         <div className="p-2 space-y-3 overflow-y-auto max-h-[calc(100vh-220px)]">
           {/* Main: Dashboard */}
-          <div>
-            <button
-              type="button"
-              onClick={() => onSelectNav('dashboard')}
-              title={collapsed ? 'Daftar Kelas (Beranda)' : undefined}
-              className={`w-full flex items-center rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
-              } ${
-                activeNav === 'dashboard'
-                  ? 'bg-white text-blue-900 shadow-xs'
-                  : 'text-blue-100 hover:text-white hover:bg-blue-800/60'
-              }`}
-            >
-              <LayoutDashboard className={`w-4 h-4 shrink-0 ${activeNav === 'dashboard' ? 'text-blue-900' : 'text-blue-300'}`} />
-              {!collapsed && <span className="truncate">Daftar Kelas</span>}
-            </button>
-          </div>
-
-          {/* Section: Penilaian */}
-          <div>
-            {!collapsed && (
-              <div className="px-2.5 mb-1 text-[10px] font-bold text-blue-300 uppercase tracking-wider">
-                Penilaian
-              </div>
-            )}
-            <nav className="space-y-0.5">
-              {/* Menu 1: Lembar Nilai (Gradebook) */}
+          {!isKesiswaanOnlyRole && (
+            <div>
               <button
                 type="button"
-                onClick={() => onSelectNav('gradebook')}
-                title={collapsed ? 'Lembar Nilai' : undefined}
+                onClick={() => onSelectNav('dashboard')}
+                title={collapsed ? 'Daftar Kelas (Beranda)' : undefined}
                 className={`w-full flex items-center rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
                 } ${
-                  activeNav === 'gradebook'
+                  activeNav === 'dashboard'
                     ? 'bg-white text-blue-900 shadow-xs'
                     : 'text-blue-100 hover:text-white hover:bg-blue-800/60'
                 }`}
               >
-                <BookOpen className={`w-4 h-4 shrink-0 ${activeNav === 'gradebook' ? 'text-blue-900' : 'text-blue-300'}`} />
-                {!collapsed && <span className="truncate">Lembar Nilai</span>}
+                <LayoutDashboard className={`w-4 h-4 shrink-0 ${activeNav === 'dashboard' ? 'text-blue-900' : 'text-blue-300'}`} />
+                {!collapsed && <span className="truncate">Daftar Kelas</span>}
               </button>
+            </div>
+          )}
 
-              {/* Menu 2: Buku Legger Rapor */}
-              {canAccessLegger && (
+          {/* Section: Kesiswaan & Kedisiplinan */}
+          {canAccessKesiswaan && (
+            <div>
+              {!collapsed && (
+                <div className="px-2.5 mb-1 text-[11px] font-semibold text-blue-300">
+                  Kesiswaan
+                </div>
+              )}
+              <nav className="space-y-0.5">
                 <button
                   type="button"
-                  onClick={() => onSelectNav('legger')}
-                  title={collapsed ? 'Buku Legger Rapor' : undefined}
+                  onClick={() => onSelectNav('kesiswaan')}
+                  title={collapsed ? 'Kesiswaan (Absensi & Sikap)' : undefined}
                   className={`w-full flex items-center rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
                   } ${
-                    activeNav === 'legger'
+                    activeNav === 'kesiswaan'
                       ? 'bg-white text-blue-900 shadow-xs'
                       : 'text-blue-100 hover:text-white hover:bg-blue-800/60'
                   }`}
                 >
-                  <GraduationCap className={`w-4 h-4 shrink-0 ${activeNav === 'legger' ? 'text-blue-900' : 'text-blue-300'}`} />
-                  {!collapsed && <span className="truncate">Buku Legger</span>}
+                  <ShieldAlert className={`w-4 h-4 shrink-0 ${activeNav === 'kesiswaan' ? 'text-blue-900' : 'text-blue-300'}`} />
+                  {!collapsed && <span className="truncate">Absensi & Sikap</span>}
                 </button>
-              )}
+              </nav>
+            </div>
+          )}
 
-              {/* Menu 3: Rapor Mini (Tengah Semester) */}
-              {canAccessLegger && (
+          {/* Section: Penilaian */}
+          {!isKesiswaanOnlyRole && (
+            <div>
+              {!collapsed && (
+                <div className="px-2.5 mb-1 text-[11px] font-semibold text-blue-300">
+                  Penilaian
+                </div>
+              )}
+              <nav className="space-y-0.5">
+                {/* Menu 1: Lembar Nilai (Gradebook) */}
                 <button
                   type="button"
-                  onClick={() => onSelectNav('rapor-mini')}
-                  title={collapsed ? 'Rapor Mini' : undefined}
+                  onClick={() => onSelectNav('gradebook')}
+                  title={collapsed ? 'Lembar Nilai' : undefined}
                   className={`w-full flex items-center rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
                   } ${
-                    activeNav === 'rapor-mini'
+                    activeNav === 'gradebook'
                       ? 'bg-white text-blue-900 shadow-xs'
                       : 'text-blue-100 hover:text-white hover:bg-blue-800/60'
                   }`}
                 >
-                  <FileText className={`w-4 h-4 shrink-0 ${activeNav === 'rapor-mini' ? 'text-blue-900' : 'text-blue-300'}`} />
-                  {!collapsed && (
-                    <div className="flex-1 flex items-center justify-between overflow-hidden">
-                      <span className="truncate">Rapor Mini</span>
-                      <span className="text-[9px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded shadow-2xs ml-1">
-                        PTS
-                      </span>
-                    </div>
-                  )}
+                  <BookOpen className={`w-4 h-4 shrink-0 ${activeNav === 'gradebook' ? 'text-blue-900' : 'text-blue-300'}`} />
+                  {!collapsed && <span className="truncate">Lembar Nilai</span>}
                 </button>
-              )}
-            </nav>
-          </div>
+
+                {/* Menu 2: Buku Legger Rapor */}
+                {canAccessLegger && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectNav('legger')}
+                    title={collapsed ? 'Buku Legger Rapor' : undefined}
+                    className={`w-full flex items-center rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
+                    } ${
+                      activeNav === 'legger'
+                        ? 'bg-white text-blue-900 shadow-xs'
+                        : 'text-blue-100 hover:text-white hover:bg-blue-800/60'
+                    }`}
+                  >
+                    <GraduationCap className={`w-4 h-4 shrink-0 ${activeNav === 'legger' ? 'text-blue-900' : 'text-blue-300'}`} />
+                    {!collapsed && <span className="truncate">Buku Legger</span>}
+                  </button>
+                )}
+
+                {/* Menu 3: Rapor Mini (Tengah Semester) */}
+                {canAccessLegger && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectNav('rapor-mini')}
+                    title={collapsed ? 'Rapor Mini' : undefined}
+                    className={`w-full flex items-center rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
+                    } ${
+                      activeNav === 'rapor-mini'
+                        ? 'bg-white text-blue-900 shadow-xs'
+                        : 'text-blue-100 hover:text-white hover:bg-blue-800/60'
+                    }`}
+                  >
+                    <FileText className={`w-4 h-4 shrink-0 ${activeNav === 'rapor-mini' ? 'text-blue-900' : 'text-blue-300'}`} />
+                    {!collapsed && (
+                      <div className="flex-1 flex items-center justify-between overflow-hidden">
+                        <span className="truncate">Rapor Mini</span>
+                        <span className="text-[9px] bg-emerald-600 text-white font-bold px-1.5 py-0.2 rounded shadow-2xs ml-1">
+                          PTS
+                        </span>
+                      </div>
+                    )}
+                  </button>
+                )}
+              </nav>
+            </div>
+          )}
 
           {/* Section: Manajemen Akademik */}
           {(canAccessSupervision || canAccessPlotting || canAccessPromotions || canAccessPpdb) && (
             <div>
               {!collapsed && (
-                <div className="px-2.5 mb-1 text-[10px] font-bold text-blue-300 uppercase tracking-wider">
+                <div className="px-2.5 mb-1 text-[11px] font-semibold text-blue-300">
                   Manajemen Akademik
                 </div>
               )}

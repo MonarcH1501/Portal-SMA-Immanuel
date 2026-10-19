@@ -91,16 +91,13 @@ export const AttendanceModal: React.FC<AttendanceModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col border border-slate-200">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 rounded-t-2xl">
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              Presensi Kehadiran • {classNameTitle}
+              Presensi Kehadiran - {classNameTitle}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Rekap ketidakhadiran siswa (Sakit, Izin, Alpha)
-            </p>
           </div>
           <button
             type="button"
@@ -216,7 +213,7 @@ export const AttendanceModal: React.FC<AttendanceModalProps> = ({
               className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              <span>{saving ? 'Menyimpan...' : 'Simpan Kehadiran'}</span>
+              <span>{saving ? 'Menyimpan...' : 'Simpan'}</span>
             </button>
           </div>
         </div>

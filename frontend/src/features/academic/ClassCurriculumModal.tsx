@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Search,
-  ArrowRight,
   UserPlus,
 } from 'lucide-react';
 import {
@@ -345,7 +344,7 @@ export const ClassCurriculumModal: React.FC<ClassCurriculumModalProps> = ({
                                 </span>
                               </div>
                               <div className="text-[10px] text-slate-500 mt-0.5">
-                                KKTP: {sub.default_kktp} {isCommon && '• Wajib'}
+                                KKTP: {sub.default_kktp} {isCommon && '- Wajib'}
                               </div>
                             </div>
                           </div>
@@ -375,10 +374,9 @@ export const ClassCurriculumModal: React.FC<ClassCurriculumModalProps> = ({
                       type="button"
                       disabled={submitting}
                       onClick={() => handleSaveSubjects(true)}
-                      className="flex items-center gap-1.5 px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                      className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer"
                     >
-                      <span>Simpan & Lanjut ke Guru</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      Simpan & Lanjut ke Guru
                     </button>
                   </div>
                 </div>
@@ -505,7 +503,7 @@ export const ClassCurriculumModal: React.FC<ClassCurriculumModalProps> = ({
                     onClick={() => setActiveTab('subjects')}
                     className="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
                   >
-                    ← Kembali ke Mapel
+                    Kembali ke Mapel
                   </button>
 
                   <button

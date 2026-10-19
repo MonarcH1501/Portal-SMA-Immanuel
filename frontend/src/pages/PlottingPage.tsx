@@ -38,12 +38,6 @@ export const PlottingPage: React.FC = () => {
             <span>Plotting Wali Kelas</span>
           </button>
         </div>
-
-        <div className="text-[11px] font-semibold text-slate-500 px-2">
-          {plottingMode === 'assign'
-            ? 'Atur pembagian jam dan guru pengampu mata pelajaran per kelas'
-            : 'Tugaskan guru sebagai wali kelas untuk setiap rombel aktif'}
-        </div>
       </div>
 
       <AcademicSetupView

@@ -9,11 +9,14 @@ import {
   AlertCircle,
   RefreshCw,
   ShieldAlert,
+  ArrowUpDown,
 } from 'lucide-react';
 import {
   fetchAvailableStudents,
   addStudentToClassApi,
   removeStudentFromClassApi,
+  bulkRemoveStudentsFromClassApi,
+  sortClassStudentsAlphabeticalApi,
   type AvailableStudentItem,
 } from '../../services/gradebookService';
 import { fetchClassStudentsForPromotion } from '../../services/academicService';
@@ -50,6 +53,8 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
   const [activeTab, setActiveTab] = useState<'list' | 'add'>('list');
   const [addMode, setAddMode] = useState<'existing' | 'new'>('existing');
   const [searchEnrolled, setSearchEnrolled] = useState('');
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [sorting, setSorting] = useState(false);
   
   // Available students to enroll
   const [availableList, setAvailableList] = useState<AvailableStudentItem[]>([]);
@@ -71,9 +76,10 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
     try {
       setLoadingAvailable(true);
       const res = await fetchAvailableStudents(classId, query);
-      setAvailableList(res);
+      setAvailableList(Array.isArray(res) ? res : []);
     } catch (err: any) {
       console.error('Gagal memuat siswa yang tersedia:', err);
+      setAvailableList([]);
     } finally {
       setLoadingAvailable(false);
     }
@@ -134,6 +140,61 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
     }
   };
 
+  const handleToggleSelect = (id: number) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const handleSelectAll = () => {
+    const allFilteredIds = filteredEnrolled
+      .map((s) => s.student_id ?? s.id)
+      .filter((id): id is number => id !== undefined);
+
+    const isAllSelected = allFilteredIds.length > 0 && allFilteredIds.every((id) => selectedIds.includes(id));
+    if (isAllSelected) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(allFilteredIds);
+    }
+  };
+
+  const handleBulkRemove = async () => {
+    if (selectedIds.length === 0) return;
+
+    const confirmed = confirm(
+      `Apakah Anda yakin ingin mengeluarkan ${selectedIds.length} siswa terpilih dari Kelas ${className}?`
+    );
+    if (!confirmed) return;
+
+    try {
+      setSubmitting(true);
+      const res = await bulkRemoveStudentsFromClassApi(classId, selectedIds);
+      showMsg('success', res.message || `${selectedIds.length} siswa berhasil dikeluarkan dari kelas.`);
+      setSelectedIds([]);
+      loadEnrolled();
+      onRefresh();
+    } catch (err: any) {
+      showMsg('error', err.message || 'Gagal mengeluarkan siswa terpilih.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSortAlphabetical = async () => {
+    try {
+      setSorting(true);
+      const res = await sortClassStudentsAlphabeticalApi(classId);
+      showMsg('success', res.message || 'Nomor absen siswa berhasil dirapikan sesuai abjad.');
+      loadEnrolled();
+      onRefresh();
+    } catch (err: any) {
+      showMsg('error', err.message || 'Gagal merapikan urutan absen siswa.');
+    } finally {
+      setSorting(false);
+    }
+  };
+
   const handleEnrollExisting = async (st: AvailableStudentItem) => {
     try {
       setSubmitting(true);
@@ -184,31 +245,30 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
 
   if (!isOpen) return null;
 
-  const filteredEnrolled = internalStudents.filter(
+  const safeInternal = Array.isArray(internalStudents) ? internalStudents : [];
+  const safeAvailable = Array.isArray(availableList) ? availableList : [];
+
+  const filteredEnrolled = safeInternal.filter(
     (s) =>
-      s.full_name.toLowerCase().includes(searchEnrolled.toLowerCase()) ||
-      s.nis.toLowerCase().includes(searchEnrolled.toLowerCase()) ||
-      s.nisn.toLowerCase().includes(searchEnrolled.toLowerCase())
+      (s.full_name || '').toLowerCase().includes(searchEnrolled.toLowerCase()) ||
+      (s.nis || '').toLowerCase().includes(searchEnrolled.toLowerCase()) ||
+      (s.nisn || '').toLowerCase().includes(searchEnrolled.toLowerCase())
   );
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-2xs">
       <div className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-white flex items-center justify-between shrink-0">
+        <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-200 uppercase tracking-wider">
-              <Users className="w-4 h-4 text-blue-300" />
-              <span>Kelola Keanggotaan Siswa</span>
-            </div>
-            <h3 className="text-base font-bold text-white mt-0.5">
-              Daftar Siswa Kelas {className}
+            <h3 className="text-base font-bold text-white">
+              Siswa Kelas {className}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-blue-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -227,7 +287,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
               }`}
             >
               <Users className="w-3.5 h-3.5" />
-              <span>Siswa Aktif ({internalStudents.length})</span>
+              <span>Siswa Aktif ({safeInternal.length})</span>
             </button>
 
             <button
@@ -243,10 +303,6 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
               <span>Tambah Siswa ke Kelas</span>
             </button>
           </div>
-
-          <span className="text-[11px] text-slate-500 font-medium hidden sm:inline">
-            Akses Guru & Wali Kelas
-          </span>
         </div>
 
         {/* Notifications */}
@@ -270,26 +326,76 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
         {/* Tab 1: Current Enrolled Students List */}
         {activeTab === 'list' && (
           <div className="p-5 flex-1 flex flex-col min-h-0 overflow-hidden">
-            <div className="flex items-center justify-between gap-3 mb-3 shrink-0">
-              <div className="relative flex-1 max-w-xs">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Cari nama atau NIS siswa..."
-                  value={searchEnrolled}
-                  onChange={(e) => setSearchEnrolled(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500"
-                />
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+              <div className="flex items-center gap-2 flex-1 max-w-md">
+                <div className="relative flex-1">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Cari nama atau NIS siswa..."
+                    value={searchEnrolled}
+                    onChange={(e) => setSearchEnrolled(e.target.value)}
+                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-900 focus:bg-white focus:outline-hidden focus:border-blue-500"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={submitting || sorting}
+                  onClick={handleSortAlphabetical}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 hover:text-blue-700 border border-slate-200 rounded-lg cursor-pointer transition-colors shrink-0 disabled:opacity-50 shadow-2xs"
+                  title="Urutkan nomor urut absen siswa sesuai abjad (A-Z)"
+                >
+                  <ArrowUpDown className={`w-3.5 h-3.5 ${sorting ? 'animate-spin text-blue-600' : ''}`} />
+                  <span>Urutkan A-Z</span>
+                </button>
               </div>
-              <span className="text-xs text-slate-500">
-                Menampilkan <strong>{filteredEnrolled.length}</strong> siswa
-              </span>
+
+              <div className="flex items-center gap-2">
+                {selectedIds.length > 0 && (
+                  <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
+                    <span className="text-xs font-bold text-rose-800">
+                      {selectedIds.length} dipilih
+                    </span>
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={handleBulkRemove}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold rounded cursor-pointer disabled:opacity-50 transition-colors shadow-2xs"
+                    >
+                      <UserMinus className="w-3 h-3" />
+                      <span>Keluarkan</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIds([])}
+                      className="text-[11px] text-slate-500 hover:text-slate-800 cursor-pointer ml-0.5"
+                    >
+                      Batal
+                    </button>
+                  </div>
+                )}
+                <span className="text-xs text-slate-500">
+                  Total: <strong>{filteredEnrolled.length}</strong> siswa
+                </span>
+              </div>
             </div>
 
             <div className="border border-slate-200 rounded-xl overflow-hidden flex-1 overflow-y-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-slate-50 text-slate-700 border-b border-slate-200 font-semibold sticky top-0 z-10">
                   <tr>
+                    <th className="py-2.5 px-3 w-8 text-center">
+                      <input
+                        type="checkbox"
+                        checked={
+                          filteredEnrolled.length > 0 &&
+                          filteredEnrolled.every((s) => selectedIds.includes(s.student_id ?? s.id ?? 0))
+                        }
+                        onChange={handleSelectAll}
+                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                        title="Pilih semua siswa"
+                      />
+                    </th>
                     <th className="py-2.5 px-3 w-10 text-center">No</th>
                     <th className="py-2.5 px-3 w-24">NIS</th>
                     <th className="py-2.5 px-3">Nama Siswa</th>
@@ -298,30 +404,45 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
-                  {filteredEnrolled.map((st, idx) => (
-                    <tr key={st.id || st.student_id || idx} className="hover:bg-slate-50 transition-colors">
-                      <td className="py-2.5 px-3 text-center text-slate-400 font-mono">{idx + 1}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-600">{st.nis}</td>
-                      <td className="py-2.5 px-3 font-semibold text-slate-900">{st.full_name}</td>
-                      <td className="py-2.5 px-3 text-center font-mono font-bold text-slate-500">{st.gender}</td>
-                      <td className="py-2.5 px-3 text-center">
-                        <button
-                          type="button"
-                          disabled={submitting}
-                          onClick={() => handleRemove(st)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-rose-700 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200 rounded-md transition-all cursor-pointer disabled:opacity-50"
-                          title="Keluarkan siswa dari kelas ini (Data profil tetap aman)"
-                        >
-                          <UserMinus className="w-3 h-3" />
-                          <span>Keluarkan</span>
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                  {filteredEnrolled.map((st, idx) => {
+                    const stId = st.student_id ?? st.id ?? 0;
+                    const isSelected = selectedIds.includes(stId);
+                    return (
+                      <tr
+                        key={st.id || st.student_id || idx}
+                        className={`transition-colors ${isSelected ? 'bg-blue-50/60' : 'hover:bg-slate-50'}`}
+                      >
+                        <td className="py-2.5 px-3 text-center">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => handleToggleSelect(stId)}
+                            className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                          />
+                        </td>
+                        <td className="py-2.5 px-3 text-center text-slate-400 font-mono">{idx + 1}</td>
+                        <td className="py-2.5 px-3 font-mono text-slate-600">{st.nis}</td>
+                        <td className="py-2.5 px-3 font-semibold text-slate-900">{st.full_name}</td>
+                        <td className="py-2.5 px-3 text-center font-mono font-bold text-slate-500">{st.gender}</td>
+                        <td className="py-2.5 px-3 text-center">
+                          <button
+                            type="button"
+                            disabled={submitting}
+                            onClick={() => handleRemove(st)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-rose-700 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200 rounded-md transition-all cursor-pointer disabled:opacity-50"
+                            title="Keluarkan siswa"
+                          >
+                            <UserMinus className="w-3 h-3" />
+                            <span>Keluarkan</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
 
                   {filteredEnrolled.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-slate-400">
+                      <td colSpan={6} className="py-10 text-center text-slate-400">
                         Tidak ada siswa yang sesuai pencarian.
                       </td>
                     </tr>
@@ -332,9 +453,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
 
             <div className="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-lg text-blue-800 text-[11px] flex items-center gap-2 shrink-0">
               <ShieldAlert className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>
-                <strong>Aman:</strong> Mengeluarkan siswa hanya membatalkan pendaftaran siswa dari kelas ini. Data induk siswa dan nilai tetap tersimpan di arsip sekolah.
-              </span>
+              <span>Mengeluarkan siswa hanya membatalkan pendaftaran dari kelas ini.</span>
             </div>
           </div>
         )}
@@ -353,7 +472,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                1. Pilih dari Siswa Sekolah yang Ada
+                Pilih Siswa Terdaftar
               </button>
               <button
                 type="button"
@@ -364,7 +483,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                2. Daftarkan Siswa Baru
+                Tambah Siswa Baru
               </button>
             </div>
 
@@ -408,7 +527,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
                       <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
                       <span>Memuat daftar siswa...</span>
                     </div>
-                  ) : availableList.length === 0 ? (
+                  ) : safeAvailable.length === 0 ? (
                     <div className="py-8 text-center text-xs text-slate-400">
                       Tidak ada siswa lain yang tersedia atau cocok dengan pencarian.
                     </div>
@@ -423,7 +542,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 text-slate-700">
-                        {availableList.map((st) => (
+                        {safeAvailable.map((st) => (
                           <tr key={st.id} className="hover:bg-slate-50 transition-colors">
                             <td className="py-2 px-3 font-mono text-slate-500">{st.nis}</td>
                             <td className="py-2 px-3 font-semibold text-slate-900">{st.full_name}</td>
@@ -531,7 +650,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
                     className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     <UserPlus className="w-3.5 h-3.5" />
-                    <span>Daftarkan & Masukkan ke Kelas {className}</span>
+                    <span>Daftarkan Siswa</span>
                   </button>
                 </div>
               </form>
@@ -540,10 +659,7 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
         )}
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
-          <span className="text-xs text-slate-500">
-            Perubahan daftar siswa akan langsung tertera di lembar nilai kelas.
-          </span>
+        <div className="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end shrink-0">
           <button
             type="button"
             onClick={onClose}

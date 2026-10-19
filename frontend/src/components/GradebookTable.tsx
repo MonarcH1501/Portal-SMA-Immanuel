@@ -7,10 +7,6 @@ import type {
 import { RemedialModal } from './RemedialModal';
 import {
   Search,
-  HelpCircle,
-  Info,
-  ChevronDown,
-  ChevronUp,
   Settings2,
   Plus,
   Minus,
@@ -42,7 +38,6 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'remedial' | 'tuntas'>('all');
-  const [showGuide, setShowGuide] = useState(true);
 
   // Remedial Modal State
   const [modalState, setModalState] = useState<{
@@ -295,58 +290,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
             </p>
           </div>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setShowGuide(!showGuide)}
-          className="self-start md:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors cursor-pointer"
-        >
-          <HelpCircle className="w-4 h-4 text-blue-600" />
-          <span>{showGuide ? 'Tutup Petunjuk' : 'Petunjuk Pengisian'}</span>
-          {showGuide ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-        </button>
       </div>
-
-      {/* 2. Kotak Panduan Pengisian */}
-      {showGuide && (
-        <div className="bg-blue-50/80 border border-blue-200 rounded-xl p-4 text-xs text-blue-950 space-y-2">
-          <div className="flex items-center gap-2 font-bold text-blue-900 text-sm">
-            <Info className="w-4 h-4 text-blue-600 shrink-0" />
-            <span>Petunjuk Pengisian:</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div className="bg-white p-3 rounded-lg border border-blue-100 space-y-1">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] flex items-center justify-center font-bold">1</span>
-                <span>Input Nilai</span>
-              </div>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
-                Ketik nilai pada kolom UH, Tugas, atau Ujian Blok. Tekan <strong>Enter</strong> untuk berpindah ke baris berikutnya.
-              </p>
-            </div>
-
-            <div className="bg-white p-3 rounded-lg border border-blue-100 space-y-1">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] flex items-center justify-center font-bold">2</span>
-                <span>Perhitungan Nilai</span>
-              </div>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
-                Kolom rata-rata dan nilai akhir dihitung otomatis berdasarkan pembobotan nilai.
-              </p>
-            </div>
-
-            <div className="bg-white p-3 rounded-lg border border-blue-100 space-y-1">
-              <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-rose-600 text-white text-[11px] flex items-center justify-center font-bold">3</span>
-                <span>Remedial</span>
-              </div>
-              <p className="text-slate-600 text-[11px] leading-relaxed">
-                Nilai di bawah <strong>{kktp}</strong> berwarna <span className="text-rose-700 font-bold">merah</span>. Klik <strong>+ Remedial</strong> untuk memasukkan nilai perbaikan.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* 3. Toolbar Pencarian & Filter Siswa */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
@@ -600,7 +544,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                               onClick={() =>
                                 setModalState({ isOpen: true, student: st, uhKey: letter })
                               }
-                              title={`Klik untuk membuka pengisian remedial UH ${i + 1}`}
+                              title={`Remedial UH ${i + 1}`}
                               className={`px-1.5 py-1 text-[10px] font-semibold rounded cursor-pointer transition-colors ${
                                 uhData.rem1 !== null || uhData.rem2 !== null
                                   ? 'bg-blue-100 text-blue-800 border border-blue-300 font-bold'

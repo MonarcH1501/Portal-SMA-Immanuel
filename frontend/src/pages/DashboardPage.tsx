@@ -1,6 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { DashboardView } from '../components/DashboardView';
+import { useNavigate, Navigate } from 'react-router-dom';
+import { DashboardView } from '../features/dashboard';
 import { useAuth } from '../hooks/useAuth';
 import { useApp } from '../hooks/useApp';
 
@@ -10,6 +9,10 @@ export const DashboardPage: React.FC = () => {
   const { assignments } = useApp();
 
   if (!currentUser) return null;
+
+  if (['waka_kesiswaan', 'guru_piket', 'sekretaris'].includes(currentUser.role)) {
+    return <Navigate to="/kesiswaan" replace />;
+  }
 
   return (
     <DashboardView

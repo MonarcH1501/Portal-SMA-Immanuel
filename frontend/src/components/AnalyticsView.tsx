@@ -52,7 +52,6 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
             <Users className="w-4 h-4 text-slate-400" />
           </div>
           <div className="text-2xl font-bold text-slate-900 mt-1">{totalStudents}</div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Peserta Didik Aktif</div>
         </div>
 
         <div className="bg-white p-4 rounded-lg border border-slate-200">
@@ -61,7 +60,6 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
             <TrendingUp className="w-4 h-4 text-slate-400" />
           </div>
           <div className="text-2xl font-bold text-slate-900 mt-1">{averageClassScore}</div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Skala Standar 0 - 100</div>
         </div>
 
         <div className="bg-white p-4 rounded-lg border border-slate-200">
@@ -89,11 +87,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       <div className="bg-white rounded-lg border border-slate-200 p-5 space-y-4">
         <div className="border-b border-slate-100 pb-3">
           <h3 className="text-sm font-semibold text-slate-900">
-            Ketercapaian per Tujuan Pembelajaran (TP)
+            Ketercapaian per TP
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Evaluasi ketuntasan materi terhadap standar KKM ({kktp})
-          </p>
         </div>
 
         <div className="space-y-3">

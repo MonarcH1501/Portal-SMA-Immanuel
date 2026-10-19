@@ -9,7 +9,9 @@ import {
   RefreshCw,
   Search,
   Filter,
+  Upload,
 } from 'lucide-react';
+import { ImportGradesModal } from '../features/gradebook';
 
 interface SupervisionViewProps {
   onInspectAssignment: (assignmentId: number) => void;
@@ -26,6 +28,7 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [levelFilter, setLevelFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [isImportModalOpen, setIsImportModalOpen] = useState<boolean>(false);
 
   const loadData = async () => {
     try {
@@ -65,7 +68,7 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
       <div className="flex flex-col items-center justify-center py-20 space-y-2">
         <RefreshCw className="w-6 h-6 text-slate-500 animate-spin" />
         <div className="text-xs font-medium text-slate-600">
-          Memuat data supervisi sekolah...
+          Memuat data...
         </div>
       </div>
     );
@@ -103,18 +106,26 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
           <h2 className="text-xl font-bold text-slate-900 tracking-tight mt-1">
             Supervisi & Monitoring Penilaian
           </h2>
-          <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-            Pengawasan kemajuan pengisian nilai TP dan sumatif guru sebelum pengesahan Leger dan cetak rapor.
-          </p>
         </div>
-        <button
-          type="button"
-          onClick={loadData}
-          className="self-start md:self-center flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-md text-xs font-medium text-slate-700 transition-colors cursor-pointer"
-        >
-          <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
-          <span>Segarkan Data</span>
-        </button>
+        <div className="flex items-center gap-2 self-start md:self-center">
+          <button
+            type="button"
+            onClick={() => setIsImportModalOpen(true)}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+            title="Import Nilai Excel (Drag & Drop)"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span>Import Nilai Excel</span>
+          </button>
+          <button
+            type="button"
+            onClick={loadData}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-md text-xs font-medium text-slate-700 transition-colors cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-slate-500" />
+            <span>Segarkan Data</span>
+          </button>
+        </div>
       </div>
 
       {/* KPI Summary Strip */}
@@ -122,7 +133,6 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
         <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="text-[11px] font-medium text-slate-500">Total Kelas</div>
           <div className="text-xl font-bold text-slate-900 mt-1">{data.kpis.total_classes}</div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Kelas X s.d. XII</div>
         </div>
 
         <div className="bg-white p-3.5 rounded-lg border border-slate-200">
@@ -130,19 +140,16 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
           <div className="text-xl font-bold text-slate-900 mt-1">
             {data.kpis.total_active_students.toLocaleString()}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Terdaftar aktif</div>
         </div>
 
         <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="text-[11px] font-medium text-slate-500">Alumni Lulus</div>
           <div className="text-xl font-bold text-slate-900 mt-1">{data.kpis.total_graduated}</div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Angkatan XII</div>
         </div>
 
         <div className="bg-white p-3.5 rounded-lg border border-slate-200">
           <div className="text-[11px] font-medium text-slate-500">Guru Mapel</div>
           <div className="text-xl font-bold text-slate-900 mt-1">{data.kpis.total_teachers}</div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Aktif bertugas</div>
         </div>
 
         <div className="col-span-2 sm:col-span-1 bg-white p-3.5 rounded-lg border border-slate-200">
@@ -320,6 +327,17 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
           </table>
         </div>
       </div>
+
+      {/* Import Grades Modal */}
+      {isImportModalOpen && (
+        <ImportGradesModal
+          isOpen={isImportModalOpen}
+          onClose={() => setIsImportModalOpen(false)}
+          onSuccess={() => {
+            loadData();
+          }}
+        />
+      )}
     </div>
   );
 };

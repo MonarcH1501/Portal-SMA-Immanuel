@@ -365,7 +365,55 @@ class AcademicSetupController extends Controller
             ]);
         }
 
-        // Option 2: New student registration form
+        // Option 2: New student registration form (or by existing NIS/NISN)
+        $nis = $request->input('nis');
+        $nisn = $request->input('nisn');
+        
+        $existingStudent = DB::table('students')
+            ->where(function($q) use ($nis, $nisn) {
+                if ($nis) $q->where('nis', $nis);
+                if ($nisn) $q->orWhere('nisn', $nisn);
+            })
+            ->whereNull('deleted_at')
+            ->first();
+
+        if ($existingStudent) {
+            $alreadyInClass = DB::table('class_students')
+                ->where('class_id', $classId)
+                ->where('student_id', $existingStudent->id)
+                ->exists();
+
+            if ($alreadyInClass) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "Siswa {$existingStudent->full_name} ({$existingStudent->nis}) sudah ada di Kelas {$class->name}."
+                ], 422);
+            }
+
+            if ($request->boolean('transfer', true)) {
+                DB::table('class_students')->where('student_id', $existingStudent->id)->delete();
+            }
+
+            $nextRoll = (DB::table('class_students')->where('class_id', $classId)->max('roll_number') ?? 0) + 1;
+            DB::table('class_students')->insert([
+                'class_id' => $classId,
+                'student_id' => $existingStudent->id,
+                'roll_number' => $nextRoll,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => 'success',
+                'message' => "Siswa {$existingStudent->full_name} berhasil dimasukkan ke Kelas {$class->name}!",
+                'data' => [
+                    'student_id' => $existingStudent->id,
+                    'class_id' => $classId,
+                    'roll_number' => $nextRoll,
+                ],
+            ]);
+        }
+
         $validated = $request->validate([
             'nis' => 'required|string|unique:students,nis',
             'nisn' => 'required|string|unique:students,nisn',

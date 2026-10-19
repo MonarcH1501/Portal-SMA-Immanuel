@@ -202,7 +202,7 @@ export const RaporMiniPage: React.FC = () => {
       <div className="flex flex-col items-center justify-center py-20 space-y-3">
         <RefreshCw className="w-8 h-8 text-blue-600 animate-spin" />
         <div className="text-sm font-semibold text-slate-700">
-          Memuat Dokumen Rapor Mini Tengah Semester...
+          Memuat rapor mini...
         </div>
       </div>
     );
@@ -288,7 +288,7 @@ export const RaporMiniPage: React.FC = () => {
               type="button"
               onClick={() => setIsAttendanceModalOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
-              title="Isi data Sakit, Izin, dan Alpa siswa"
+              title="Input Kehadiran"
             >
               <CalendarCheck className="w-4 h-4 text-slate-600" />
               <span>Input Kehadiran</span>
@@ -299,7 +299,7 @@ export const RaporMiniPage: React.FC = () => {
               onClick={handleSyncRekap}
               disabled={syncing}
               className="inline-flex items-center gap-1.5 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
-              title="Sinkronkan data dari file rekap Excel"
+              title="Sinkron Rekap"
             >
               <RotateCw className={`w-4 h-4 text-blue-600 ${syncing ? 'animate-spin' : ''}`} />
               <span>{syncing ? 'Sinkron...' : 'Sinkron Rekap'}</span>
@@ -309,7 +309,7 @@ export const RaporMiniPage: React.FC = () => {
               type="button"
               onClick={() => navigate(`/leger/${currentClassId}`)}
               className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
-              title="Buka Buku Leger Nilai Kelas"
+              title="Buka Legger"
             >
               <GraduationCap className="w-4 h-4 text-slate-600" />
               <span>Buku Leger</span>
@@ -319,7 +319,7 @@ export const RaporMiniPage: React.FC = () => {
               type="button"
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-xs"
-              title="Cetak langsung ke printer atau Simpan sebagai PDF"
+              title="Cetak Rapor"
             >
               <Printer className="w-4 h-4" />
               <span>Cetak / PDF</span>
@@ -329,7 +329,7 @@ export const RaporMiniPage: React.FC = () => {
               type="button"
               onClick={handleDownloadDocx}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shadow-xs"
-              title="Unduh file Microsoft Word (.docx) siap edit dan bagikan"
+              title="Unduh Word"
             >
               <Download className="w-4 h-4" />
               <span>Unduh DOCX</span>

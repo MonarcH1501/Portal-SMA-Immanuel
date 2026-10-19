@@ -12,7 +12,6 @@ import { PermissionMatrixTab } from './PermissionMatrixTab';
 import { UserRoleAssignmentTab } from './UserRoleAssignmentTab';
 import {
   KeyRound,
-  ShieldCheck,
   Users2,
   RefreshCw,
   CheckCircle2,
@@ -110,7 +109,7 @@ export const RoleAuthorizationView: React.FC = () => {
       <div className="flex flex-col items-center justify-center py-24 space-y-3">
         <RefreshCw className="w-8 h-8 text-blue-600 animate-spin" />
         <p className="text-sm font-semibold text-slate-700">
-          Memuat Sistem Otorisasi & Hak Akses Role...
+          Memuat data otorisasi...
         </p>
       </div>
     );
@@ -124,23 +123,9 @@ export const RoleAuthorizationView: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
-              <KeyRound className="w-4 h-4 text-blue-600" />
-              <span>Sistem Role-Based Access Control (RBAC)</span>
-            </div>
-            <h1 className="text-xl font-black text-slate-900 mt-1">
-              Pusat Otorisasi & Manajemen Hak Akses Peran
+            <h1 className="text-xl font-bold text-slate-900">
+              Otorisasi Hak Akses
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Kelola matriks kewenangan per fitur untuk setiap peran pengguna dan tetapkan penugasan akun secara terpusat.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Proteksi Berlapis Aktif</span>
-            </span>
           </div>
         </div>
 
@@ -161,7 +146,7 @@ export const RoleAuthorizationView: React.FC = () => {
             }`}
           >
             <KeyRound className="w-4 h-4" />
-            <span>1. Matriks Hak Akses Peran</span>
+            <span>Matriks Hak Akses</span>
           </button>
 
           <button
@@ -174,7 +159,7 @@ export const RoleAuthorizationView: React.FC = () => {
             }`}
           >
             <Users2 className="w-4 h-4" />
-            <span>2. Atur Peran Akun Pengguna</span>
+            <span>Peran Pengguna</span>
           </button>
         </div>
       </div>

@@ -2,8 +2,9 @@ export interface User {
   id: number;
   name: string;
   email: string;
-  role: 'super_admin' | 'admin' | 'waka_kurikulum' | 'kurikulum' | 'guru' | 'wali_kelas' | 'kepsek';
+  role: 'super_admin' | 'admin' | 'waka_kurikulum' | 'waka_kesiswaan' | 'kurikulum' | 'guru' | 'wali_kelas' | 'kepsek' | 'guru_piket' | 'sekretaris';
   nip: string | null;
+  class_id?: number | null;
 }
 
 export interface Assignment {
@@ -144,6 +145,15 @@ export interface RaporMiniSubjectScore {
   is_post_block: boolean;
 }
 
+export interface RaporMiniSubjectItem {
+  code: string;
+  name: string;
+  kkm: number;
+  tp: (number | string)[];
+  rerata: number | string;
+  is_post_block?: boolean;
+}
+
 export interface RaporMiniAttendance {
   sakit: number;
   izin: number;
@@ -158,6 +168,8 @@ export interface RaporMiniStudent {
   nisn: string;
   full_name: string;
   subject_scores: Record<string, RaporMiniSubjectScore>;
+  kelompok_a?: RaporMiniSubjectItem[];
+  kelompok_b?: RaporMiniSubjectItem[];
   ipa_rerata: number | string;
   ips_rerata: number | string;
   attendance: RaporMiniAttendance;

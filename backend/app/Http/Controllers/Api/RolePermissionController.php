@@ -31,6 +31,13 @@ class RolePermissionController extends Controller
                 'description' => 'Pimpinan akademik: monitoring ketercapaian kurikulum 16 kelas, audit legger & supervisi nilai.',
             ],
             [
+                'id' => 'waka_kesiswaan',
+                'name' => 'Waka Kesiswaan',
+                'badge' => 'Waka Kesiswaan',
+                'color' => 'rose',
+                'description' => 'Pimpinan kesiswaan: pembinaan karakter siswa, penegakan tata tertib Buku Merah, dan pengawasan absensi.',
+            ],
+            [
                 'id' => 'kurikulum',
                 'name' => 'Admin Kurikulum',
                 'badge' => 'Admin Kurikulum',
@@ -57,6 +64,20 @@ class RolePermissionController extends Controller
                 'badge' => 'Guru Mapel',
                 'color' => 'amber',
                 'description' => 'Penginputan nilai harian, remedial, dan perumusan tujuan pembelajaran (TP) mapel yang diampu.',
+            ],
+            [
+                'id' => 'guru_piket',
+                'name' => 'Guru Piket',
+                'badge' => 'Guru Piket',
+                'color' => 'amber',
+                'description' => 'Mencatat siswa terlambat masuk sekolah (TP) & jam istirahat (TM) serta pelanggaran ketertiban harian.',
+            ],
+            [
+                'id' => 'sekretaris',
+                'name' => 'Sekretaris Kelas',
+                'badge' => 'Sekretaris',
+                'color' => 'emerald',
+                'description' => 'Akun perwakilan siswa per kelas: mengisi kehadiran harian kelasnya di jam pertama bersama guru (tanpa izin edit data tersimpan).',
             ],
         ];
     }
@@ -113,6 +134,18 @@ class RolePermissionController extends Controller
                     ['key' => 'print_rapor', 'label' => 'Cetak & Rekap e-Rapor', 'description' => 'Melihat rekap akhir rapor dan narasi capaian kompetensi'],
                 ],
             ],
+            [
+                'category' => 'Kesiswaan & Pembinaan Karakter',
+                'description' => 'Presensi harian, keterlambatan, penegakan tata tertib Buku Merah, dan konseling BK',
+                'permissions' => [
+                    ['key' => 'view_kesiswaan', 'label' => 'Akses Menu Kesiswaan', 'description' => 'Melihat modul absensi dan poin sikap siswa'],
+                    ['key' => 'manage_attendance', 'label' => 'Input Absensi Siswa', 'description' => 'Mencatat absensi harian kelas'],
+                    ['key' => 'edit_attendance', 'label' => 'Edit Absensi Tersimpan', 'description' => 'Mengubah data absensi yang telah disimpan (Superadmin, Waka Kesiswaan, Wali Kelas)'],
+                    ['key' => 'record_late', 'label' => 'Catat Keterlambatan Siswa', 'description' => 'Mencatat keterlambatan pagi (TP) dan jam istirahat (TM)'],
+                    ['key' => 'manage_violations', 'label' => 'Pencatatan Poin Sikap Siswa', 'description' => 'Mencatat pelanggaran tata tertib dan sanksi pembinaan'],
+                    ['key' => 'manage_violation_rules', 'label' => 'Kelola Master Buku Merah', 'description' => 'Menambah dan mengedit daftar aturan pelanggaran dan bobot poin'],
+                ],
+            ],
         ];
     }
 
@@ -145,6 +178,12 @@ class RolePermissionController extends Controller
                 'tp_management' => true,
                 'kkm_custom' => true,
                 'print_rapor' => true,
+                'view_kesiswaan' => true,
+                'manage_attendance' => true,
+                'edit_attendance' => true,
+                'record_late' => true,
+                'manage_violations' => true,
+                'manage_violation_rules' => true,
             ],
             'waka_kurikulum' => [
                 'master_access' => false,
@@ -169,6 +208,42 @@ class RolePermissionController extends Controller
                 'tp_management' => false,
                 'kkm_custom' => false,
                 'print_rapor' => true,
+                'view_kesiswaan' => false,
+                'manage_attendance' => false,
+                'edit_attendance' => false,
+                'record_late' => false,
+                'manage_violations' => false,
+                'manage_violation_rules' => false,
+            ],
+            'waka_kesiswaan' => [
+                'master_access' => false,
+                'manage_users' => false,
+                'delete_users' => false,
+                'soft_delete_students' => false,
+                'force_delete_students' => false,
+                'role_authorization' => false,
+                'create_subjects' => false,
+                'delete_subjects' => false,
+                'plotting_teachers' => false,
+                'manage_classes' => false,
+                'manage_students' => false,
+                'remove_student_from_class' => false,
+                'manage_promotions' => false,
+                'manage_ppdb' => false,
+                'view_dashboard_stats' => false,
+                'supervision_overview' => false,
+                'view_legger' => false,
+                'export_excel' => true,
+                'gradebook_input' => false,
+                'tp_management' => false,
+                'kkm_custom' => false,
+                'print_rapor' => false,
+                'view_kesiswaan' => true,
+                'manage_attendance' => true,
+                'edit_attendance' => true,
+                'record_late' => true,
+                'manage_violations' => true,
+                'manage_violation_rules' => true,
             ],
             'kurikulum' => [
                 'master_access' => false,
@@ -193,6 +268,12 @@ class RolePermissionController extends Controller
                 'tp_management' => false,
                 'kkm_custom' => false,
                 'print_rapor' => false,
+                'view_kesiswaan' => false,
+                'manage_attendance' => false,
+                'edit_attendance' => false,
+                'record_late' => false,
+                'manage_violations' => false,
+                'manage_violation_rules' => false,
             ],
             'kepsek' => [
                 'master_access' => false,
@@ -217,6 +298,12 @@ class RolePermissionController extends Controller
                 'tp_management' => false,
                 'kkm_custom' => false,
                 'print_rapor' => true,
+                'view_kesiswaan' => true,
+                'manage_attendance' => false,
+                'edit_attendance' => false,
+                'record_late' => false,
+                'manage_violations' => false,
+                'manage_violation_rules' => false,
             ],
             'wali_kelas' => [
                 'master_access' => false,
@@ -241,6 +328,12 @@ class RolePermissionController extends Controller
                 'tp_management' => true,
                 'kkm_custom' => true,
                 'print_rapor' => true,
+                'view_kesiswaan' => true,
+                'manage_attendance' => true,
+                'edit_attendance' => true,
+                'record_late' => true,
+                'manage_violations' => true,
+                'manage_violation_rules' => false,
             ],
             'guru' => [
                 'master_access' => false,
@@ -265,6 +358,72 @@ class RolePermissionController extends Controller
                 'tp_management' => true,
                 'kkm_custom' => true,
                 'print_rapor' => true,
+                'view_kesiswaan' => true,
+                'manage_attendance' => false,
+                'edit_attendance' => false,
+                'record_late' => false,
+                'manage_violations' => true,
+                'manage_violation_rules' => false,
+            ],
+            'guru_piket' => [
+                'master_access' => false,
+                'manage_users' => false,
+                'delete_users' => false,
+                'soft_delete_students' => false,
+                'force_delete_students' => false,
+                'role_authorization' => false,
+                'create_subjects' => false,
+                'delete_subjects' => false,
+                'plotting_teachers' => false,
+                'manage_classes' => false,
+                'manage_students' => false,
+                'remove_student_from_class' => false,
+                'manage_promotions' => false,
+                'manage_ppdb' => false,
+                'view_dashboard_stats' => false,
+                'supervision_overview' => false,
+                'view_legger' => false,
+                'export_excel' => false,
+                'gradebook_input' => false,
+                'tp_management' => false,
+                'kkm_custom' => false,
+                'print_rapor' => false,
+                'view_kesiswaan' => true,
+                'manage_attendance' => false,
+                'edit_attendance' => false,
+                'record_late' => true,
+                'manage_violations' => true,
+                'manage_violation_rules' => false,
+            ],
+            'sekretaris' => [
+                'master_access' => false,
+                'manage_users' => false,
+                'delete_users' => false,
+                'soft_delete_students' => false,
+                'force_delete_students' => false,
+                'role_authorization' => false,
+                'create_subjects' => false,
+                'delete_subjects' => false,
+                'plotting_teachers' => false,
+                'manage_classes' => false,
+                'manage_students' => false,
+                'remove_student_from_class' => false,
+                'manage_promotions' => false,
+                'manage_ppdb' => false,
+                'view_dashboard_stats' => false,
+                'supervision_overview' => false,
+                'view_legger' => false,
+                'export_excel' => false,
+                'gradebook_input' => false,
+                'tp_management' => false,
+                'kkm_custom' => false,
+                'print_rapor' => false,
+                'view_kesiswaan' => true,
+                'manage_attendance' => true,
+                'edit_attendance' => false,
+                'record_late' => false,
+                'manage_violations' => false,
+                'manage_violation_rules' => false,
             ],
         ];
     }
@@ -301,16 +460,20 @@ class RolePermissionController extends Controller
         $dbRows = DB::table('role_permissions')->get();
 
         $matrix = $defaultMatrix;
+        $existingKeys = [];
         if ($dbRows->isNotEmpty()) {
             foreach ($dbRows as $row) {
                 $matrix[$row->role][$row->permission_key] = (bool)$row->is_granted;
+                $existingKeys[$row->role . ':' . $row->permission_key] = true;
             }
-        } else {
-            // Seed initial defaults into role_permissions
-            $insertData = [];
-            foreach ($defaultMatrix as $r => $perms) {
-                foreach ($perms as $pk => $val) {
-                    $insertData[] = [
+        }
+
+        // Auto-seed missing rows from defaultMatrix into role_permissions
+        $missingData = [];
+        foreach ($defaultMatrix as $r => $perms) {
+            foreach ($perms as $pk => $val) {
+                if (!isset($existingKeys[$r . ':' . $pk])) {
+                    $missingData[] = [
                         'role' => $r,
                         'permission_key' => $pk,
                         'is_granted' => $val,
@@ -319,9 +482,9 @@ class RolePermissionController extends Controller
                     ];
                 }
             }
-            if (!empty($insertData)) {
-                DB::table('role_permissions')->insert($insertData);
-            }
+        }
+        if (!empty($missingData)) {
+            DB::table('role_permissions')->insert($missingData);
         }
 
         // Count users per role
@@ -438,7 +601,7 @@ class RolePermissionController extends Controller
         }
 
         $validated = $request->validate([
-            'role' => 'required|in:super_admin,admin,waka_kurikulum,kurikulum,guru,wali_kelas,kepsek',
+            'role' => 'required|in:super_admin,admin,waka_kurikulum,waka_kesiswaan,kurikulum,guru,wali_kelas,kepsek',
         ]);
 
         $user = User::find($userId);

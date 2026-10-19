@@ -20,9 +20,9 @@ export const MasterStatsCards: React.FC<MasterStatsCardsProps> = ({ stats }) => 
           {stats.total_students}
         </div>
         <div className="text-[10px] text-slate-400 mt-0.5">
-          {stats.male_students} L • {stats.female_students} P
+          {stats.male_students} L / {stats.female_students} P
           {Boolean(stats.trashed_students && stats.trashed_students > 0) && (
-            <span className="text-amber-600 font-semibold"> • {stats.trashed_students} terhapus</span>
+            <span className="text-amber-600 font-semibold">, {stats.trashed_students} terhapus</span>
           )}
         </div>
       </div>
@@ -35,9 +35,6 @@ export const MasterStatsCards: React.FC<MasterStatsCardsProps> = ({ stats }) => 
         <div className="text-xl font-extrabold text-slate-900 mt-1">
           {stats.total_users}
         </div>
-        <div className="text-[10px] text-slate-400 mt-0.5">
-          Akses Admin, Guru & Kepsek
-        </div>
       </div>
 
       <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
@@ -49,7 +46,7 @@ export const MasterStatsCards: React.FC<MasterStatsCardsProps> = ({ stats }) => 
           {stats.total_subjects}
         </div>
         <div className="text-[10px] text-slate-400 mt-0.5">
-          {stats.total_assignments} Plotting Kelas Aktif
+          {stats.total_assignments} penugasan
         </div>
       </div>
 
@@ -60,9 +57,6 @@ export const MasterStatsCards: React.FC<MasterStatsCardsProps> = ({ stats }) => 
         </div>
         <div className="text-xl font-extrabold text-slate-900 mt-1">
           {stats.total_classes}
-        </div>
-        <div className="text-[10px] text-slate-400 mt-0.5">
-          Tingkat X, XI, dan XII
         </div>
       </div>
     </div>

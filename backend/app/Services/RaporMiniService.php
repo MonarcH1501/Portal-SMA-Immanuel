@@ -86,94 +86,161 @@ class RaporMiniService
             ->get()
             ->keyBy('student_id');
 
-        // 6. Build the 16 standard component subjects
-        // In Immanuel Rapor Mini:
-        // 1: PAK, 2: PKN, 3: BIND, 4: MAT, 5: SBK, 6: PJOK, 7: INF
-        // 8: IPA (FIS, KIM, BIO)
-        // 9: IPS (SEJ, GEO, SOS, EKO)
-        // 10: BING, 11: BMAND
-        $standardCodes = ['PAK', 'PKN', 'BIND', 'MAT', 'SBK', 'PJOK', 'INF', 'FIS', 'KIM', 'BIO', 'SEJ', 'GEO', 'SOS', 'EKO', 'BING', 'BMAND'];
+        // 6. Build component subjects based on class level (X vs XI/XII)
+        $isSeniorGrade = in_array($class->level, ['XI', 'XII']);
+
         $assignmentByCode = [];
         foreach ($assignments as $a) {
             $assignmentByCode[$a->subject_code] = $a;
         }
 
+        $wajibCodes = ['PAK', 'PKN', 'BIND', 'MAT', 'SEJ', 'BING', 'SBK', 'PJOK'];
+        $standardCodes = ['PAK', 'PKN', 'BIND', 'MAT', 'SBK', 'PJOK', 'INF', 'FIS', 'KIM', 'BIO', 'SEJ', 'GEO', 'SOS', 'EKO', 'BING', 'BMAND'];
+
+        // For senior grade, determine the 4 elective assignments for this class
+        $pilihanAssignments = $assignments->filter(function ($a) use ($wajibCodes) {
+            return !in_array($a->subject_code, $wajibCodes);
+        })->values();
+
+        // Helper to calculate score for a subject assignment and student
+        $computeScore = function ($assign, $studentId, $fallbackPostBlock = false) use ($los, $scoresByStudentAndAssignment) {
+            $kkm = $assign ? (int)$assign->kktp : 70;
+            $isPostBlock = $assign ? (bool)$assign->is_post_block : $fallbackPostBlock;
+
+            $tpScores = [];
+            $validNumbers = [];
+
+            if ($assign) {
+                $assignLos = $los->get($assign->assignment_id) ?? collect();
+                $studentScores = $scoresByStudentAndAssignment[$studentId][$assign->assignment_id] ?? [];
+
+                for ($tpIdx = 1; $tpIdx <= 7; $tpIdx++) {
+                    $lo = $assignLos->firstWhere('order_number', $tpIdx);
+                    if ($lo && isset($studentScores[$lo->id])) {
+                        $sc = $studentScores[$lo->id];
+                        $val = $sc->tp_final_score ?? $sc->tp_daily_score ?? $sc->avg_uh;
+                        if ($val !== null && $val !== '') {
+                            $num = round((float)$val, 0);
+                            $tpScores[] = $num;
+                            $validNumbers[] = $num;
+                        } else {
+                            $tpScores[] = '-';
+                        }
+                    } else {
+                        $tpScores[] = '-';
+                    }
+                }
+            } else {
+                $tpScores = array_fill(0, 7, '-');
+            }
+
+            $rerata = '-';
+            if ($isPostBlock && empty($validNumbers)) {
+                $rerata = '-';
+            } elseif (!empty($validNumbers)) {
+                $rerata = (int)round(array_sum($validNumbers) / count($validNumbers), 0);
+            }
+
+            return [
+                'kkm' => $kkm,
+                'tp' => $tpScores,
+                'rerata' => $rerata,
+                'is_post_block' => $isPostBlock,
+            ];
+        };
+
         $formattedStudents = [];
         foreach ($students as $st) {
             $subjectScores = [];
             $subjectsForDocx = [];
+            $kelompokA = [];
+            $kelompokB = [];
 
-            // Compute scores for each standard code
-            foreach ($standardCodes as $code) {
-                $assign = $assignmentByCode[$code] ?? null;
-                $kkm = $assign ? (int)$assign->kktp : 70;
-                $isPostBlock = $assign ? (bool)$assign->is_post_block : in_array($code, ['PKN', 'SBK']);
+            if ($isSeniorGrade) {
+                // 1. Kelompok A (Wajib - 8 mapel)
+                $wajibNames = [
+                    'PAK' => 'Pendidikan Agama dan Budi Pekerti',
+                    'PKN' => 'Pendidikan Pancasila',
+                    'BIND' => 'Bahasa Indonesia',
+                    'MAT' => 'Matematika',
+                    'SEJ' => 'Sejarah Indonesia',
+                    'BING' => 'Bahasa Inggris',
+                    'SBK' => 'Seni Budaya',
+                    'PJOK' => 'Penjasorkes',
+                ];
 
-                $tpScores = [];
-                $validNumbers = [];
+                foreach ($wajibCodes as $code) {
+                    $assign = $assignmentByCode[$code] ?? null;
+                    $scoreData = $computeScore($assign, $st->student_id, in_array($code, ['SBK']));
+                    $name = $wajibNames[$code] ?? ($assign ? $assign->subject_name : $code);
 
-                if ($assign) {
-                    $assignLos = $los->get($assign->assignment_id) ?? collect();
-                    $studentScores = $scoresByStudentAndAssignment[$st->student_id][$assign->assignment_id] ?? [];
+                    $subjectScores[$code] = $scoreData;
 
-                    for ($tpIdx = 1; $tpIdx <= 7; $tpIdx++) {
-                        $lo = $assignLos->firstWhere('order_number', $tpIdx);
-                        if ($lo && isset($studentScores[$lo->id])) {
-                            $sc = $studentScores[$lo->id];
-                            $val = $sc->tp_final_score ?? $sc->tp_daily_score ?? $sc->avg_uh;
-                            if ($val !== null && $val !== '') {
-                                $num = round((float)$val, 0);
-                                $tpScores[] = $num;
-                                $validNumbers[] = $num;
-                            } else {
-                                $tpScores[] = '-';
-                            }
-                        } else {
-                            $tpScores[] = '-';
-                        }
+                    $item = [
+                        'code' => $code,
+                        'name' => $name,
+                        'kkm' => $scoreData['kkm'],
+                        'tp' => $scoreData['tp'],
+                        'rerata' => $scoreData['rerata'],
+                        'is_post_block' => $scoreData['is_post_block'],
+                    ];
+                    $kelompokA[] = $item;
+                    $subjectsForDocx[] = $item;
+                }
+
+                // 2. Kelompok B (Pilihan / Peminatan - 4 mapel)
+                foreach ($pilihanAssignments as $assign) {
+                    $scoreData = $computeScore($assign, $st->student_id);
+                    $subjectScores[$assign->subject_code] = $scoreData;
+
+                    $item = [
+                        'code' => $assign->subject_code,
+                        'name' => $assign->subject_name,
+                        'kkm' => $scoreData['kkm'],
+                        'tp' => $scoreData['tp'],
+                        'rerata' => $scoreData['rerata'],
+                        'is_post_block' => $scoreData['is_post_block'],
+                    ];
+                    $kelompokB[] = $item;
+                    $subjectsForDocx[] = $item;
+                }
+
+                $ipaRerata = '-';
+                $ipsRerata = '-';
+            } else {
+                // Grade 10 logic (16 mapel standar)
+                foreach ($standardCodes as $code) {
+                    $assign = $assignmentByCode[$code] ?? null;
+                    $scoreData = $computeScore($assign, $st->student_id, in_array($code, ['PKN', 'SBK']));
+
+                    $subjectScores[$code] = $scoreData;
+                    $subjectsForDocx[] = [
+                        'code' => $code,
+                        'name' => $assign ? $assign->subject_name : $code,
+                        'kkm' => $scoreData['kkm'],
+                        'tp' => $scoreData['tp'],
+                        'rerata' => $scoreData['rerata'],
+                    ];
+                }
+
+                // Compute IPA group average (FIS, KIM, BIO)
+                $ipaScores = [];
+                foreach (['FIS', 'KIM', 'BIO'] as $c) {
+                    if (isset($subjectScores[$c]) && is_numeric($subjectScores[$c]['rerata'])) {
+                        $ipaScores[] = (int)$subjectScores[$c]['rerata'];
                     }
-                } else {
-                    $tpScores = array_fill(0, 7, '-');
                 }
+                $ipaRerata = !empty($ipaScores) ? (int)round(array_sum($ipaScores) / count($ipaScores), 0) : '-';
 
-                $rerata = '-';
-                if ($isPostBlock && empty($validNumbers)) {
-                    $rerata = '-';
-                } elseif (!empty($validNumbers)) {
-                    $rerata = (int)round(array_sum($validNumbers) / count($validNumbers), 0);
+                // Compute IPS group average (SEJ, GEO, SOS, EKO)
+                $ipsScores = [];
+                foreach (['SEJ', 'GEO', 'SOS', 'EKO'] as $c) {
+                    if (isset($subjectScores[$c]) && is_numeric($subjectScores[$c]['rerata'])) {
+                        $ipsScores[] = (int)$subjectScores[$c]['rerata'];
+                    }
                 }
-
-                $subjectScores[$code] = [
-                    'kkm' => $kkm,
-                    'tp' => $tpScores,
-                    'rerata' => $rerata,
-                    'is_post_block' => $isPostBlock,
-                ];
-
-                $subjectsForDocx[] = [
-                    'kkm' => $kkm,
-                    'tp' => $tpScores,
-                    'rerata' => $rerata,
-                ];
+                $ipsRerata = !empty($ipsScores) ? (int)round(array_sum($ipsScores) / count($ipsScores), 0) : '-';
             }
-
-            // Compute IPA group average (FIS, KIM, BIO)
-            $ipaScores = [];
-            foreach (['FIS', 'KIM', 'BIO'] as $c) {
-                if (isset($subjectScores[$c]) && is_numeric($subjectScores[$c]['rerata'])) {
-                    $ipaScores[] = (int)$subjectScores[$c]['rerata'];
-                }
-            }
-            $ipaRerata = !empty($ipaScores) ? (int)round(array_sum($ipaScores) / count($ipaScores), 0) : '-';
-
-            // Compute IPS group average (SEJ, GEO, SOS, EKO)
-            $ipsScores = [];
-            foreach (['SEJ', 'GEO', 'SOS', 'EKO'] as $c) {
-                if (isset($subjectScores[$c]) && is_numeric($subjectScores[$c]['rerata'])) {
-                    $ipsScores[] = (int)$subjectScores[$c]['rerata'];
-                }
-            }
-            $ipsRerata = !empty($ipsScores) ? (int)round(array_sum($ipsScores) / count($ipsScores), 0) : '-';
 
             // Attendance
             $attRecord = $attendancesRaw->get($st->student_id);
@@ -191,6 +258,8 @@ class RaporMiniService
                 'nisn' => $st->nisn,
                 'full_name' => $st->full_name,
                 'subject_scores' => $subjectScores,
+                'kelompok_a' => $kelompokA,
+                'kelompok_b' => $kelompokB,
                 'subjects_for_docx' => $subjectsForDocx,
                 'ipa_rerata' => $ipaRerata,
                 'ips_rerata' => $ipsRerata,
@@ -266,14 +335,30 @@ class RaporMiniService
             }
         }
 
-        $templatePath = storage_path('templates/rapor_mini_template.docx');
-        if (!file_exists($templatePath)) {
-            // fallback to workspace X E
-            $fallback = base_path('../X E/0. Rapor Mini - 10E.docx');
-            if (file_exists($fallback)) {
-                $templatePath = $fallback;
-            } else {
-                throw new \Exception("Template DOCX tidak ditemukan di storage");
+        $isSeniorGrade = in_array($raporData['class']['level'], ['XI', 'XII']);
+
+        if ($isSeniorGrade) {
+            $templatePath = storage_path('templates/rapor_mini_template_grade11_12.docx');
+            if (!file_exists($templatePath)) {
+                $fallback = base_path('../0. Rapor Mini - XI G.docx');
+                if (file_exists($fallback)) {
+                    $templatePath = $fallback;
+                } else {
+                    throw new \Exception("Template DOCX Kelas 11/12 tidak ditemukan di storage");
+                }
+            }
+        } else {
+            $templatePath = storage_path('templates/rapor_mini_template_grade10.docx');
+            if (!file_exists($templatePath)) {
+                $templatePath = storage_path('templates/rapor_mini_template.docx');
+                if (!file_exists($templatePath)) {
+                    $fallback = base_path('../X E/0. Rapor Mini - 10E.docx');
+                    if (file_exists($fallback)) {
+                        $templatePath = $fallback;
+                    } else {
+                        throw new \Exception("Template DOCX Kelas 10 tidak ditemukan di storage");
+                    }
+                }
             }
         }
 
@@ -283,6 +368,7 @@ class RaporMiniService
                 'nama' => $st['full_name'],
                 'nis' => $st['nis'],
                 'kelas' => $raporData['class']['name'],
+                'level' => $raporData['class']['level'],
                 'tahun' => $raporData['class']['academic_year'],
                 'semester' => $raporData['class']['semester'],
                 'tanggal' => $raporData['class']['date'],
@@ -291,6 +377,7 @@ class RaporMiniService
                 'ipa_rerata' => $st['ipa_rerata'],
                 'ips_rerata' => $st['ips_rerata'],
                 'attendance' => $st['attendance'],
+                'template_type' => $isSeniorGrade ? 'grade11_12' : 'grade10',
             ];
         }
 

@@ -7,6 +7,8 @@ use App\Services\GradingEngine;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Log;
 
 class GradebookController extends Controller
 {
@@ -16,7 +18,7 @@ class GradebookController extends Controller
     public function indexUsers(): JsonResponse
     {
         $users = DB::table('users')
-            ->select('id', 'name', 'email', 'role', 'nip')
+            ->select('id', 'name', 'email', 'role', 'nip', 'class_id')
             ->orderBy('name')
             ->get();
 
@@ -843,6 +845,117 @@ class GradebookController extends Controller
             'message' => 'Tujuan Pembelajaran berhasil dihapus.',
             'data' => ['id' => $id, 'assignment_id' => $assignmentId],
         ]);
+    }
+
+    /**
+     * Import grades from one or more Excel files (supports single and drag & drop batch)
+     */
+    public function importExcel(Request $request): JsonResponse
+    {
+        $userId = $request->header('X-User-Id') ?? $request->query('user_id');
+        $currentUser = null;
+        if ($userId) {
+            $currentUser = DB::table('users')->where('id', $userId)->first();
+        }
+
+        // Kepsek is read-only
+        if ($currentUser && $currentUser->role === 'kepsek') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kepala Sekolah tidak memiliki izin mengimpor nilai.',
+            ], 403);
+        }
+
+        $files = $request->file('files');
+        if (!$files) {
+            $single = $request->file('file');
+            if ($single) {
+                $files = [$single];
+            }
+        }
+
+        if (empty($files)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tidak ada file Excel yang diunggah.',
+            ], 422);
+        }
+
+        $targetAssignmentId = $request->input('assignment_id');
+
+        $tempDir = storage_path('app/temp/imports');
+        if (!file_exists($tempDir)) {
+            mkdir($tempDir, 0777, true);
+        }
+
+        $savedPaths = [];
+        foreach ($files as $file) {
+            if (!$file->isValid()) continue;
+            $ext = strtolower($file->getClientOriginalExtension());
+            if (!in_array($ext, ['xlsx', 'xls', 'xlsm'])) {
+                continue;
+            }
+            $origName = $file->getClientOriginalName();
+            $tempName = uniqid() . '_' . $origName;
+            $file->move($tempDir, $tempName);
+            $savedPaths[] = $tempDir . '/' . $tempName;
+        }
+
+        if (empty($savedPaths)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Format file harus berupa Excel (.xlsx atau .xls).',
+            ], 422);
+        }
+
+        $jsonPayloadPath = $tempDir . '/batch_' . uniqid() . '.json';
+        file_put_contents($jsonPayloadPath, json_encode(['files' => $savedPaths], JSON_UNESCAPED_UNICODE));
+
+        $scriptPath = app_path('Scripts/import_excel_grades.py');
+        $cmd = [
+            'python',
+            $scriptPath,
+            '--json',
+            $jsonPayloadPath,
+        ];
+        if ($targetAssignmentId) {
+            $cmd[] = '--assignment_id';
+            $cmd[] = (string)$targetAssignmentId;
+        }
+
+        $process = Process::env([
+            'SystemRoot' => getenv('SystemRoot') ?: 'C:\\Windows',
+            'PATH' => getenv('PATH') ?: '',
+            'TMP' => getenv('TMP') ?: 'C:\\Windows\\Temp',
+        ])->timeout(180)->run($cmd);
+
+        // Cleanup temp files
+        if (file_exists($jsonPayloadPath)) {
+            @unlink($jsonPayloadPath);
+        }
+        foreach ($savedPaths as $sp) {
+            if (file_exists($sp)) {
+                @unlink($sp);
+            }
+        }
+
+        if (!$process->successful()) {
+            Log::error("Import Excel Error: " . $process->errorOutput());
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal memproses file Excel: ' . ($process->errorOutput() ?: $process->output()),
+            ], 500);
+        }
+
+        $output = json_decode($process->output(), true);
+        if (!$output) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Output proses impor tidak valid: ' . $process->output(),
+            ], 500);
+        }
+
+        return response()->json($output);
     }
 }
 

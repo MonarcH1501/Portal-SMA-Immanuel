@@ -203,15 +203,9 @@ export const AcademicSetupView: React.FC<AcademicSetupViewProps> = ({
       {/* Header (Clean, Flat, IBM Carbon Style) */}
       <div className="bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-            Kurikulum &bull; Tahun Ajaran {data.academic_years[0]?.code || '2026/2027'}
-          </div>
-          <h1 className="text-xl font-bold text-slate-900 mt-0.5">
+          <h1 className="text-xl font-bold text-slate-900">
             Penugasan & Kurikulum Akademik
           </h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Pengaturan siswa rombel, guru pengampu, mata pelajaran, dan wali kelas.
-          </p>
         </div>
 
         <div className="flex items-center gap-2">

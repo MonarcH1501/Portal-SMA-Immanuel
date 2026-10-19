@@ -79,14 +79,14 @@ export const RemedialModal: React.FC<RemedialModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200">
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div>
             <h3 className="font-bold text-slate-900 text-base">
-              Detail Nilai & Remedial UH {uhItemKey}
+              Remedial UH {uhItemKey}
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              {studentName} • {tpCode}
+              {studentName} - {tpCode}
             </p>
           </div>
           <button
@@ -191,7 +191,7 @@ export const RemedialModal: React.FC<RemedialModalProps> = ({
               className="px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-xs flex items-center space-x-1.5 transition-colors"
             >
               <Check className="w-4 h-4" />
-              <span>Terapkan Nilai</span>
+              <span>Simpan</span>
             </button>
           </div>
         </form>

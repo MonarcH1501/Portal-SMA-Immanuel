@@ -9,3 +9,4 @@ export { PromotionsPage } from './PromotionsPage';
 export { MasterDataPage } from './MasterDataPage';
 export { RoleAuthorizationPage } from './RoleAuthorizationPage';
 export { RaporMiniPage } from './RaporMiniPage';
+export { KesiswaanPage } from './KesiswaanPage';

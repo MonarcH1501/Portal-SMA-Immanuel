@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowRight,
   CheckSquare,
   Square,
   BookOpen,
@@ -53,7 +52,7 @@ export const ElectivesTab: React.FC<ElectivesTabProps> = ({
       {/* 1. Target Classes Summary Cards */}
       <div className="bg-white border border-slate-200 p-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
-          <span className="text-xs font-semibold text-slate-800 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-slate-800">
             Daftar Kelas XI
           </span>
           <span className="text-xs text-slate-500">
@@ -96,7 +95,7 @@ export const ElectivesTab: React.FC<ElectivesTabProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-200">
           <div className="flex flex-wrap items-center gap-3">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-600 uppercase tracking-wide mb-1">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Pilih Kelas X Asal
               </label>
               <select
@@ -112,14 +111,10 @@ export const ElectivesTab: React.FC<ElectivesTabProps> = ({
               </select>
             </div>
 
-            <div className="self-end pb-1 text-slate-400">
-              <ArrowRight className="w-4 h-4" />
-            </div>
-
             {/* Quick Bulk Assign Bar */}
             <div className="bg-slate-50 p-2 border border-slate-200 flex items-center gap-2">
               <div>
-                <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-0.5">
+                <label className="block text-xs font-semibold text-slate-500 mb-0.5">
                   Pindahkan Terpilih Ke
                 </label>
                 <select
@@ -205,7 +200,7 @@ export const ElectivesTab: React.FC<ElectivesTabProps> = ({
           <div className="border border-slate-200 overflow-hidden">
             {loadingStudents ? (
               <div className="py-12 text-center text-xs text-slate-500 font-medium">
-                Memuat data siswa kelas asal...
+                Memuat data siswa...
               </div>
             ) : sourceStudents.length === 0 ? (
               <div className="py-12 text-center text-xs text-slate-400 italic">

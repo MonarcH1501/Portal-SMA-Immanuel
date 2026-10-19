@@ -110,8 +110,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
             <h1 className="text-lg font-bold text-slate-900 tracking-tight leading-tight">
               Portal SKI Gradebook
             </h1>
-            <p className="text-xs text-blue-700 font-medium">
-              SMA Kristen Immanuel Pontianak &bull; Sistem Penilaian Kurikulum Merdeka
+            <p className="text-xs text-slate-600 font-medium">
+              SMA Kristen Immanuel Pontianak
             </p>
           </div>
         </div>
@@ -202,15 +202,12 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
           {/* Kolom Kanan: Simulasi Akses Cepat (7 Kolom) */}
           <div className="md:col-span-7 p-6 bg-blue-50/30 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-3">
                 <KeyRound className="w-4 h-4 text-blue-700" />
                 <h3 className="text-xs font-bold text-slate-900">
-                  Simulasi Pengujian Hak Akses (1-Klik)
+                  Simulasi Hak Akses
                 </h3>
               </div>
-              <p className="text-xs text-slate-500 mb-3.5">
-                Pilih salah satu peran untuk menguji adaptasi hak akses dan fitur:
-              </p>
 
               {/* Grid Akun Demo */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -241,17 +238,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 ))}
               </div>
             </div>
-
-            {/* Info Kewenangan */}
-            <div className="mt-4 p-2.5 bg-white rounded-lg border border-blue-100 text-slate-600 text-[11px] leading-relaxed">
-              <strong className="text-blue-900">Prinsip Hak Akses:</strong> Guru hanya mengelola nilai kelas diampu, Wali Kelas mengakses leger kelas, Waka Kurikulum mengatur plotting & kenaikan kelas, dan Kepala Sekolah memantau supervisi.
-            </div>
           </div>
-        </div>
-
-        {/* Footer Credit */}
-        <div className="text-center text-[11px] text-slate-400">
-          Hak Cipta &copy; 2026 SMA Kristen Immanuel Pontianak. Seluruh hak dilindungi.
         </div>
       </div>
     </div>

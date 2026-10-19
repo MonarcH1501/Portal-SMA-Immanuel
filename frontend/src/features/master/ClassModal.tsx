@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sparkles, Layers } from 'lucide-react';
+import { X, Layers } from 'lucide-react';
 import type { MasterClass, MasterUser } from '../../services/masterService';
 
 interface AcademicYearOption {
@@ -135,17 +135,17 @@ export const ClassModal: React.FC<ClassModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-2xs">
       <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="px-5 py-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-white flex items-center justify-between">
+        <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-blue-200" />
+            <Layers className="w-4 h-4 text-slate-400" />
             <h3 className="text-sm font-bold">
-              {editingItem ? 'Edit Data Kelas & Peminatan' : 'Tambah Rombel Kelas Baru'}
+              {editingItem ? 'Edit Kelas' : 'Tambah Kelas'}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-blue-200 hover:text-white rounded-lg hover:bg-white/10 cursor-pointer"
+            className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -262,10 +262,9 @@ export const ClassModal: React.FC<ClassModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-xs cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Simpan Data Kelas</span>
+              Simpan
             </button>
           </div>
         </form>

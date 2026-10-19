@@ -642,35 +642,149 @@ class MasterDataController extends Controller
         $student = DB::table('students')->where('id', $studentId)->first();
         $class = DB::table('classes')->where('id', $classId)->first();
 
-        // Delete only from class_students table
+        // Delete only from class_students table in MySQL
         DB::table('class_students')
             ->where('class_id', $classId)
             ->where('student_id', $studentId)
             ->delete();
 
-        // Re-order roll numbers in the class
-        $remaining = DB::table('class_students')
-            ->where('class_id', $classId)
-            ->orderBy('roll_number')
-            ->get();
+        // Also delete from SQLite if exists
+        try {
+            $sqlitePath = database_path('database.sqlite');
+            if (file_exists($sqlitePath)) {
+                $sqlite = new \PDO("sqlite:{$sqlitePath}");
+                $del = $sqlite->prepare("DELETE FROM class_students WHERE class_id = ? AND student_id = ?");
+                $del->execute([$classId, $studentId]);
+            }
+        } catch (\Throwable $e) {}
 
-        foreach ($remaining as $idx => $cs) {
-            DB::table('class_students')
-                ->where('id', $cs->id)
-                ->update(['roll_number' => $idx + 1]);
-        }
+        // Re-order roll numbers in the class
+        $this->reorderClassStudents($classId, false);
 
         $studentName = $student ? $student->full_name : 'Siswa';
         $className = $class ? $class->name : 'kelas';
 
+        $remainingCount = DB::table('class_students')->where('class_id', $classId)->count();
+
         return response()->json([
             'status' => 'success',
-            'message' => "{$studentName} berhasil dikeluarkan dari Kelas {$className}. Data master siswa tetap aman di sistem.",
+            'message' => "{$studentName} berhasil dikeluarkan dari Kelas {$className}.",
             'data' => [
                 'class_id' => $classId,
                 'student_id' => $studentId,
-                'remaining_students' => count($remaining),
+                'remaining_students' => $remainingCount,
             ],
         ]);
+    }
+
+    /**
+     * Bulk Remove Students from Class (Guru & Admin)
+     */
+    public function bulkRemoveStudentsFromClass(int $classId, Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'student_ids' => 'required|array|min:1',
+            'student_ids.*' => 'integer|exists:students,id',
+        ]);
+
+        $class = DB::table('classes')->where('id', $classId)->first();
+        if (!$class) {
+            return response()->json(['status' => 'error', 'message' => 'Kelas tidak ditemukan.'], 404);
+        }
+
+        $studentIds = $validated['student_ids'];
+
+        $count = DB::table('class_students')
+            ->where('class_id', $classId)
+            ->whereIn('student_id', $studentIds)
+            ->delete();
+
+        // Also delete from SQLite
+        try {
+            $sqlitePath = database_path('database.sqlite');
+            if (file_exists($sqlitePath)) {
+                $sqlite = new \PDO("sqlite:{$sqlitePath}");
+                $inQuery = implode(',', array_fill(0, count($studentIds), '?'));
+                $del = $sqlite->prepare("DELETE FROM class_students WHERE class_id = ? AND student_id IN ($inQuery)");
+                $del->execute(array_merge([$classId], $studentIds));
+            }
+        } catch (\Throwable $e) {}
+
+        // Re-index remaining roll numbers
+        $this->reorderClassStudents($classId, false);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Berhasil mengeluarkan {$count} siswa dari Kelas {$class->name}.",
+            'data' => [
+                'removed_count' => $count,
+            ],
+        ]);
+    }
+
+    /**
+     * Sort and re-index class students alphabetically (A-Z)
+     */
+    public function sortClassStudentsAlphabetical(int $classId): JsonResponse
+    {
+        $class = DB::table('classes')->where('id', $classId)->first();
+        if (!$class) {
+            return response()->json(['status' => 'error', 'message' => 'Kelas tidak ditemukan.'], 404);
+        }
+
+        $count = $this->reorderClassStudents($classId, true);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Nomor urut {$count} siswa Kelas {$class->name} berhasil dirapikan sesuai abjad (A-Z).",
+        ]);
+    }
+
+    /**
+     * Helper to re-index roll numbers for a class
+     */
+    protected function reorderClassStudents(int $classId, bool $alphabetical = true): int
+    {
+        $query = DB::table('class_students')
+            ->join('students', 'class_students.student_id', '=', 'students.id')
+            ->where('class_students.class_id', $classId)
+            ->select('class_students.id');
+
+        if ($alphabetical) {
+            $query->orderBy('students.full_name', 'asc');
+        } else {
+            $query->orderBy('class_students.roll_number', 'asc');
+        }
+
+        $rows = $query->get();
+        foreach ($rows as $idx => $row) {
+            DB::table('class_students')
+                ->where('id', $row->id)
+                ->update(['roll_number' => $idx + 1]);
+        }
+
+        // Also update SQLite if connected
+        try {
+            $sqlitePath = database_path('database.sqlite');
+            if (file_exists($sqlitePath)) {
+                $sqlite = new \PDO("sqlite:{$sqlitePath}");
+                $orderClause = $alphabetical ? 's.full_name ASC' : 'cs.roll_number ASC';
+                $sStmt = $sqlite->prepare("
+                    SELECT cs.id 
+                    FROM class_students cs 
+                    JOIN students s ON cs.student_id = s.id 
+                    WHERE cs.class_id = ? 
+                    ORDER BY {$orderClause}
+                ");
+                $sStmt->execute([$classId]);
+                $sRows = $sStmt->fetchAll(\PDO::FETCH_ASSOC);
+                $upd = $sqlite->prepare("UPDATE class_students SET roll_number = ? WHERE id = ?");
+                foreach ($sRows as $idx => $r) {
+                    $upd->execute([$idx + 1, $r['id']]);
+                }
+            }
+        } catch (\Throwable $e) {}
+
+        return count($rows);
     }
 }

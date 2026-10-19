@@ -210,7 +210,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
             <span>T.A. {leggerData.class.academic_year} ({leggerData.class.semester})</span>
           </div>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight mt-1">
-            Kelas {leggerData.class.name} • {leggerData.class.unit}
+            Kelas {leggerData.class.name} ({leggerData.class.unit})
           </h2>
           <p className="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
             <UserCheck className="w-3.5 h-3.5 text-slate-500" />
@@ -280,7 +280,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
                 >
                   {classesInSelectedYear.map((cls) => (
                     <option key={cls.id} value={cls.id}>
-                      Kelas {cls.name} {cls.name === 'X E' && cls.academic_year === '2026/2027' ? '(Agitha dkk)' : (cls.name === 'Sample Class' || cls.name === 'X E') && cls.academic_year === '2025/2026' ? '(Adelia dkk - Arsip Asli)' : cls.name === 'XI I' ? '(Adelia dkk)' : ''}
+                      Kelas {cls.name}
                     </option>
                   ))}
                 </select>
@@ -297,7 +297,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
             title="Buka Rapor Mini"
           >
             <FileText className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Buka Rapor Mini</span>
+            <span>Rapor Mini</span>
           </button>
 
           <button
@@ -314,7 +314,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
             ) : (
               <>
                 <Download className="w-3.5 h-3.5" />
-                <span>Unduh Leger (.xlsx)</span>
+                <span>Unduh Leger</span>
               </>
             )}
           </button>

@@ -1,0 +1,336 @@
+{
+  "frontend/src/components/Navbar.tsx": [
+    {
+      "line": 1,
+      "text": "export const Navbar: React.FC<NavbarProps> = ...",
+      "cat": "Komponen duplikat",
+      "issue": "Komponen navigasi usang dan duplikat dari arsitektur lama (sudah digantikan oleh Sidebar.tsx + Header.tsx di AppLayout, tidak di-import oleh file mana pun)",
+      "proposal": "Hapus file ini"
+    }
+  ],
+  "frontend/src/components/AcademicSetupView.tsx": [
+    {
+      "line": 1,
+      "text": "export { AcademicSetupView } from '../features/academic';",
+      "cat": "Komponen duplikat",
+      "issue": "File wrapper/forwarder re-export duplikat ke features/academic/AcademicSetupView",
+      "proposal": "Hapus file stub dan arahkan import langsung ke features/"
+    }
+  ],
+  "frontend/src/components/DashboardView.tsx": [
+    {
+      "line": 1,
+      "text": "export { DashboardView } from '../features/dashboard';",
+      "cat": "Komponen duplikat",
+      "issue": "File wrapper/forwarder re-export duplikat ke features/dashboard/DashboardView",
+      "proposal": "Hapus file stub dan arahkan import langsung ke features/"
+    }
+  ],
+  "frontend/src/components/MasterDataView.tsx": [
+    {
+      "line": 1,
+      "text": "export { MasterDataView } from '../features/master';",
+      "cat": "Komponen duplikat",
+      "issue": "File wrapper/forwarder re-export duplikat ke features/master/MasterDataView",
+      "proposal": "Hapus file stub dan arahkan import langsung ke features/"
+    }
+  ],
+  "frontend/src/components/PromotionWizardView.tsx": [
+    {
+      "line": 1,
+      "text": "import { PromotionsView } from '../features/promotions';\n\nex",
+      "cat": "Komponen duplikat",
+      "issue": "File wrapper/forwarder re-export duplikat ke features/promotions/PromotionsView",
+      "proposal": "Hapus file stub dan arahkan import langsung ke features/"
+    }
+  ],
+  "backend/resources/views\\welcome.blade.php": [
+    {
+      "line": 2,
+      "text": "<html lang=\"{{ str_replace('_', '-', app()->getLocale()) }}\">",
+      "cat": "Ciri desain AI",
+      "issue": "Tanda panah (\u2192) pada teks/tombol",
+      "proposal": "Hapus tanda panah \"\u2192\""
+    },
+    {
+      "line": 120,
+      "text": "v{{ app()->version() }}",
+      "cat": "Ciri desain AI",
+      "issue": "Tanda panah (\u2192) pada teks/tombol",
+      "proposal": "Hapus tanda panah \"\u2192\""
+    }
+  ],
+  "frontend/src\\components\\GradebookTable.tsx": [
+    {
+      "line": 603,
+      "text": "title={`Klik untuk membuka pengisian remedial UH ${i + 1}`}",
+      "cat": "Teks terlalu panjang",
+      "issue": "Label/tooltip bertele-tele menggunakan kata \"Klik untuk...\"",
+      "proposal": "Persingkat langsung ke kata kerja tindakan (misal: \"Ubah KKM\")"
+    }
+  ],
+  "frontend/src\\components\\Header.tsx": [
+    {
+      "line": 125,
+      "text": "title=\"Klik untuk mengubah atau menyepakati KKM kelas ini\"",
+      "cat": "Teks terlalu panjang",
+      "issue": "Label/tooltip bertele-tele menggunakan kata \"Klik untuk...\"",
+      "proposal": "Persingkat langsung ke kata kerja tindakan (misal: \"Ubah KKM\")"
+    }
+  ],
+  "frontend/src\\components\\Navbar.tsx": [
+    {
+      "line": 308,
+      "text": "<span className=\"text-xs font-bold text-slate-500 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\components\\Sidebar.tsx": [
+    {
+      "line": 189,
+      "text": "<div className=\"px-2.5 mb-1 text-[10px] font-bold text-blue-300 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 217,
+      "text": "<div className=\"px-2.5 mb-1 text-[10px] font-bold text-blue-300 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 291,
+      "text": "<div className=\"px-2.5 mb-1 text-[10px] font-bold text-blue-300 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\academic\\AcademicSetupView.tsx": [
+    {
+      "line": 206,
+      "text": "<div className=\"text-[11px] font-semibold text-slate-500 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\academic\\CourseAssignmentTab.tsx": [
+    {
+      "line": 52,
+      "text": "<h3 className=\"text-sm font-bold text-slate-900\">Form Plotting Penugasan Guru Baru</h3>",
+      "cat": "Teks terlalu panjang",
+      "issue": "Judul lebih dari 4 kata (5 kata): \"Form Plotting Penugasan Guru Baru\"",
+      "proposal": "Persingkat judul maksimal 4 kata"
+    },
+    {
+      "line": 141,
+      "text": "<h3 className=\"text-xs font-bold text-slate-900\">Daftar Plotting Mengajar Aktif Sekolah</h3>",
+      "cat": "Teks terlalu panjang",
+      "issue": "Judul lebih dari 4 kata (5 kata): \"Daftar Plotting Mengajar Aktif Sekolah\"",
+      "proposal": "Persingkat judul maksimal 4 kata"
+    }
+  ],
+  "frontend/src\\features\\academic\\HomeroomAssignmentTab.tsx": [
+    {
+      "line": 207,
+      "text": "<div className=\"text-[11px] font-bold text-slate-500 uppercase tracking-wider\">Total Rombel Kelas</div>",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 217,
+      "text": "<div className=\"text-[11px] font-bold text-emerald-600 uppercase tracking-wider\">Sudah Ada Wali Kelas</div>",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 227,
+      "text": "<div className=\"text-[11px] font-bold text-amber-600 uppercase tracking-wider\">Belum Diplot</div>",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\academic\\SubjectSetupTab.tsx": [
+    {
+      "line": 173,
+      "text": "<h3 className=\"text-xs font-bold text-slate-800 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\academic\\TeacherSetupTab.tsx": [
+    {
+      "line": 30,
+      "text": "<h3 className=\"text-sm font-bold text-slate-900\">Registrasi Akun Guru / Tenaga Pendidik Baru</h3>",
+      "cat": "Teks terlalu panjang",
+      "issue": "Judul lebih dari 4 kata (7 kata): \"Registrasi Akun Guru / Tenaga Pendidik Baru\"",
+      "proposal": "Persingkat judul maksimal 4 kata"
+    }
+  ],
+  "frontend/src\\features\\dashboard\\TeacherDashboard.tsx": [
+    {
+      "line": 116,
+      "text": "<h4 className=\"font-bold text-slate-700 text-sm\">Belum Ada Mata Pelajaran yang Diampu</h4>",
+      "cat": "Teks terlalu panjang",
+      "issue": "Judul lebih dari 4 kata (6 kata): \"Belum Ada Mata Pelajaran yang Diampu\"",
+      "proposal": "Persingkat judul maksimal 4 kata"
+    }
+  ],
+  "frontend/src\\features\\gradebook\\ClassStudentsModal.tsx": [
+    {
+      "line": 198,
+      "text": "<div className=\"px-5 py-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-white flex items-center justify-between shrink-0\">",
+      "cat": "Ciri desain AI",
+      "issue": "Gradient latar dekoratif (AI template tell)",
+      "proposal": "Ganti warna solid netral (misal bg-white border atau bg-slate-900)"
+    },
+    {
+      "line": 200,
+      "text": "<div className=\"flex items-center gap-2 text-xs font-semibold text-blue-200 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\gradebook\\TpSettingModal.tsx": [
+    {
+      "line": 167,
+      "text": "<div className=\"p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-blue-50/50 to-indigo-50/50\">",
+      "cat": "Ciri desain AI",
+      "issue": "Gradient latar dekoratif (AI template tell)",
+      "proposal": "Ganti warna solid netral (misal bg-white border atau bg-slate-900)"
+    },
+    {
+      "line": 209,
+      "text": "<span className=\"text-xs font-semibold text-slate-700 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\kesiswaan\\AttendanceTab.tsx": [
+    {
+      "line": 245,
+      "text": "<label className=\"block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 264,
+      "text": "<label className=\"block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 287,
+      "text": "<label className=\"block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 307,
+      "text": "<label className=\"block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\kesiswaan\\KesiswaanOverviewTab.tsx": [
+    {
+      "line": 43,
+      "text": "<div className=\"bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-xl p-4 shadow-xs border border-blue-800 flex flex-col md:flex-row md:items-center justify-between gap-3\">",
+      "cat": "Ciri desain AI",
+      "issue": "Gradient latar dekoratif (AI template tell)",
+      "proposal": "Ganti warna solid netral (misal bg-white border atau bg-slate-900)"
+    },
+    {
+      "line": 118,
+      "text": "<h3 className=\"font-bold text-xs text-slate-800\">Status Kehadiran Rombel Hari Ini</h3>",
+      "cat": "Teks terlalu panjang",
+      "issue": "Judul lebih dari 4 kata (5 kata): \"Status Kehadiran Rombel Hari Ini\"",
+      "proposal": "Persingkat judul maksimal 4 kata"
+    }
+  ],
+  "frontend/src\\features\\master\\ClassModal.tsx": [
+    {
+      "line": 138,
+      "text": "<div className=\"px-5 py-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-white flex items-center justify-between\">",
+      "cat": "Ciri desain AI",
+      "issue": "Gradient latar dekoratif (AI template tell)",
+      "proposal": "Ganti warna solid netral (misal bg-white border atau bg-slate-900)"
+    }
+  ],
+  "frontend/src\\features\\master\\MasterDataView.tsx": [
+    {
+      "line": 293,
+      "text": "<div className=\"flex items-center gap-2 text-xs font-semibold text-blue-700 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\master\\UsersTab.tsx": [
+    {
+      "line": 141,
+      "text": "className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\promotions\\ElectivesTab.tsx": [
+    {
+      "line": 56,
+      "text": "<span className=\"text-xs font-semibold text-slate-800 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    },
+    {
+      "line": 122,
+      "text": "<label className=\"block text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-0.5\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\promotions\\PromotionsView.tsx": [
+    {
+      "line": 286,
+      "text": "<div className=\"text-[11px] font-semibold text-slate-500 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\roles\\PermissionMatrixTab.tsx": [
+    {
+      "line": 143,
+      "text": "<div className=\"text-[10px] font-normal text-slate-500 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ],
+  "frontend/src\\features\\roles\\RoleAuthorizationView.tsx": [
+    {
+      "line": 127,
+      "text": "<div className=\"flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider\">",
+      "cat": "Ciri desain AI",
+      "issue": "Label ALL-CAPS overhead tracking lebar (AI template tell)",
+      "proposal": "Hapus efek uppercase/tracking lebar atau gunakan label biasa"
+    }
+  ]
+}

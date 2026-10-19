@@ -49,10 +49,7 @@ export const CourseAssignmentTab: React.FC<CourseAssignmentTabProps> = ({
       {/* Form Plotting */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
         <div className="border-b border-slate-100 pb-3">
-          <h3 className="text-sm font-bold text-slate-900">Form Plotting Penugasan Guru Baru</h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Petakan guru mapel untuk setiap mata pelajaran di masing-masing kelas dan tentukan KKM dasarnya.
-          </p>
+          <h3 className="text-sm font-bold text-slate-900">Plotting Penugasan Guru</h3>
         </div>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -128,7 +125,7 @@ export const CourseAssignmentTab: React.FC<CourseAssignmentTabProps> = ({
               className="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center justify-center space-x-1.5"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Plotting Penugasan</span>
+              <span>Simpan</span>
             </button>
           </div>
         </form>
@@ -138,10 +135,7 @@ export const CourseAssignmentTab: React.FC<CourseAssignmentTabProps> = ({
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
         <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div>
-            <h3 className="text-xs font-bold text-slate-900">Daftar Plotting Mengajar Aktif Sekolah</h3>
-            <p className="text-[11px] text-slate-500">
-              Total {data.assignments.length} penugasan mata pelajaran di seluruh kelas
-            </p>
+            <h3 className="text-xs font-bold text-slate-900">Daftar Plotting Mengajar</h3>
           </div>
         </div>
 

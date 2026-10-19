@@ -99,10 +99,10 @@ export async function fetchAvailableStudents(
   search?: string
 ): Promise<AvailableStudentItem[]> {
   const query = search ? `?search=${encodeURIComponent(search)}` : '';
-  const res = await apiFetch<{ status: string; data: AvailableStudentItem[] }>(
+  const res = await apiFetch<any>(
     `/classes/${classId}/available-students${query}`
   );
-  return res.data;
+  return Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []);
 }
 
 export async function addStudentToClassApi(
@@ -128,5 +128,63 @@ export async function removeStudentFromClassApi(
 ): Promise<{ status: string; message: string; data?: any }> {
   return apiFetch<any>(`/classes/${classId}/students/${studentId}`, {
     method: 'DELETE',
+  });
+}
+
+export async function bulkRemoveStudentsFromClassApi(
+  classId: number,
+  studentIds: number[]
+): Promise<{ status: string; message: string; data?: any }> {
+  return apiFetch<any>(`/classes/${classId}/students/bulk-remove`, {
+    method: 'POST',
+    body: JSON.stringify({ student_ids: studentIds }),
+  });
+}
+
+export async function sortClassStudentsAlphabeticalApi(
+  classId: number
+): Promise<{ status: string; message: string }> {
+  return apiFetch<any>(`/classes/${classId}/students/sort-alphabetical`, {
+    method: 'POST',
+  });
+}
+
+export interface ImportExcelResultItem {
+  status: 'success' | 'error';
+  file: string;
+  class_name?: string;
+  subject_name?: string;
+  subject_code?: string;
+  assignment_id?: number;
+  students_imported?: number;
+  tps_count?: number;
+  kktp?: number;
+  message?: string;
+}
+
+export interface ImportExcelResponse {
+  status: 'success' | 'error';
+  total_files: number;
+  successful_count: number;
+  failed_count: number;
+  results: ImportExcelResultItem[];
+  message?: string;
+}
+
+export async function importExcelGrades(
+  files: File[],
+  assignmentId?: number
+): Promise<ImportExcelResponse> {
+  const formData = new FormData();
+  files.forEach((f) => {
+    formData.append('files[]', f);
+  });
+  if (assignmentId) {
+    formData.append('assignment_id', String(assignmentId));
+  }
+
+  return apiFetch<ImportExcelResponse>('/gradebook/import-excel', {
+    method: 'POST',
+    body: formData,
   });
 }

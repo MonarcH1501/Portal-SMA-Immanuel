@@ -279,7 +279,7 @@ export const MasterDataView: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center py-24 space-y-3">
         <RefreshCw className="w-8 h-8 text-blue-600 animate-spin" />
-        <p className="text-sm font-semibold text-slate-700">Memuat Master Data & Pusat Kontrol...</p>
+        <p className="text-sm font-semibold text-slate-700">Memuat data...</p>
       </div>
     );
   }
@@ -290,16 +290,9 @@ export const MasterDataView: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-700 uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4 text-blue-600" />
-              <span>Master Data</span>
-            </div>
-            <h1 className="text-xl font-bold text-slate-900 mt-1">
+            <h1 className="text-xl font-bold text-slate-900">
               Master Data Sekolah
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Kelola data kelas, mata pelajaran, siswa, dan akun pengguna
-            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -310,7 +303,7 @@ export const MasterDataView: React.FC = () => {
               type="button"
               onClick={loadData}
               className="p-2 text-slate-500 hover:text-blue-700 hover:bg-blue-50 border border-slate-200 rounded-lg transition-colors cursor-pointer"
-              title="Refresh Data"
+              title="Muat Ulang"
             >
               <RefreshCw className="w-4 h-4" />
             </button>

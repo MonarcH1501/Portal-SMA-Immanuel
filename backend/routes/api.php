@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\MasterDataController;
 use App\Http\Controllers\Api\PromotionController;
 use App\Http\Controllers\Api\RolePermissionController;
 use App\Http\Controllers\Api\RaporMiniController;
+use App\Http\Controllers\Api\KesiswaanController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -22,10 +23,11 @@ Route::prefix('v1')->group(function () {
     Route::put('/tps/{id}', [GradebookController::class, 'updateLearningObjective']);
     Route::delete('/tps/{id}', [GradebookController::class, 'deleteLearningObjective']);
     Route::post('/scores/update-cell', [GradebookController::class, 'updateCell']);
+    Route::post('/gradebook/import-excel', [GradebookController::class, 'importExcel']);
     Route::patch('/assignments/{id}/kkm', [MasterDataController::class, 'updateAssignmentKkm']);
     Route::get('/assignments/{id}/analytics', [GradebookController::class, 'getAnalytics']);
-    Route::get('/classes/{classId}/legger', [GradebookController::class, 'getLegger']);
-    Route::get('/supervision/overview', [GradebookController::class, 'getSupervisionOverview']);
+    Route::get('/classes/{classId}/legger', [GradebookController::class, 'getLegger'])->middleware('curriculum.access');
+    Route::get('/supervision/overview', [GradebookController::class, 'getSupervisionOverview'])->middleware('curriculum.access');
 
     // Academic Year Onboarding & Setup (Waka Kurikulum / Admin)
     Route::get('/setup-data', [AcademicSetupController::class, 'getSetupData']);
@@ -57,23 +59,34 @@ Route::prefix('v1')->group(function () {
     Route::get('/classes/{classId}/available-students', [AcademicSetupController::class, 'getAvailableStudents']);
     Route::post('/classes/{classId}/students', [AcademicSetupController::class, 'enrollOrAddStudent']);
     Route::delete('/classes/{classId}/students/{studentId}', [MasterDataController::class, 'removeStudentFromClass']);
+    Route::post('/classes/{classId}/students/bulk-remove', [MasterDataController::class, 'bulkRemoveStudentsFromClass']);
+    Route::post('/classes/{classId}/students/sort-alphabetical', [MasterDataController::class, 'sortClassStudentsAlphabetical']);
 
-    // Class Curriculum & Subject/Teacher Assignments (Plotting Kurikulum Rombel)
-    Route::get('/classes/{classId}/curriculum', [AcademicSetupController::class, 'getClassCurriculum']);
-    Route::post('/classes/{classId}/curriculum', [AcademicSetupController::class, 'syncClassSubjects']);
-    Route::post('/classes/{classId}/teachers', [AcademicSetupController::class, 'batchAssignClassTeachers']);
+    // Curriculum Management & Promotions (Denied for Waka Kesiswaan)
+    Route::middleware('curriculum.access')->group(function () {
+        // Class Curriculum & Subject/Teacher Assignments (Plotting Kurikulum Rombel)
+        Route::get('/classes/{classId}/curriculum', [AcademicSetupController::class, 'getClassCurriculum']);
+        Route::post('/classes/{classId}/curriculum', [AcademicSetupController::class, 'syncClassSubjects']);
+        Route::post('/classes/{classId}/teachers', [AcademicSetupController::class, 'batchAssignClassTeachers']);
 
-    // Promotion & Graduation (Kenaikan Kelas & Kelulusan)
-    Route::get('/promotions/summary', [PromotionController::class, 'getSummary']);
-    Route::get('/promotions/classes/{classId}/students', [PromotionController::class, 'getClassStudents']);
-    Route::post('/promotions/graduate-twelfth', [PromotionController::class, 'graduateTwelfthGrade']);
-    Route::post('/promotions/promote', [PromotionController::class, 'promoteClass']);
-    Route::post('/promotions/distribute-electives', [PromotionController::class, 'distributeElectives']);
-    Route::post('/promotions/rollover-batch', [PromotionController::class, 'rolloverBatch']);
+        // Promotion & Graduation (Kenaikan Kelas & Kelulusan)
+        Route::get('/promotions/summary', [PromotionController::class, 'getSummary']);
+        Route::get('/promotions/classes/{classId}/students', [PromotionController::class, 'getClassStudents']);
+        Route::post('/promotions/graduate-twelfth', [PromotionController::class, 'graduateTwelfthGrade']);
+        Route::post('/promotions/promote', [PromotionController::class, 'promoteClass']);
+        Route::post('/promotions/distribute-electives', [PromotionController::class, 'distributeElectives']);
+        Route::post('/promotions/rollover-batch', [PromotionController::class, 'rolloverBatch']);
 
-    // Homeroom Teacher Assignment (Plotting Wali Kelas)
-    Route::post('/classes/{classId}/homeroom', [AcademicSetupController::class, 'updateHomeroomTeacher']);
-    Route::post('/classes/batch-homeroom', [AcademicSetupController::class, 'batchUpdateHomeroom']);
+        // Homeroom Teacher Assignment (Plotting Wali Kelas)
+        Route::post('/classes/{classId}/homeroom', [AcademicSetupController::class, 'updateHomeroomTeacher']);
+        Route::post('/classes/batch-homeroom', [AcademicSetupController::class, 'batchUpdateHomeroom']);
+
+        // Rapor Mini (Tengah Semester / PTS / STS) Generation & Attendance
+        Route::get('/rapor-mini/{classId}', [RaporMiniController::class, 'getRaporData']);
+        Route::post('/rapor-mini/{classId}/attendance', [RaporMiniController::class, 'saveAttendance']);
+        Route::get('/rapor-mini/{classId}/export-docx', [RaporMiniController::class, 'downloadDocx']);
+        Route::post('/rapor-mini/{classId}/sync-rekap', [RaporMiniController::class, 'syncRekap']);
+    });
 
     // Role Authorization & Permissions Matrix (Super Admin)
     Route::get('/roles/matrix', [RolePermissionController::class, 'getMatrix']);
@@ -81,10 +94,19 @@ Route::prefix('v1')->group(function () {
     Route::post('/roles/matrix/reset', [RolePermissionController::class, 'resetMatrix']);
     Route::put('/roles/users/{id}/role', [RolePermissionController::class, 'updateUserRole']);
 
-    // Rapor Mini (Tengah Semester / PTS / STS) Generation & Attendance
-    Route::get('/rapor-mini/{classId}', [RaporMiniController::class, 'getRaporData']);
-    Route::post('/rapor-mini/{classId}/attendance', [RaporMiniController::class, 'saveAttendance']);
-    Route::get('/rapor-mini/{classId}/export-docx', [RaporMiniController::class, 'downloadDocx']);
-    Route::post('/rapor-mini/{classId}/sync-rekap', [RaporMiniController::class, 'syncRekap']);
+    // Kesiswaan (Waka Kesiswaan: Absensi & Poin Sikap Siswa)
+    Route::get('/kesiswaan/overview', [KesiswaanController::class, 'getOverview']);
+    Route::get('/kesiswaan/classes', [KesiswaanController::class, 'getClasses']);
+    Route::get('/kesiswaan/attendance', [KesiswaanController::class, 'getAttendance']);
+    Route::post('/kesiswaan/attendance/batch', [KesiswaanController::class, 'saveAttendanceBatch']);
+    Route::post('/kesiswaan/attendance/record-late', [KesiswaanController::class, 'recordLateArrival']);
+    Route::get('/kesiswaan/attendance/monthly', [KesiswaanController::class, 'getMonthlyRecap']);
+    Route::get('/kesiswaan/rules', [KesiswaanController::class, 'getViolationRules']);
+    Route::post('/kesiswaan/rules', [KesiswaanController::class, 'storeViolationRule']);
+    Route::get('/kesiswaan/violations', [KesiswaanController::class, 'getViolations']);
+    Route::post('/kesiswaan/violations', [KesiswaanController::class, 'storeViolation']);
+    Route::put('/kesiswaan/violations/{id}', [KesiswaanController::class, 'updateViolation']);
+    Route::delete('/kesiswaan/violations/{id}', [KesiswaanController::class, 'deleteViolation']);
+    Route::get('/kesiswaan/students/{studentId}/summary', [KesiswaanController::class, 'getStudentSummary']);
 });
 

@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                       {assignments.map((a) => (
                         <option key={a.id} value={a.id}>
-                          Kelas {a.class_name} • {a.subject_code} ({a.subject_name})
+                          Kelas {a.class_name} - {a.subject_code} ({a.subject_name})
                         </option>
                       ))}
                     </select>
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         type="button"
                         onClick={onOpenKkmModal}
-                        title="Klik untuk mengubah atau menyepakati KKM kelas ini"
+                        title="Ubah KKM"
                         className="flex items-center gap-1.5 text-xs text-blue-900 font-semibold px-2 py-0.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded cursor-pointer transition-colors shadow-2xs"
                       >
                         <span>KKM: <strong>{assignment.kktp}</strong></span>
@@ -147,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {currentUser.role === 'kepsek' && (
                     <span className="flex items-center gap-1 text-[11px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-medium">
                       <Eye className="w-3 h-3 text-amber-600" />
-                      <span>Mode Pantau Kepsek</span>
+                      <span>Mode Pantau</span>
                     </span>
                   )}
                 </>

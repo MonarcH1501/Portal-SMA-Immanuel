@@ -268,7 +268,7 @@ export const PromotionsView: React.FC = () => {
   if (loading) {
     return (
       <div className="py-16 text-center text-xs font-semibold text-slate-500">
-        Memuat data kenaikan kelas...
+        Memuat data...
       </div>
     );
   }
@@ -283,15 +283,9 @@ export const PromotionsView: React.FC = () => {
       {/* 1. Header (Flat, Clean, IBM Carbon Style) */}
       <div className="bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-            Kurikulum &bull; Kenaikan Kelas & Peminatan
-          </div>
-          <h1 className="text-xl font-bold text-slate-900 mt-0.5">
-            Kenaikan Kelas & Penjurusan Siswa
+          <h1 className="text-xl font-bold text-slate-900">
+            Kenaikan Kelas & Penjurusan
           </h1>
-          <p className="text-xs text-slate-600 mt-1">
-            Penempatan peminatan Fase E ke F, kenaikan rombel Fase F, dan kelulusan angkatan.
-          </p>
         </div>
 
         <div className="flex items-center gap-2">
