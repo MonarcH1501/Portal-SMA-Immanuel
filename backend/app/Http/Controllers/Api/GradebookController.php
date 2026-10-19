@@ -566,6 +566,21 @@ class GradebookController extends Controller
             ->select('students.*', 'class_students.roll_number')
             ->get();
 
+        $assignmentIds = $assignments->pluck('assignment_id')->toArray();
+
+        // Batch pre-fetch average final scores for all students and assignments in this class (1 single query instead of 640)
+        $allScores = DB::table('assessment_scores')
+            ->whereIn('course_assignment_id', $assignmentIds)
+            ->whereNotNull('tp_final_score')
+            ->select('course_assignment_id', 'student_id', DB::raw('AVG(tp_final_score) as avg_score'))
+            ->groupBy('course_assignment_id', 'student_id')
+            ->get();
+
+        $scoresMap = [];
+        foreach ($allScores as $sc) {
+            $scoresMap[$sc->student_id][$sc->course_assignment_id] = (float) $sc->avg_score;
+        }
+
         // Calculate average final score for each student in each subject
         $studentLeggerRows = [];
         foreach ($students as $st) {
@@ -573,12 +588,7 @@ class GradebookController extends Controller
             $allFinalScores = [];
 
             foreach ($assignments as $as) {
-                // Average of TP final scores for this assignment
-                $avgScore = DB::table('assessment_scores')
-                    ->where('course_assignment_id', $as->assignment_id)
-                    ->where('student_id', $st->id)
-                    ->whereNotNull('tp_final_score')
-                    ->avg('tp_final_score');
+                $avgScore = $scoresMap[$st->id][$as->assignment_id] ?? null;
 
                 $finalScore = $avgScore !== null ? round((float)$avgScore, 0) : null;
                 $pred = $finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$as->kktp) : null;
@@ -661,21 +671,34 @@ class GradebookController extends Controller
             ->orderBy('subjects.name')
             ->get();
 
+        // Batch pre-fetch student counts per class in 1 single query (instead of 232 queries)
+        $classStudentCounts = DB::table('class_students')
+            ->select('class_id', DB::raw('count(*) as count'))
+            ->groupBy('class_id')
+            ->pluck('count', 'class_id')
+            ->toArray();
+
+        // Batch pre-fetch graded counts and avg scores per assignment in 1 single query (instead of 464 queries)
+        $assignmentGradeStats = DB::table('student_course_grades')
+            ->select(
+                'course_assignment_id',
+                DB::raw('count(final_score) as graded_count'),
+                DB::raw('avg(final_score) as avg_score')
+            )
+            ->whereNotNull('final_score')
+            ->groupBy('course_assignment_id')
+            ->get()
+            ->keyBy('course_assignment_id');
+
         $progressList = [];
         $totalExpectedGrades = 0;
         $totalFilledGrades = 0;
 
         foreach ($assignments as $a) {
-            $classStudentCount = DB::table('class_students')->where('class_id', $a->class_id)->count();
-
-            $gradedCount = DB::table('student_course_grades')
-                ->where('course_assignment_id', $a->id)
-                ->whereNotNull('final_score')
-                ->count();
-
-            $avgScore = DB::table('student_course_grades')
-                ->where('course_assignment_id', $a->id)
-                ->avg('final_score');
+            $classStudentCount = $classStudentCounts[$a->class_id] ?? 0;
+            $stat = $assignmentGradeStats->get($a->id);
+            $gradedCount = $stat ? (int) $stat->graded_count : 0;
+            $avgScore = $stat && $stat->avg_score !== null ? (float) $stat->avg_score : null;
 
             $pct = $classStudentCount > 0 ? (int) round(($gradedCount / $classStudentCount) * 100) : 0;
 
