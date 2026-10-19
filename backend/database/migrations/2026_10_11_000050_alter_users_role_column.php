@@ -12,8 +12,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Change enum role to varchar(50) so any role like waka_kesiswaan is supported
-        DB::statement("ALTER TABLE `users` MODIFY COLUMN `role` VARCHAR(50) NOT NULL DEFAULT 'guru'");
+        $driver = DB::getDriverName();
+        if ($driver === 'pgsql') {
+            DB::statement("ALTER TABLE users ALTER COLUMN role TYPE VARCHAR(50);");
+            DB::statement("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'guru';");
+        } elseif ($driver === 'mysql') {
+            DB::statement("ALTER TABLE `users` MODIFY COLUMN `role` VARCHAR(50) NOT NULL DEFAULT 'guru'");
+        } else {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('role', 50)->default('guru')->change();
+            });
+        }
     }
 
     /**
@@ -21,6 +30,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement("ALTER TABLE `users` MODIFY COLUMN `role` ENUM('super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'guru', 'wali_kelas', 'kepsek') NOT NULL DEFAULT 'guru'");
+        $driver = DB::getDriverName();
+        if ($driver === 'mysql') {
+            DB::statement("ALTER TABLE `users` MODIFY COLUMN `role` ENUM('super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'guru', 'wali_kelas', 'kepsek') NOT NULL DEFAULT 'guru'");
+        }
     }
 };
