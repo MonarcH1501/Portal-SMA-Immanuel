@@ -4,7 +4,6 @@ import {
   RefreshCw,
   BookOpen,
   Eye,
-  Users2,
   ArrowLeft,
   AlertCircle,
   Settings2,
@@ -21,7 +20,6 @@ interface HeaderProps {
   saveStatus: 'idle' | 'saving' | 'saved' | 'error';
   errorMessage?: string;
   onOpenMobileSidebar: () => void;
-  onSwitchAccount: () => void;
   onBackToDashboard?: () => void;
   onOpenKkmModal?: () => void;
 }
@@ -35,7 +33,6 @@ export const Header: React.FC<HeaderProps> = ({
   saveStatus,
   errorMessage,
   onOpenMobileSidebar,
-  onSwitchAccount,
   onBackToDashboard,
   onOpenKkmModal,
 }) => {
@@ -157,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Right: Sync Status & Switch Account */}
+      {/* Right: Sync Status */}
       <div className="flex items-center gap-3 shrink-0">
         {/* Subtle Sync Indicator */}
         {saveStatus === 'saving' && (
@@ -181,17 +178,6 @@ export const Header: React.FC<HeaderProps> = ({
             <span>Gagal simpan</span>
           </div>
         )}
-
-        {/* Quick Switch Role Button */}
-        <button
-          type="button"
-          onClick={onSwitchAccount}
-          title="Ganti Akun"
-          className="flex items-center gap-1.5 px-2.5 py-1 text-xs text-blue-800 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors cursor-pointer border border-blue-200 font-semibold"
-        >
-          <Users2 className="w-3.5 h-3.5 text-blue-700" />
-          <span className="hidden md:inline">Ganti Akun</span>
-        </button>
       </div>
     </header>
   );

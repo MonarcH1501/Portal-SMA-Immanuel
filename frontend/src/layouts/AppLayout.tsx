@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { Outlet, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { Sidebar, type NavTab } from '../components/Sidebar';
 import { Header } from '../components/Header';
-import { SwitchAccountModal } from '../components/SwitchAccountModal';
 import { useAuth } from '../hooks/useAuth';
 import { useApp } from '../hooks/useApp';
 
 export const AppLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { currentUser, logout, openSwitchModal } = useAuth();
+  const { currentUser, logout } = useAuth();
   const { assignments, activeAssignment, saveStatus, openKkmModal } = useApp();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -129,7 +128,6 @@ export const AppLayout: React.FC = () => {
             onSelectAssignment={(id) => navigate(`/gradebook/${id}`)}
             saveStatus={saveStatus}
             onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
-            onSwitchAccount={openSwitchModal}
             onBackToDashboard={() => navigate('/dashboard')}
             onOpenKkmModal={openKkmModal}
           />
@@ -138,11 +136,6 @@ export const AppLayout: React.FC = () => {
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 print:p-0 print:m-0 print:overflow-visible print:h-auto print:block print:space-y-0">
           <Outlet />
         </main>
-      </div>
-
-      {/* 4. Switch Account Modal for Quick Role Testing */}
-      <div className="print:hidden">
-        <SwitchAccountModal />
       </div>
     </div>
   );
