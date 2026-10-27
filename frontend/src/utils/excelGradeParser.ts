@@ -30,15 +30,18 @@ export interface ParsedGradebookFile {
 function cleanNumber(val: any): number | null {
   if (val === undefined || val === null) return null;
   const str = String(val).replace(/\u00A0/g, ' ').trim();
-  if (str === '' || str === '-' || str === '–' || str === '—') return null;
+  if (str === '' || str === '-' || str === '–' || str === '—' || str.startsWith('#')) return null;
   const n = Number(str);
   return isNaN(n) ? null : n;
 }
 
 function computePredicate(score: number | null, kktp: number = 70): string | null {
   if (score === null) return null;
-  if (score >= 90) return 'A';
-  if (score >= 80) return 'B';
+  const interval = (100 - kktp) / 3.0;
+  const boundaryB = kktp + interval;
+  const boundaryA = kktp + (2.0 * interval);
+  if (score >= boundaryA) return 'A';
+  if (score >= boundaryB) return 'B';
   if (score >= kktp) return 'C';
   return 'D';
 }
@@ -123,7 +126,61 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     if (str.includes('NILAI AKHIR')) finalScoreCol = idx;
   });
 
-  // Potential Learning Objectives (TPs) columns
+  // 3. Scan individual Teori-TP* sheets if available for comprehensive TP data
+  const tpSheetNames = wb.SheetNames.filter((s) => s.startsWith('Teori-TP'));
+  const tpSheetDataMap: Record<
+    string,
+    { desc: string; studentScores: Record<string, number>; order: number }
+  > = {};
+
+  tpSheetNames.forEach((sheetName) => {
+    const numMatch = sheetName.match(/\d+/);
+    if (!numMatch) return;
+    const tpNum = parseInt(numMatch[0], 10);
+    const code = `TP-${tpNum}`;
+    const ws = wb.Sheets[sheetName];
+    if (!ws) return;
+
+    const sRows: any[][] = XLSX.utils.sheet_to_json(ws, { header: 1 });
+    let desc = '';
+    if (sRows[4]) {
+      const cellVal = sRows[4][1] || sRows[4][0] || '';
+      desc = String(cellVal).replace(/^TP\s*:\s*/i, '').trim();
+    }
+
+    const studentScores: Record<string, number> = {};
+    for (let r = 7; r < sRows.length; r++) {
+      const row = sRows[r];
+      if (!row || row.length === 0) continue;
+      const nis = row[1] ? String(row[1]).trim() : '';
+      if (!nis || nis === '-') continue;
+
+      const zVal = cleanNumber(row[25]);
+      const yVal = cleanNumber(row[24]);
+      const nVal = cleanNumber(row[13]);
+
+      let score: number | null = null;
+      if (zVal !== null) {
+        score = zVal;
+      } else if (nVal !== null && yVal !== null) {
+        score = Math.round(((nVal + yVal) / 2) * 10) / 10;
+      } else if (yVal !== null) {
+        score = yVal;
+      } else if (nVal !== null) {
+        score = nVal;
+      }
+
+      if (score !== null) {
+        studentScores[nis] = score;
+      }
+    }
+
+    if (Object.keys(studentScores).length > 0 || (desc && desc.length > 3)) {
+      tpSheetDataMap[code] = { desc, studentScores, order: tpNum };
+    }
+  });
+
+  // 4. Potential Learning Objectives (TPs) columns from Teori sheet
   const rawTpCols: { code: string; colIdx: number; desc: string; order: number }[] = [];
 
   for (let c = 4; c < Math.min(finalScoreCol, 15); c++) {
@@ -135,6 +192,10 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
       if (tpDesc === '0' || tpDesc === '-' || tpDesc.length < 3) {
         tpDesc = '';
       }
+      // Fallback to TP sheet desc
+      if (!tpDesc && tpSheetDataMap[code]?.desc) {
+        tpDesc = tpSheetDataMap[code].desc;
+      }
       rawTpCols.push({
         code,
         colIdx: c,
@@ -144,7 +205,21 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     }
   }
 
-  // Parse student records
+  // Also include any TP from dedicated sheets not in rawTpCols
+  Object.keys(tpSheetDataMap).forEach((code) => {
+    if (!rawTpCols.some((tc) => tc.code === code)) {
+      rawTpCols.push({
+        code,
+        colIdx: -1,
+        desc: tpSheetDataMap[code].desc,
+        order: tpSheetDataMap[code].order,
+      });
+    }
+  });
+
+  rawTpCols.sort((a, b) => a.order - b.order);
+
+  // Parse student records from Teori sheet
   const tempStudents: {
     nis: string;
     name: string;
@@ -173,7 +248,15 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
 
     const raw_tp_scores: Record<string, number | null> = {};
     rawTpCols.forEach(({ code, colIdx }) => {
-      raw_tp_scores[code] = cleanNumber(row[colIdx]);
+      let sc: number | null = null;
+      if (colIdx >= 0) {
+        sc = cleanNumber(row[colIdx]);
+      }
+      // Fallback to dedicated TP sheet score if Teori was empty
+      if (sc === null && tpSheetDataMap[code]?.studentScores[nis] !== undefined) {
+        sc = tpSheetDataMap[code].studentScores[nis];
+      }
+      raw_tp_scores[code] = sc;
     });
 
     tempStudents.push({
@@ -186,16 +269,12 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     });
   }
 
-  // Determine active TPs (must have a meaningful description or at least one non-null score)
+  // Determine active TPs (must have at least one non-null student score)
   const activeTpCodes = new Set<string>();
-  rawTpCols.forEach(({ code, desc }) => {
-    if (desc) {
+  rawTpCols.forEach(({ code }) => {
+    const hasScores = tempStudents.some((st) => st.raw_tp_scores[code] !== null);
+    if (hasScores) {
       activeTpCodes.add(code);
-    } else {
-      const hasScores = tempStudents.some((st) => st.raw_tp_scores[code] !== null);
-      if (hasScores) {
-        activeTpCodes.add(code);
-      }
     }
   });
 
@@ -204,7 +283,7 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     .filter(({ code }) => activeTpCodes.has(code))
     .map(({ code, desc, order }) => ({
       code,
-      short_name: desc ? desc.slice(0, 50) : code,
+      short_name: desc ? (desc.length > 50 ? `${desc.slice(0, 47)}...` : desc) : code,
       description: desc || `Tujuan Pembelajaran ${order}`,
       order_number: order,
     }));
@@ -223,11 +302,12 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     });
 
     let finalScore = st.final_score;
-    if (finalScore === null && validTpVals.length > 0) {
+    // If finalScore is null or 0, or if multiple TPs were added that change the average, recompute
+    if ((finalScore === null || validTpVals.length > 1) && validTpVals.length > 0) {
       finalScore = Math.round(validTpVals.reduce((a, b) => a + b, 0) / validTpVals.length);
     }
 
-    const predicate = st.final_predicate || computePredicate(finalScore, kktp);
+    const predicate = computePredicate(finalScore, kktp);
 
     return {
       nis: st.nis,
