@@ -29,9 +29,7 @@ export const LeggerPage: React.FC = () => {
             filteredClasses = res.classes.filter(
               (c) =>
                 (c.homeroom_teacher_id != null && Number(c.homeroom_teacher_id) === Number(currentUser.id)) ||
-                assignments.some(
-                  (a) => Number(a.class_id) === Number(c.id) && Number(a.teacher_id) === Number(currentUser.id)
-                )
+                (currentUser.class_id != null && Number(currentUser.class_id) === Number(c.id))
             );
           }
           setClassesList(filteredClasses.map((c) => ({ id: c.id, name: c.name, academic_year: c.academic_year })));

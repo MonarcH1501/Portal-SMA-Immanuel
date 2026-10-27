@@ -524,21 +524,20 @@ class GradebookController extends Controller
             return response()->json(['status' => 'error', 'message' => 'Kelas tidak ditemukan'], 404);
         }
 
-        // Validate access for wali_kelas / guru
+        // Validate access for wali_kelas / guru: only homeroom teacher or leadership can view Legger
         $userId = request()->header('X-User-Id') ?? request()->query('user_id');
         if ($userId) {
             $currentUser = DB::table('users')->where('id', $userId)->first();
             if ($currentUser && !in_array($currentUser->role, ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'])) {
-                $isHomeroom = ($currentUser->role === 'wali_kelas' && (int)$class->homeroom_teacher_id === (int)$currentUser->id);
-                $teachesInClass = DB::table('course_assignments')
-                    ->where('class_id', $classId)
-                    ->where('teacher_id', $currentUser->id)
-                    ->exists();
+                $isHomeroom = (
+                    ($currentUser->role === 'wali_kelas' || !empty($currentUser->class_id))
+                    && ((int)$class->homeroom_teacher_id === (int)$currentUser->id || (int)$currentUser->class_id === (int)$classId)
+                );
 
-                if (!$isHomeroom && !$teachesInClass) {
+                if (!$isHomeroom) {
                     return response()->json([
                         'status' => 'error',
-                        'message' => 'Anda tidak memiliki hak akses untuk melihat Buku Legger kelas ini.',
+                        'message' => 'Akses ditolak. Sebagai Wali Kelas, Anda hanya berhak melihat Buku Legger untuk kelas yang Anda asuh.',
                     ], 403);
                 }
             }
