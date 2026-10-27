@@ -2,9 +2,11 @@ export interface User {
   id: number;
   name: string;
   email: string;
-  role: 'super_admin' | 'admin' | 'waka_kurikulum' | 'waka_kesiswaan' | 'kurikulum' | 'guru' | 'wali_kelas' | 'kepsek' | 'guru_piket' | 'sekretaris';
+  role: 'super_admin' | 'admin' | 'waka_kurikulum' | 'waka_kesiswaan' | 'kurikulum' | 'guru' | 'wali_kelas' | 'kepsek' | 'guru_piket' | 'sekretaris' | 'siswa';
   nip: string | null;
   class_id?: number | null;
+  student_id?: number | null;
+  is_default_password?: boolean;
 }
 
 export interface Assignment {

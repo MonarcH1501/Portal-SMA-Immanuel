@@ -9,12 +9,19 @@ export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
 
   if (currentUser) {
+    if (currentUser.role === 'siswa') {
+      return <Navigate to="/portal-siswa" replace />;
+    }
     return <Navigate to="/dashboard" replace />;
   }
 
   const handleLoginSuccess = (user: User, token: string) => {
     login(user, token);
-    navigate('/dashboard');
+    if (user.role === 'siswa') {
+      navigate('/portal-siswa');
+    } else {
+      navigate('/dashboard');
+    }
   };
 
   return <LoginView onLoginSuccess={handleLoginSuccess} />;

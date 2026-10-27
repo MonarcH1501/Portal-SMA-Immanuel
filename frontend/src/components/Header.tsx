@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   AlertCircle,
   Settings2,
+  KeyRound,
 } from 'lucide-react';
 import type { Assignment, User } from '../types/gradebook';
 import type { NavTab } from './Sidebar';
@@ -22,6 +23,7 @@ interface HeaderProps {
   onOpenMobileSidebar: () => void;
   onBackToDashboard?: () => void;
   onOpenKkmModal?: () => void;
+  onOpenChangePassword?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -35,6 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMobileSidebar,
   onBackToDashboard,
   onOpenKkmModal,
+  onOpenChangePassword,
 }) => {
   const getNavTitle = (nav: NavTab) => {
     switch (nav) {
@@ -154,8 +157,20 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Right: Sync Status */}
-      <div className="flex items-center gap-3 shrink-0">
+      {/* Right: Actions & Sync Status */}
+      <div className="flex items-center gap-2.5 shrink-0">
+        {onOpenChangePassword && (
+          <button
+            type="button"
+            onClick={onOpenChangePassword}
+            className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:text-blue-900 bg-slate-50 hover:bg-slate-100 rounded border border-slate-200 transition-colors cursor-pointer"
+            title="Ganti Kata Sandi Akun"
+          >
+            <KeyRound className="w-3.5 h-3.5 text-blue-600" />
+            <span className="hidden sm:inline">Ganti Kata Sandi</span>
+          </button>
+        )}
+
         {/* Subtle Sync Indicator */}
         {saveStatus === 'saving' && (
           <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">

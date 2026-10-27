@@ -16,22 +16,42 @@ class AuthController extends Controller
      */
     public function login(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
+        $loginId = strtolower(trim($request->input('email') ?? $request->input('username') ?? $request->input('login') ?? ''));
+        $password = (string)$request->input('password');
 
-        $user = User::where('email', $validated['email'])->first();
-
-        if (!$user || !Hash::check($validated['password'], $user->password)) {
+        if (empty($loginId) || empty($password)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Email atau kata sandi tidak valid. Silakan periksa kembali.',
+                'message' => 'Silakan masukkan identitas pengguna dan kata sandi.',
+            ], 422);
+        }
+
+        // 1. Direct email match
+        $user = User::whereRaw('LOWER(email) = ?', [$loginId])->first();
+
+        // 2. Student username without domain (e.g. agitha_barbara)
+        if (!$user && !str_contains($loginId, '@')) {
+            $user = User::whereRaw('LOWER(email) = ?', [$loginId . '@siswa.ski.sch.id'])->first();
+        }
+
+        // 3. NIS match
+        if (!$user) {
+            $user = User::where('nip', $loginId)->first();
+        }
+
+        if (!$user || !Hash::check($password, $user->password)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Email/Username atau kata sandi tidak valid. Silakan periksa kembali.',
             ], 401);
         }
 
         // Generate token session
         $token = 'ski_' . Str::random(48);
+
+        $isDefaultPassword = Hash::check('Qwerty123', $user->password) 
+            || Hash::check('password', $user->password)
+            || ($user->role === 'siswa' && !empty($user->nip) && Hash::check($user->nip, $user->password));
 
         return response()->json([
             'status' => 'success',
@@ -45,6 +65,8 @@ class AuthController extends Controller
                     'role' => $user->role,
                     'nip' => $user->nip,
                     'class_id' => $user->class_id,
+                    'student_id' => $user->student_id,
+                    'is_default_password' => $isDefaultPassword,
                 ],
             ],
         ]);
@@ -55,7 +77,7 @@ class AuthController extends Controller
      */
     public function me(Request $request): JsonResponse
     {
-        $userId = $request->query('user_id');
+        $userId = $request->header('X-User-Id') ?? $request->query('user_id');
         $user = $userId ? User::find($userId) : User::first();
 
         if (!$user) {
@@ -64,6 +86,10 @@ class AuthController extends Controller
                 'message' => 'Pengguna tidak ditemukan',
             ], 404);
         }
+
+        $isDefaultPassword = Hash::check('Qwerty123', $user->password) 
+            || Hash::check('password', $user->password)
+            || ($user->role === 'siswa' && !empty($user->nip) && Hash::check($user->nip, $user->password));
 
         return response()->json([
             'status' => 'success',
@@ -74,6 +100,52 @@ class AuthController extends Controller
                 'role' => $user->role,
                 'nip' => $user->nip,
                 'class_id' => $user->class_id,
+                'student_id' => $user->student_id,
+                'is_default_password' => $isDefaultPassword,
+            ],
+        ]);
+    }
+
+    /**
+     * Change current user's password
+     */
+    public function changePassword(Request $request): JsonResponse
+    {
+        $userId = $request->header('X-User-Id') ?? $request->input('user_id');
+        $user = $userId ? User::find($userId) : null;
+
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Sesi tidak valid atau pengguna tidak ditemukan.',
+            ], 401);
+        }
+
+        $validated = $request->validate([
+            'current_password' => 'required|string',
+            'new_password' => 'required|string|min:6|confirmed',
+        ], [
+            'current_password.required' => 'Kata sandi saat ini wajib diisi.',
+            'new_password.required' => 'Kata sandi baru wajib diisi.',
+            'new_password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'new_password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        if (!Hash::check($validated['current_password'], $user->password)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Kata sandi saat ini salah.',
+            ], 422);
+        }
+
+        $user->password = $validated['new_password'];
+        $user->save();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Kata sandi berhasil diperbarui.',
+            'data' => [
+                'is_default_password' => false,
             ],
         ]);
     }

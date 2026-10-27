@@ -8,12 +8,17 @@ use App\Http\Controllers\Api\PromotionController;
 use App\Http\Controllers\Api\RolePermissionController;
 use App\Http\Controllers\Api\RaporMiniController;
 use App\Http\Controllers\Api\KesiswaanController;
+use App\Http\Controllers\Api\StudentPortalController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     // Authentication & Authorization
     Route::post('/auth/login', [AuthController::class, 'login']);
     Route::get('/auth/me', [AuthController::class, 'me']);
+    Route::post('/auth/change-password', [AuthController::class, 'changePassword']);
+
+    // Student Portal Routes (Read-only access for students)
+    Route::get('/student/dashboard', [StudentPortalController::class, 'getDashboard']);
 
     // Gradebook & TP (Tujuan Pembelajaran) Management by Guru Mapel
     Route::get('/users', [GradebookController::class, 'indexUsers']);

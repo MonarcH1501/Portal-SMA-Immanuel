@@ -15,6 +15,7 @@ import {
   RoleAuthorizationPage,
   RaporMiniPage,
   KesiswaanPage,
+  StudentPortalPage,
 } from './pages';
 
 export function App() {
@@ -24,6 +25,9 @@ export function App() {
         <Routes>
           {/* Public Auth Route */}
           <Route path="/login" element={<LoginPage />} />
+
+          {/* Dedicated Student Portal Route */}
+          <Route path="/portal-siswa" element={<StudentPortalPage />} />
 
           {/* Authenticated Workspace Layout */}
           <Route element={<AppLayout />}>

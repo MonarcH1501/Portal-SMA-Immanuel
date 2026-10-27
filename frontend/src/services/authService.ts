@@ -33,6 +33,19 @@ export function setStoredUser(user: User, token?: string): void {
   }
 }
 
+export interface ChangePasswordPayload {
+  current_password: string;
+  new_password: string;
+  new_password_confirmation: string;
+}
+
+export async function changePasswordApi(payload: ChangePasswordPayload): Promise<{ is_default_password: boolean }> {
+  return apiFetch<{ is_default_password: boolean }>('/auth/change-password', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
 export function clearStoredUser(): void {
   localStorage.removeItem('portal_ski_user');
   localStorage.removeItem('portal_ski_token');

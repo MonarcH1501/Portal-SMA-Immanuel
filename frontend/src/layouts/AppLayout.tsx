@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Outlet, useNavigate, useLocation, Navigate } from 'react-router-dom';
+import { AlertTriangle, X } from 'lucide-react';
 import { Sidebar, type NavTab } from '../components/Sidebar';
 import { Header } from '../components/Header';
+import { ChangePasswordModal } from '../components/ChangePasswordModal';
 import { useAuth } from '../hooks/useAuth';
 import { useApp } from '../hooks/useApp';
 
@@ -13,9 +15,16 @@ export const AppLayout: React.FC = () => {
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [changePasswordOpen, setChangePasswordOpen] = useState(false);
+  const [dismissDefaultPasswordBanner, setDismissDefaultPasswordBanner] = useState(false);
 
   if (!currentUser) {
     return <Navigate to="/login" replace />;
+  }
+
+  // Strict Role Route Boundaries (Khusus akun siswa terkunci ke portal-siswa)
+  if (currentUser.role === 'siswa') {
+    return <Navigate to="/portal-siswa" replace />;
   }
 
   // Strict Role Route Boundaries (Khusus akun sekretaris kelas terkunci ke kesiswaan)
@@ -94,6 +103,7 @@ export const AppLayout: React.FC = () => {
           onLogout={logout}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+          onOpenChangePassword={() => setChangePasswordOpen(true)}
         />
       </div>
 
@@ -112,6 +122,10 @@ export const AppLayout: React.FC = () => {
               onLogout={logout}
               collapsed={false}
               onToggleCollapse={() => setMobileSidebarOpen(false)}
+              onOpenChangePassword={() => {
+                setMobileSidebarOpen(false);
+                setChangePasswordOpen(true);
+              }}
             />
           </div>
         </div>
@@ -130,13 +144,47 @@ export const AppLayout: React.FC = () => {
             onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
             onBackToDashboard={() => navigate('/dashboard')}
             onOpenKkmModal={openKkmModal}
+            onOpenChangePassword={() => setChangePasswordOpen(true)}
           />
+
+          {/* Optional Default Password Alert Banner */}
+          {currentUser.is_default_password && !dismissDefaultPasswordBanner && (
+            <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 sm:px-6 flex items-center justify-between text-xs text-amber-900">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>Akun Anda masih menggunakan kata sandi default. Segera ganti demi keamanan.</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setChangePasswordOpen(true)}
+                  className="font-bold text-amber-900 hover:text-amber-950 underline underline-offset-2 cursor-pointer"
+                >
+                  Ganti Kata Sandi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDismissDefaultPasswordBanner(true)}
+                  className="text-amber-600 hover:text-amber-900 p-0.5 rounded cursor-pointer"
+                  title="Tutup pemberitahuan"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 print:p-0 print:m-0 print:overflow-visible print:h-auto print:block print:space-y-0">
           <Outlet />
         </main>
       </div>
+
+      {/* 4. Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={changePasswordOpen}
+        onClose={() => setChangePasswordOpen(false)}
+      />
     </div>
   );
 };

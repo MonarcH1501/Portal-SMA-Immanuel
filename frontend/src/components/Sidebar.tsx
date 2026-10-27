@@ -38,6 +38,7 @@ interface SidebarProps {
   onLogout: () => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
+  onOpenChangePassword?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -47,6 +48,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onLogout,
   collapsed,
   onToggleCollapse,
+  onOpenChangePassword,
 }) => {
   const role = currentUser.role;
 
@@ -148,6 +150,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </span>
                 )}
               </div>
+              {onOpenChangePassword && (
+                <button
+                  type="button"
+                  onClick={onOpenChangePassword}
+                  className="mt-2 w-full flex items-center justify-center gap-1.5 py-1 px-2 text-[11px] font-semibold text-blue-200 hover:text-white bg-blue-800/70 hover:bg-blue-800 rounded border border-blue-700/60 transition-colors cursor-pointer"
+                >
+                  <KeyRound className="w-3 h-3 text-blue-300" />
+                  <span>Ganti Kata Sandi</span>
+                </button>
+              )}
             </div>
           ) : (
             <div
@@ -419,6 +431,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>T.A. 2026/2027</span>
             <span>Ganjil</span>
           </div>
+        )}
+
+        {onOpenChangePassword && (
+          <button
+            type="button"
+            onClick={onOpenChangePassword}
+            title={collapsed ? 'Ganti Kata Sandi' : undefined}
+            className={`w-full flex items-center rounded-lg text-xs font-medium text-blue-200 hover:text-white hover:bg-blue-800 transition-colors cursor-pointer ${
+              collapsed ? 'justify-center p-2' : 'px-2.5 py-2 gap-2.5'
+            }`}
+          >
+            <KeyRound className="w-4 h-4 shrink-0 text-blue-300" />
+            {!collapsed && <span>Ganti Kata Sandi</span>}
+          </button>
         )}
 
         <button
