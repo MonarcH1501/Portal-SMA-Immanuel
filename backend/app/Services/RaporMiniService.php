@@ -80,6 +80,18 @@ class RaporMiniService
             $scoresByStudentAndAssignment[$sc->student_id][$sc->course_assignment_id][$sc->learning_objective_id] = $sc;
         }
 
+        // 4b. Official Course Grades from student_course_grades (authoritative source)
+        $courseGradesRaw = DB::table('student_course_grades')
+            ->whereIn('course_assignment_id', $assignmentIds)
+            ->whereNotNull('final_score')
+            ->select('student_id', 'course_assignment_id', 'final_score')
+            ->get();
+
+        $courseGradesByStudentAndAssignment = [];
+        foreach ($courseGradesRaw as $cg) {
+            $courseGradesByStudentAndAssignment[$cg->student_id][$cg->course_assignment_id] = (float)$cg->final_score;
+        }
+
         // 5. Attendances
         $attendancesRaw = DB::table('student_attendances')
             ->where('class_id', $classId)
@@ -103,7 +115,7 @@ class RaporMiniService
         })->values();
 
         // Helper to calculate score for a subject assignment and student
-        $computeScore = function ($assign, $studentId, $fallbackPostBlock = false) use ($los, $scoresByStudentAndAssignment) {
+        $computeScore = function ($assign, $studentId, $fallbackPostBlock = false) use ($los, $scoresByStudentAndAssignment, $courseGradesByStudentAndAssignment) {
             $kkm = $assign ? (int)$assign->kktp : 70;
             $isPostBlock = $assign ? (bool)$assign->is_post_block : $fallbackPostBlock;
 
@@ -134,9 +146,15 @@ class RaporMiniService
                 $tpScores = array_fill(0, 7, '-');
             }
 
+            $officialCourseScore = ($assign && isset($courseGradesByStudentAndAssignment[$studentId][$assign->assignment_id]))
+                ? $courseGradesByStudentAndAssignment[$studentId][$assign->assignment_id]
+                : null;
+
             $rerata = '-';
-            if ($isPostBlock && empty($validNumbers)) {
+            if ($isPostBlock && empty($validNumbers) && $officialCourseScore === null) {
                 $rerata = '-';
+            } elseif ($officialCourseScore !== null) {
+                $rerata = (int)round($officialCourseScore, 0);
             } elseif (!empty($validNumbers)) {
                 $rerata = (int)round(array_sum($validNumbers) / count($validNumbers), 0);
             }

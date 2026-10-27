@@ -568,7 +568,22 @@ class GradebookController extends Controller
 
         $assignmentIds = $assignments->pluck('assignment_id')->toArray();
 
-        // Batch pre-fetch average final scores for all students and assignments in this class (1 single query instead of 640)
+        // 1. Fetch official recorded course grades from student_course_grades (authoritative source)
+        $officialGrades = DB::table('student_course_grades')
+            ->whereIn('course_assignment_id', $assignmentIds)
+            ->whereNotNull('final_score')
+            ->select('course_assignment_id', 'student_id', 'final_score', 'final_predicate')
+            ->get();
+
+        $officialGradesMap = [];
+        foreach ($officialGrades as $og) {
+            $officialGradesMap[$og->student_id][$og->course_assignment_id] = [
+                'score' => (float)$og->final_score,
+                'predicate' => $og->final_predicate,
+            ];
+        }
+
+        // 2. Batch pre-fetch average final scores from assessment_scores as fallback
         $allScores = DB::table('assessment_scores')
             ->whereIn('course_assignment_id', $assignmentIds)
             ->whereNotNull('tp_final_score')
@@ -588,10 +603,13 @@ class GradebookController extends Controller
             $allFinalScores = [];
 
             foreach ($assignments as $as) {
-                $avgScore = $scoresMap[$st->id][$as->assignment_id] ?? null;
+                $official = $officialGradesMap[$st->id][$as->assignment_id] ?? null;
+                $avgScore = $official ? $official['score'] : ($scoresMap[$st->id][$as->assignment_id] ?? null);
 
                 $finalScore = $avgScore !== null ? round((float)$avgScore, 0) : null;
-                $pred = $finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$as->kktp) : null;
+                $pred = ($official && !empty($official['predicate']))
+                    ? $official['predicate']
+                    : ($finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$as->kktp) : null);
 
                 $subjectScores[$as->subject_code] = [
                     'assignment_id' => $as->assignment_id,
