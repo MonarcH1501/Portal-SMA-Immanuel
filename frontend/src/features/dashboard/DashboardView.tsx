@@ -258,13 +258,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* 2. Toolbar Filter & Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-2.5">
-        <div className="flex items-center gap-1 overflow-x-auto">
+        <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => (
             <button
               key={lvl}
               type="button"
               onClick={() => setSelectedLevel(lvl)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 selectedLevel === lvl
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'

@@ -65,30 +65,31 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-14 bg-white border-b border-blue-100 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
+    <header className="h-14 bg-white border-b border-blue-100 px-3 sm:px-6 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
       {/* Left: Mobile hamburger & Title / Context */}
-      <div className="flex items-center gap-3 overflow-hidden">
+      <div className="flex items-center gap-2 sm:gap-3 overflow-hidden min-w-0">
         <button
           type="button"
           onClick={onOpenMobileSidebar}
-          className="lg:hidden p-1.5 text-slate-500 hover:text-blue-800 hover:bg-blue-50 rounded-md"
+          aria-label="Buka Menu"
+          className="lg:hidden p-1.5 text-slate-600 hover:text-blue-900 hover:bg-blue-50 rounded-md cursor-pointer shrink-0"
         >
-          <Menu className="w-4 h-4" />
+          <Menu className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-3 overflow-hidden">
-          <h1 className="font-bold text-sm text-slate-900 whitespace-nowrap">
+        <div className="flex items-center gap-2 sm:gap-3 overflow-hidden min-w-0">
+          <h1 className="font-bold text-xs sm:text-sm text-slate-900 truncate">
             {getNavTitle(activeNav)}
           </h1>
 
           {/* Context Selector when inside Gradebook */}
-          {activeNav === 'gradebook' && (
-            <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-200">
+          {activeNav === 'gradebook' && assignment && (
+            <div className="flex items-center gap-1.5 sm:gap-2 pl-2 sm:pl-3 border-l border-slate-200 min-w-0">
               {onBackToDashboard && (
                 <button
                   type="button"
                   onClick={onBackToDashboard}
-                  className="flex items-center gap-1 text-xs text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition-colors cursor-pointer border border-blue-200 font-semibold"
+                  className="hidden md:flex items-center gap-1 text-xs text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md transition-colors cursor-pointer border border-blue-200 font-semibold shrink-0"
                   title="Kembali ke Daftar Kelas"
                 >
                   <ArrowLeft className="w-3 h-3" />
@@ -96,61 +97,57 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               )}
 
-              {assignment && (
-                <>
-                  <div className="flex items-center gap-1.5 bg-white border border-blue-200 rounded-md px-2.5 py-1 shadow-2xs">
-                    <BookOpen className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                    <select
-                      value={assignment.id}
-                      onChange={(e) => onSelectAssignment(Number(e.target.value))}
-                      className="bg-transparent font-semibold text-slate-800 text-xs focus:outline-hidden cursor-pointer"
-                    >
-                      {assignments.map((a) => (
-                        <option key={a.id} value={a.id}>
-                          Kelas {a.class_name} - {a.subject_code} ({a.subject_name})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+              <div className="flex items-center gap-1 sm:gap-1.5 bg-white border border-blue-200 rounded-md px-2 py-1 shadow-2xs min-w-0">
+                <BookOpen className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                <select
+                  value={assignment.id}
+                  onChange={(e) => onSelectAssignment(Number(e.target.value))}
+                  className="bg-transparent font-semibold text-slate-800 text-xs focus:outline-hidden cursor-pointer max-w-[120px] sm:max-w-[200px] md:max-w-none truncate"
+                >
+                  {assignments.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.class_name} - {a.subject_code}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-                  {(() => {
-                    const isPrivileged = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(currentUser.role);
-                    const isSubjectTeacher = assignment.teacher_id === currentUser.id;
-                    const canEditKkm = (isPrivileged || isSubjectTeacher) && currentUser.role !== 'kepsek' && !!onOpenKkmModal;
+              {(() => {
+                const isPrivileged = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(currentUser.role);
+                const isSubjectTeacher = assignment.teacher_id === currentUser.id;
+                const canEditKkm = (isPrivileged || isSubjectTeacher) && currentUser.role !== 'kepsek' && !!onOpenKkmModal;
 
-                    return canEditKkm ? (
-                      <button
-                        type="button"
-                        onClick={onOpenKkmModal}
-                        title="Ubah KKM"
-                        className="flex items-center gap-1.5 text-xs text-blue-900 font-semibold px-2 py-0.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded cursor-pointer transition-colors shadow-2xs"
-                      >
-                        <span>KKM: <strong>{assignment.kktp}</strong></span>
-                        {assignment.kktp !== 70 ? (
-                          <span className="text-[10px] text-blue-800 font-normal bg-blue-200/70 px-1 py-0.2 rounded font-medium">
-                            Kesepakatan
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-slate-500 font-normal">
-                            Standar
-                          </span>
-                        )}
-                        <Settings2 className="w-3 h-3 text-blue-600" />
-                      </button>
-                    ) : (
-                      <span className="text-xs text-blue-900 font-semibold px-2 py-0.5 bg-blue-50 border border-blue-200 rounded">
-                        KKM: <strong>{assignment.kktp}</strong>
+                return canEditKkm ? (
+                  <button
+                    type="button"
+                    onClick={onOpenKkmModal}
+                    title="Ubah KKM"
+                    className="hidden sm:flex items-center gap-1.5 text-xs text-blue-900 font-semibold px-2 py-0.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded cursor-pointer transition-colors shadow-2xs shrink-0"
+                  >
+                    <span>KKM: <strong>{assignment.kktp}</strong></span>
+                    {assignment.kktp !== 70 ? (
+                      <span className="text-[10px] text-blue-800 font-normal bg-blue-200/70 px-1 py-0.2 rounded font-medium">
+                        Kesepakatan
                       </span>
-                    );
-                  })()}
+                    ) : (
+                      <span className="text-[10px] text-slate-500 font-normal">
+                        Standar
+                      </span>
+                    )}
+                    <Settings2 className="w-3 h-3 text-blue-600" />
+                  </button>
+                ) : (
+                  <span className="hidden sm:inline-block text-xs text-blue-900 font-semibold px-2 py-0.5 bg-blue-50 border border-blue-200 rounded shrink-0">
+                    KKM: <strong>{assignment.kktp}</strong>
+                  </span>
+                );
+              })()}
 
-                  {currentUser.role === 'kepsek' && (
-                    <span className="flex items-center gap-1 text-[11px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-medium">
-                      <Eye className="w-3 h-3 text-amber-600" />
-                      <span>Mode Pantau</span>
-                    </span>
-                  )}
-                </>
+              {currentUser.role === 'kepsek' && (
+                <span className="hidden sm:flex items-center gap-1 text-[11px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-medium shrink-0">
+                  <Eye className="w-3 h-3 text-amber-600" />
+                  <span>Pantau</span>
+                </span>
               )}
             </div>
           )}

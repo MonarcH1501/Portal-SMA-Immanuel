@@ -369,7 +369,7 @@ export const GradebookPage: React.FC = () => {
         </div>
 
         {/* Right Action Buttons: Kelola Siswa & Atur TP Mapel (Selalu Terlihat) */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <button
             type="button"
             onClick={() => setIsStudentsModalOpen(true)}

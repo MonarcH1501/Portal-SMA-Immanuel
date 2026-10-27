@@ -114,7 +114,7 @@ export const AppLayout: React.FC = () => {
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileSidebarOpen(false)}
           />
-          <div className="relative flex-1 flex flex-col max-w-xs w-full bg-slate-900 z-10">
+          <div className="relative flex flex-col w-72 max-w-[85vw] h-full bg-blue-900 z-10 shadow-2xl overflow-hidden">
             <Sidebar
               currentUser={currentUser}
               activeNav={activeNav}
@@ -126,6 +126,8 @@ export const AppLayout: React.FC = () => {
                 setMobileSidebarOpen(false);
                 setChangePasswordOpen(true);
               }}
+              isMobile={true}
+              onCloseMobile={() => setMobileSidebarOpen(false)}
             />
           </div>
         </div>
@@ -149,18 +151,18 @@ export const AppLayout: React.FC = () => {
 
           {/* Optional Default Password Alert Banner */}
           {currentUser.is_default_password && !dismissDefaultPasswordBanner && (
-            <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 sm:px-6 flex items-center justify-between text-xs text-amber-900">
-              <div className="flex items-center gap-2">
+            <div className="bg-amber-50 border-b border-amber-200 px-3 py-2 sm:px-6 flex items-center justify-between text-xs text-amber-900 gap-2">
+              <div className="flex items-center gap-2 overflow-hidden">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>Akun Anda masih menggunakan kata sandi default. Segera ganti demi keamanan.</span>
+                <span className="truncate sm:whitespace-normal">Ganti kata sandi default demi keamanan akun.</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setChangePasswordOpen(true)}
-                  className="font-bold text-amber-900 hover:text-amber-950 underline underline-offset-2 cursor-pointer"
+                  className="font-bold text-amber-900 hover:text-amber-950 underline underline-offset-2 cursor-pointer whitespace-nowrap"
                 >
-                  Ganti Kata Sandi
+                  Ganti
                 </button>
                 <button
                   type="button"
@@ -175,7 +177,7 @@ export const AppLayout: React.FC = () => {
           )}
         </div>
 
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 print:p-0 print:m-0 print:overflow-visible print:h-auto print:block print:space-y-0">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 print:p-0 print:m-0 print:overflow-visible print:h-auto print:block print:space-y-0">
           <Outlet />
         </main>
       </div>

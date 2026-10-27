@@ -145,8 +145,8 @@ export const KesiswaanPage: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* 1. Sub-nav Tabs */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-2 gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
           {allowedTabs.map((t) => {
             const Icon = t.icon;
             const isActive = currentTab === t.id;
@@ -155,7 +155,7 @@ export const KesiswaanPage: React.FC = () => {
                 key={t.id}
                 type="button"
                 onClick={() => handleSelectTab(t.id)}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-blue-900 text-white shadow-2xs'
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'

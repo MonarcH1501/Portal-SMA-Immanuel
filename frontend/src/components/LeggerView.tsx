@@ -233,9 +233,9 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
       </div>
 
       {/* Toolbar */}
-      <div className="bg-white p-3 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div className="flex items-center gap-3 flex-1 max-w-lg">
-          <div className="relative flex-1">
+      <div className="bg-white p-3 rounded-lg border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 max-w-2xl">
+          <div className="relative flex-1 min-w-[180px]">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -247,7 +247,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
           </div>
 
           {classes && onSelectClass && (
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 flex-wrap shrink-0">
               {/* 1. Dropdown Tahun Ajaran */}
               <div className="flex items-center gap-1">
                 <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
@@ -276,7 +276,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
                 <select
                   value={selectedClassId || leggerData.class.id}
                   onChange={(e) => onSelectClass(Number(e.target.value))}
-                  className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-xs font-bold text-slate-800 cursor-pointer focus:outline-hidden focus:border-blue-500 min-w-[130px]"
+                  className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-xs font-bold text-slate-800 cursor-pointer focus:outline-hidden focus:border-blue-500"
                 >
                   {classesInSelectedYear.map((cls) => (
                     <option key={cls.id} value={cls.id}>
@@ -289,7 +289,7 @@ export const LeggerView: React.FC<LeggerViewProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap justify-end">
           <button
             type="button"
             onClick={() => navigate(`/rapor-mini/${selectedClassId || leggerData.class.id}`)}

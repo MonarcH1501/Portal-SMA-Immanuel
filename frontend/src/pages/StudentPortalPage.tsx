@@ -147,11 +147,11 @@ export const StudentPortalPage: React.FC = () => {
             </div>
 
             {/* 3. Navigation Tabs */}
-            <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-2 rounded-t-lg print:hidden">
+            <div className="flex items-center gap-1 border-b border-slate-200 bg-white px-2 rounded-t-lg print:hidden overflow-x-auto scrollbar-none">
               <button
                 type="button"
                 onClick={() => setActiveTab('akademik')}
-                className={`flex items-center gap-1.5 py-2.5 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 py-2.5 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer shrink-0 ${
                   activeTab === 'akademik'
                     ? 'border-blue-600 text-blue-700'
                     : 'border-transparent text-slate-600 hover:text-slate-900'
@@ -164,7 +164,7 @@ export const StudentPortalPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('sikap')}
-                className={`flex items-center gap-1.5 py-2.5 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 py-2.5 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer shrink-0 ${
                   activeTab === 'sikap'
                     ? 'border-blue-600 text-blue-700'
                     : 'border-transparent text-slate-600 hover:text-slate-900'
@@ -177,7 +177,7 @@ export const StudentPortalPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('rapor')}
-                className={`flex items-center gap-1.5 py-2.5 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 py-2.5 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer shrink-0 ${
                   activeTab === 'rapor'
                     ? 'border-blue-600 text-blue-700'
                     : 'border-transparent text-slate-600 hover:text-slate-900'
