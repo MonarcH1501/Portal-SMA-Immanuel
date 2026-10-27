@@ -1,9 +1,10 @@
 import React, { useState, useRef } from 'react';
 import type { Assignment } from '../../types/gradebook';
 import {
-  importExcelGrades,
+  importParsedExcelGrades,
   type ImportExcelResponse,
 } from '../../services/gradebookService';
+import { parseExcelGradeFile } from '../../utils/excelGradeParser';
 import {
   X,
   Upload,
@@ -90,7 +91,19 @@ export const ImportGradesModal: React.FC<ImportGradesModalProps> = ({
     try {
       setUploading(true);
       setError(null);
-      const res = await importExcelGrades(files, assignment?.id);
+
+      // Parse all Excel files in browser via SheetJS (Serverless-Safe & Instant)
+      const parsedFiles = await Promise.all(
+        files.map(async (file) => {
+          const parsed = await parseExcelGradeFile(file);
+          if (assignment?.id) {
+            parsed.assignment_id = assignment.id;
+          }
+          return parsed;
+        })
+      );
+
+      const res = await importParsedExcelGrades(parsedFiles);
       setResult(res);
       if (res.successful_count > 0 && onSuccess) {
         onSuccess();

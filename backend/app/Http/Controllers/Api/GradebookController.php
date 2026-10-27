@@ -897,7 +897,7 @@ class GradebookController extends Controller
     }
 
     /**
-     * Import grades from one or more Excel files (supports single and drag & drop batch)
+     * Import grades from one or more Excel files (supports structured JSON from client or server-side fallback)
      */
     public function importExcel(Request $request): JsonResponse
     {
@@ -913,6 +913,12 @@ class GradebookController extends Controller
                 'status' => 'error',
                 'message' => 'Kepala Sekolah tidak memiliki izin mengimpor nilai.',
             ], 403);
+        }
+
+        // 1. Check if structured JSON payload is provided (Fast, 100% Serverless Native)
+        $filesData = $request->input('files_data');
+        if (!empty($filesData) && is_array($filesData)) {
+            return $this->processParsedExcelBatch($filesData, $currentUser);
         }
 
         $files = $request->file('files');
@@ -1005,6 +1011,282 @@ class GradebookController extends Controller
         }
 
         return response()->json($output);
+    }
+
+    /**
+     * Process parsed gradebook Excel files directly via pure PHP & Eloquent (Serverless-Safe)
+     */
+    protected function processParsedExcelBatch(array $filesData, $currentUser): JsonResponse
+    {
+        $results = [];
+        $successCount = 0;
+        $failCount = 0;
+
+        $allClasses = DB::table('classes')->where('academic_year_id', 1)->get()->keyBy(function ($c) {
+            return strtoupper(trim($c->name));
+        });
+        $allSubjects = DB::table('subjects')->get();
+        $subjectsByCode = $allSubjects->keyBy(function ($s) {
+            return strtoupper(trim($s->code));
+        });
+        $subjectsByName = $allSubjects->keyBy(function ($s) {
+            return strtolower(trim($s->name));
+        });
+
+        $subjectAliases = [
+            'PAK' => 'PAK', 'PAI' => 'PAK', 'AGAMA' => 'PAK', 'PENDIDIKAN AGAMA' => 'PAK',
+            'PKN' => 'PKN', 'PANCASILA' => 'PKN', 'PPKN' => 'PKN', 'PENDIDIKAN PANCASILA' => 'PKN',
+            'BIND' => 'BIND', 'B.IND' => 'BIND', 'BAHASA INDONESIA' => 'BIND',
+            'MTK' => 'MAT', 'MAT' => 'MAT', 'MATEMATIKA' => 'MAT',
+            'PKWU' => 'SBK', 'SBK' => 'SBK', 'SENI BUDAYA' => 'SBK',
+            'PJOK' => 'PJOK', 'PENJAS' => 'PJOK', 'PENJASORKES' => 'PJOK',
+            'TIK' => 'INF', 'INF' => 'INF', 'INFORMATIKA' => 'INF',
+            'FISIKA' => 'FIS', 'FIS' => 'FIS',
+            'KIMIA' => 'KIM', 'KIM' => 'KIM',
+            'BIOLOGI' => 'BIO', 'BIO' => 'BIO',
+            'SEJARAH' => 'SEJ', 'SEJ' => 'SEJ', 'SEJARAH INDONESIA' => 'SEJ',
+            'GEOGRAFI' => 'GEO', 'GEO' => 'GEO',
+            'SOSIOLOGI' => 'SOS', 'SOS' => 'SOS',
+            'EKONOMI' => 'EKO', 'EKO' => 'EKO',
+            'BING' => 'BING', 'B.ING' => 'BING', 'BAHASA INGGRIS' => 'BING',
+            'MANDARIN' => 'BMAND', 'BMAND' => 'BMAND', 'BAHASA MANDARIN' => 'BMAND',
+            'MTKL' => 'MTKL', 'MATEMATIKA TK LANJUT' => 'MTKL', 'MATEMATIKA TINGKAT LANJUT' => 'MTKL',
+        ];
+
+        $studentsList = DB::table('students')->select('id', 'nis', 'full_name')->get();
+        $studentsByNis = [];
+        $studentsByName = [];
+        foreach ($studentsList as $st) {
+            $studentsByNis[trim($st->nis)] = $st->id;
+            $norm = strtolower(trim(preg_replace('/[_\s]+/', ' ', $st->full_name)));
+            $studentsByName[$norm] = $st->id;
+        }
+
+        foreach ($filesData as $fileItem) {
+            $fileName = $fileItem['file_name'] ?? 'Dokumen Excel';
+            $assignmentId = $fileItem['assignment_id'] ?? null;
+            $rawClass = $fileItem['class_name'] ?? '';
+            $rawSubject = $fileItem['subject_name'] ?? '';
+            $kktp = $fileItem['kktp'] ?? null;
+            $los = $fileItem['learning_objectives'] ?? [];
+            $studentsData = $fileItem['students'] ?? [];
+
+            DB::beginTransaction();
+            try {
+                $assignment = null;
+                if ($assignmentId) {
+                    $assignment = DB::table('course_assignments')
+                        ->join('classes', 'course_assignments.class_id', '=', 'classes.id')
+                        ->join('subjects', 'course_assignments.subject_id', '=', 'subjects.id')
+                        ->where('course_assignments.id', $assignmentId)
+                        ->select(
+                            'course_assignments.*',
+                            'classes.name as class_name',
+                            'subjects.name as subject_name',
+                            'subjects.code as subject_code'
+                        )
+                        ->first();
+                }
+
+                if (!$assignment) {
+                    $normClass = strtoupper(trim(preg_replace('/^KELAS\s*/i', '', $rawClass)));
+                    $classObj = $allClasses->get($normClass);
+                    if (!$classObj) {
+                        if (preg_match('/\b(X|XI|XII)[\s\-_]*([E-J])\b/i', $fileName, $m)) {
+                            $cKey = strtoupper($m[1]) . ' ' . strtoupper($m[2]);
+                            $classObj = $allClasses->get($cKey);
+                        }
+                    }
+
+                    if (!$classObj) {
+                        throw new \Exception("Kelas '{$rawClass}' tidak dikenali di sistem.");
+                    }
+
+                    $normSub = strtoupper(trim(preg_replace('/[\.\,\-_]/', ' ', $rawSubject)));
+                    $subCode = $subjectAliases[$normSub] ?? null;
+                    if (!$subCode) {
+                        $subObj = $subjectsByName->get(strtolower(trim($rawSubject)));
+                        if ($subObj) $subCode = $subObj->code;
+                    }
+                    if (!$subCode) {
+                        foreach ($subjectAliases as $alias => $code) {
+                            if (stripos($fileName, $alias) !== false) {
+                                $subCode = $code;
+                                break;
+                            }
+                        }
+                    }
+
+                    $subjectObj = $subCode ? $subjectsByCode->get($subCode) : null;
+                    if (!$subjectObj) {
+                        throw new \Exception("Mata pelajaran '{$rawSubject}' tidak ditemukan di sistem.");
+                    }
+
+                    $assignment = DB::table('course_assignments')
+                        ->join('classes', 'course_assignments.class_id', '=', 'classes.id')
+                        ->join('subjects', 'course_assignments.subject_id', '=', 'subjects.id')
+                        ->where('course_assignments.class_id', $classObj->id)
+                        ->where('course_assignments.subject_id', $subjectObj->id)
+                        ->where('course_assignments.academic_year_id', 1)
+                        ->select(
+                            'course_assignments.*',
+                            'classes.name as class_name',
+                            'subjects.name as subject_name',
+                            'subjects.code as subject_code'
+                        )
+                        ->first();
+
+                    if (!$assignment) {
+                        throw new \Exception("Penugasan kelas '{$classObj->name}' mapel '{$subjectObj->name}' belum dibuat di sistem.");
+                    }
+                }
+
+                $caId = $assignment->id;
+
+                // Update KKTP
+                if ($kktp && $kktp >= 50 && $kktp <= 100) {
+                    DB::table('course_assignments')->where('id', $caId)->update(['kktp' => $kktp]);
+                } else {
+                    $kktp = (int)$assignment->kktp;
+                }
+
+                // Upsert Learning Objectives (TP)
+                $loMap = [];
+                foreach ($los as $lo) {
+                    $orderNum = (int)($lo['order_number'] ?? 1);
+                    $code = $lo['code'] ?? "TP-{$orderNum}";
+                    $shortName = $lo['short_name'] ?? $code;
+                    $desc = $lo['description'] ?? $shortName;
+
+                    $existingLo = DB::table('learning_objectives')
+                        ->where('course_assignment_id', $caId)
+                        ->where(function ($q) use ($orderNum, $code) {
+                            $q->where('order_number', $orderNum)->orWhere('code', $code);
+                        })
+                        ->first();
+
+                    if ($existingLo) {
+                        DB::table('learning_objectives')
+                            ->where('id', $existingLo->id)
+                            ->update([
+                                'code' => $code,
+                                'short_name' => $shortName,
+                                'description' => $desc,
+                                'updated_at' => now(),
+                            ]);
+                        $loMap[$code] = $existingLo->id;
+                        $loMap[$orderNum] = $existingLo->id;
+                    } else {
+                        $newLoId = DB::table('learning_objectives')->insertGetId([
+                            'course_assignment_id' => $caId,
+                            'order_number' => $orderNum,
+                            'code' => $code,
+                            'short_name' => $shortName,
+                            'description' => $desc,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                        $loMap[$code] = $newLoId;
+                        $loMap[$orderNum] = $newLoId;
+                    }
+                }
+
+                // Upsert Grades
+                $importedCount = 0;
+                foreach ($studentsData as $stItem) {
+                    $nis = trim($stItem['nis'] ?? '');
+                    $name = trim($stItem['name'] ?? '');
+                    $studentId = $studentsByNis[$nis] ?? null;
+
+                    if (!$studentId && $name) {
+                        $norm = strtolower(trim(preg_replace('/[_\s]+/', ' ', $name)));
+                        $studentId = $studentsByName[$norm] ?? null;
+                    }
+
+                    if (!$studentId) continue;
+
+                    $finalScore = isset($stItem['final_score']) && $stItem['final_score'] !== null && $stItem['final_score'] !== ''
+                        ? (float)$stItem['final_score']
+                        : null;
+
+                    $finalPred = $stItem['final_predicate'] ?? ($finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$kktp) : null);
+                    $narrative = $stItem['narrative'] ?? null;
+
+                    // Upsert student_course_grades
+                    DB::table('student_course_grades')->updateOrInsert(
+                        [
+                            'course_assignment_id' => $caId,
+                            'student_id' => $studentId,
+                        ],
+                        [
+                            'final_score' => $finalScore,
+                            'final_predicate' => $finalPred,
+                            'narrative_description' => $narrative,
+                            'updated_at' => now(),
+                        ]
+                    );
+
+                    // Upsert assessment_scores
+                    $tpScores = $stItem['tp_scores'] ?? [];
+                    foreach ($tpScores as $tpKey => $val) {
+                        $valScore = ($val !== null && $val !== '' && $val !== '-') ? (float)$val : null;
+                        $targetLoId = $loMap[$tpKey] ?? null;
+                        if (!$targetLoId && preg_match('/\d+/', $tpKey, $numMatch)) {
+                            $targetLoId = $loMap[(int)$numMatch[0]] ?? null;
+                        }
+
+                        if ($targetLoId) {
+                            $tpPred = $valScore !== null ? GradingEngine::getPredicate($valScore, (float)$kktp) : null;
+                            DB::table('assessment_scores')->updateOrInsert(
+                                [
+                                    'course_assignment_id' => $caId,
+                                    'learning_objective_id' => $targetLoId,
+                                    'student_id' => $studentId,
+                                ],
+                                [
+                                    'tp_final_score' => $valScore,
+                                    'predicate' => $tpPred,
+                                    'updated_at' => now(),
+                                ]
+                            );
+                        }
+                    }
+
+                    $importedCount++;
+                }
+
+                DB::commit();
+
+                $results[] = [
+                    'status' => 'success',
+                    'file' => $fileName,
+                    'class_name' => $assignment->class_name,
+                    'subject_name' => $assignment->subject_name,
+                    'subject_code' => $assignment->subject_code,
+                    'assignment_id' => $caId,
+                    'students_imported' => $importedCount,
+                    'tps_count' => count($los),
+                    'kktp' => $kktp,
+                ];
+                $successCount++;
+            } catch (\Throwable $e) {
+                DB::rollBack();
+                $results[] = [
+                    'status' => 'error',
+                    'file' => $fileName,
+                    'message' => $e->getMessage(),
+                ];
+                $failCount++;
+            }
+        }
+
+        return response()->json([
+            'status' => $failCount === 0 ? 'success' : ($successCount > 0 ? 'partial' : 'error'),
+            'total_files' => count($filesData),
+            'successful_count' => $successCount,
+            'failed_count' => $failCount,
+            'results' => $results,
+        ]);
     }
 }
 

@@ -171,6 +171,15 @@ export interface ImportExcelResponse {
   message?: string;
 }
 
+export async function importParsedExcelGrades(
+  filesData: any[]
+): Promise<ImportExcelResponse> {
+  return apiFetch<ImportExcelResponse>('/gradebook/import-excel', {
+    method: 'POST',
+    body: JSON.stringify({ files_data: filesData }),
+  });
+}
+
 export async function importExcelGrades(
   files: File[],
   assignmentId?: number
