@@ -27,6 +27,22 @@ export interface ParsedGradebookFile {
   students: ParsedStudentGrade[];
 }
 
+function cleanNumber(val: any): number | null {
+  if (val === undefined || val === null) return null;
+  const str = String(val).replace(/\u00A0/g, ' ').trim();
+  if (str === '' || str === '-' || str === '–' || str === '—') return null;
+  const n = Number(str);
+  return isNaN(n) ? null : n;
+}
+
+function computePredicate(score: number | null, kktp: number = 70): string | null {
+  if (score === null) return null;
+  if (score >= 90) return 'A';
+  if (score >= 80) return 'B';
+  if (score >= kktp) return 'C';
+  return 'D';
+}
+
 /**
  * Client-side parser for Portal SKI Excel gradebooks (supports Steven Pratama standard template)
  */
@@ -37,7 +53,7 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
   let rawClass = '';
   let rawSubject = '';
   let rawTeacher = '';
-  let kktp: number | undefined;
+  let kktp: number = 70;
 
   // 1. Read sheet UTAMA if available
   const wsUtama = wb.Sheets['UTAMA'];
@@ -47,13 +63,24 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     if (dataUtama[4] && dataUtama[4][2]) rawSubject = String(dataUtama[4][2]).trim();
     if (dataUtama[5] && dataUtama[5][2]) rawTeacher = String(dataUtama[5][2]).trim();
     if (dataUtama[12] && dataUtama[12][2]) {
-      const k = Number(dataUtama[12][2]);
-      if (!isNaN(k) && k >= 50 && k <= 100) kktp = k;
+      const k = cleanNumber(dataUtama[12][2]);
+      if (k !== null && k >= 50 && k <= 100) kktp = k;
     }
   }
 
-  // 2. Identify target grade sheet (Teori, Blok, Nilai, or first sheet)
-  const targetSheetName = wb.SheetNames.find((s) => ['Teori', 'Blok', 'Nilai', 'Sheet1'].includes(s)) || wb.SheetNames[0];
+  // 2. Identify target grade sheet (prioritize 'Teori' over other sheets)
+  const sheetNamesLower = wb.SheetNames.map((s) => s.toLowerCase());
+  let targetSheetName = wb.SheetNames[sheetNamesLower.indexOf('teori')];
+  if (!targetSheetName) {
+    targetSheetName = wb.SheetNames[sheetNamesLower.indexOf('nilai')];
+  }
+  if (!targetSheetName) {
+    targetSheetName = wb.SheetNames[sheetNamesLower.indexOf('sheet1')];
+  }
+  if (!targetSheetName) {
+    targetSheetName = wb.SheetNames.find((s) => ['blok'].includes(s.toLowerCase())) || wb.SheetNames[0];
+  }
+
   const wsGrade = wb.Sheets[targetSheetName];
   if (!wsGrade) {
     throw new Error(`Sheet nilai tidak ditemukan pada file '${file.name}'.`);
@@ -96,28 +123,37 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     if (str.includes('NILAI AKHIR')) finalScoreCol = idx;
   });
 
-  // Extract Learning Objectives (TPs)
-  const learning_objectives: ParsedLearningObjective[] = [];
-  const tpColIndices: { code: string; colIdx: number }[] = [];
+  // Potential Learning Objectives (TPs) columns
+  const rawTpCols: { code: string; colIdx: number; desc: string; order: number }[] = [];
 
   for (let c = 4; c < Math.min(finalScoreCol, 15); c++) {
     const tpLabel = String(tpHeaderRow[c] || `TP ${c - 3}`).trim();
     if (tpLabel && tpLabel.toUpperCase().startsWith('TP')) {
       const code = tpLabel.replace(/\s+/g, '-').toUpperCase();
       const descCell = tpHeaderRow[26 + (c - 4)];
-      const tpDesc = descCell ? String(descCell).trim() : undefined;
-      learning_objectives.push({
+      let tpDesc = descCell !== undefined && descCell !== null ? String(descCell).trim() : '';
+      if (tpDesc === '0' || tpDesc === '-' || tpDesc.length < 3) {
+        tpDesc = '';
+      }
+      rawTpCols.push({
         code,
-        short_name: tpDesc ? tpDesc.slice(0, 50) : code,
-        description: tpDesc || `Tujuan Pembelajaran ${c - 3}`,
-        order_number: c - 3,
+        colIdx: c,
+        desc: tpDesc,
+        order: c - 3,
       });
-      tpColIndices.push({ code, colIdx: c });
     }
   }
 
   // Parse student records
-  const students: ParsedStudentGrade[] = [];
+  const tempStudents: {
+    nis: string;
+    name: string;
+    final_score: number | null;
+    final_predicate?: string | null;
+    narrative?: string | null;
+    raw_tp_scores: Record<string, number | null>;
+  }[] = [];
+
   const startRow = headerRowIdx + 2;
 
   for (let r = startRow; r < rows.length; r++) {
@@ -128,34 +164,80 @@ export async function parseExcelGradeFile(file: File): Promise<ParsedGradebookFi
     const name = row[nameCol] ? String(row[nameCol]).trim() : '';
     if (!nis || !name || nis === '-' || name === '-') continue;
 
-    const finalRaw = row[finalScoreCol];
-    const finalScore = finalRaw !== undefined && finalRaw !== null && finalRaw !== '-' && !isNaN(Number(finalRaw))
-      ? Number(finalRaw)
-      : null;
+    const finalScore = cleanNumber(row[finalScoreCol]);
+    const narrativeRaw = row[narrativeCol] ? String(row[narrativeCol]).trim() : null;
+    const narrative = narrativeRaw && !narrativeRaw.startsWith('#') ? narrativeRaw : null;
 
-    const narrative = row[narrativeCol] ? String(row[narrativeCol]).trim() : null;
     const predicateRaw = row[predicateCol] ? String(row[predicateCol]).trim().toUpperCase() : null;
-    const predicate = predicateRaw && predicateRaw.length <= 2 ? predicateRaw : null;
+    let predicate = predicateRaw && predicateRaw.length <= 2 ? predicateRaw : null;
 
-    const tp_scores: Record<string, number | null> = {};
-    tpColIndices.forEach(({ code, colIdx }) => {
-      const v = row[colIdx];
-      if (v !== undefined && v !== null && v !== '-' && !isNaN(Number(v))) {
-        tp_scores[code] = Number(v);
-      } else {
-        tp_scores[code] = null;
-      }
+    const raw_tp_scores: Record<string, number | null> = {};
+    rawTpCols.forEach(({ code, colIdx }) => {
+      raw_tp_scores[code] = cleanNumber(row[colIdx]);
     });
 
-    students.push({
+    tempStudents.push({
       nis,
       name,
       final_score: finalScore,
       final_predicate: predicate,
       narrative,
-      tp_scores,
+      raw_tp_scores,
     });
   }
+
+  // Determine active TPs (must have a meaningful description or at least one non-null score)
+  const activeTpCodes = new Set<string>();
+  rawTpCols.forEach(({ code, desc }) => {
+    if (desc) {
+      activeTpCodes.add(code);
+    } else {
+      const hasScores = tempStudents.some((st) => st.raw_tp_scores[code] !== null);
+      if (hasScores) {
+        activeTpCodes.add(code);
+      }
+    }
+  });
+
+  // Build finalized learning_objectives
+  const learning_objectives: ParsedLearningObjective[] = rawTpCols
+    .filter(({ code }) => activeTpCodes.has(code))
+    .map(({ code, desc, order }) => ({
+      code,
+      short_name: desc ? desc.slice(0, 50) : code,
+      description: desc || `Tujuan Pembelajaran ${order}`,
+      order_number: order,
+    }));
+
+  // Build finalized students with computed fallback for final_score
+  const students: ParsedStudentGrade[] = tempStudents.map((st) => {
+    const tp_scores: Record<string, number | null> = {};
+    const validTpVals: number[] = [];
+
+    activeTpCodes.forEach((code) => {
+      const sc = st.raw_tp_scores[code] ?? null;
+      tp_scores[code] = sc;
+      if (sc !== null) {
+        validTpVals.push(sc);
+      }
+    });
+
+    let finalScore = st.final_score;
+    if (finalScore === null && validTpVals.length > 0) {
+      finalScore = Math.round(validTpVals.reduce((a, b) => a + b, 0) / validTpVals.length);
+    }
+
+    const predicate = st.final_predicate || computePredicate(finalScore, kktp);
+
+    return {
+      nis: st.nis,
+      name: st.name,
+      final_score: finalScore,
+      final_predicate: predicate,
+      narrative: st.narrative,
+      tp_scores,
+    };
+  });
 
   return {
     file_name: file.name,

@@ -1205,31 +1205,44 @@ class GradebookController extends Controller
 
                     if (!$studentId) continue;
 
-                    $finalScore = isset($stItem['final_score']) && $stItem['final_score'] !== null && $stItem['final_score'] !== ''
+                    $tpScores = $stItem['tp_scores'] ?? [];
+                    $validTps = [];
+                    foreach ($tpScores as $tpKey => $val) {
+                        if ($val !== null && $val !== '' && $val !== '-' && is_numeric($val)) {
+                            $validTps[] = (float)$val;
+                        }
+                    }
+
+                    $finalScore = isset($stItem['final_score']) && $stItem['final_score'] !== null && $stItem['final_score'] !== '' && is_numeric($stItem['final_score'])
                         ? (float)$stItem['final_score']
-                        : null;
+                        : (count($validTps) > 0 ? round(array_sum($validTps) / count($validTps), 0) : null);
 
                     $finalPred = $stItem['final_predicate'] ?? ($finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$kktp) : null);
                     $narrative = $stItem['narrative'] ?? null;
 
                     // Upsert student_course_grades
+                    $gradePayload = [
+                        'updated_at' => now(),
+                    ];
+                    if ($finalScore !== null) {
+                        $gradePayload['final_score'] = $finalScore;
+                        $gradePayload['final_predicate'] = $finalPred;
+                    }
+                    if ($narrative) {
+                        $gradePayload['narrative_description'] = $narrative;
+                    }
+
                     DB::table('student_course_grades')->updateOrInsert(
                         [
                             'course_assignment_id' => $caId,
                             'student_id' => $studentId,
                         ],
-                        [
-                            'final_score' => $finalScore,
-                            'final_predicate' => $finalPred,
-                            'narrative_description' => $narrative,
-                            'updated_at' => now(),
-                        ]
+                        $gradePayload
                     );
 
                     // Upsert assessment_scores
-                    $tpScores = $stItem['tp_scores'] ?? [];
                     foreach ($tpScores as $tpKey => $val) {
-                        $valScore = ($val !== null && $val !== '' && $val !== '-') ? (float)$val : null;
+                        $valScore = ($val !== null && $val !== '' && $val !== '-' && is_numeric($val)) ? (float)$val : null;
                         $targetLoId = $loMap[$tpKey] ?? null;
                         if (!$targetLoId && preg_match('/\d+/', $tpKey, $numMatch)) {
                             $targetLoId = $loMap[(int)$numMatch[0]] ?? null;
