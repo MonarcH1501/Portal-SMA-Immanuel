@@ -49,12 +49,21 @@ export const UsersTab: React.FC<UsersTabProps> = ({
         return 'Super Admin';
       case 'waka_kurikulum':
         return 'Waka Kurikulum';
+      case 'waka_kesiswaan':
+        return 'Waka Kesiswaan';
       case 'kurikulum':
         return 'TU Admin';
       case 'kepsek':
         return 'Kepala Sekolah';
       case 'wali_kelas':
         return 'Wali Kelas';
+      case 'siswa':
+        return 'Siswa';
+      case 'guru_piket':
+        return 'Guru Piket';
+      case 'sekretaris':
+        return 'Sekretaris';
+      case 'guru':
       default:
         return 'Guru Mapel';
     }
@@ -98,10 +107,14 @@ export const UsersTab: React.FC<UsersTabProps> = ({
             <option value="all">Semua Peran</option>
             <option value="super_admin">Super Admin</option>
             <option value="waka_kurikulum">Waka Kurikulum</option>
+            <option value="waka_kesiswaan">Waka Kesiswaan</option>
             <option value="kurikulum">TU Admin</option>
             <option value="kepsek">Kepala Sekolah</option>
             <option value="wali_kelas">Wali Kelas</option>
             <option value="guru">Guru Mapel</option>
+            <option value="siswa">Siswa</option>
+            <option value="guru_piket">Guru Piket</option>
+            <option value="sekretaris">Sekretaris</option>
           </select>
         </div>
 
@@ -143,12 +156,20 @@ export const UsersTab: React.FC<UsersTabProps> = ({
                         ? 'bg-rose-100 text-rose-800 border border-rose-200'
                         : u.role === 'waka_kurikulum'
                         ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
+                        : u.role === 'waka_kesiswaan'
+                        ? 'bg-pink-100 text-pink-800 border border-pink-200'
                         : u.role === 'kurikulum'
                         ? 'bg-blue-100 text-blue-800 border border-blue-200'
                         : u.role === 'kepsek'
-                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                        ? 'bg-purple-100 text-purple-800 border border-purple-200'
                         : u.role === 'wali_kelas'
                         ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : u.role === 'siswa'
+                        ? 'bg-cyan-100 text-cyan-800 border border-cyan-200'
+                        : u.role === 'guru_piket'
+                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                        : u.role === 'sekretaris'
+                        ? 'bg-teal-100 text-teal-800 border border-teal-200'
                         : 'bg-slate-100 text-slate-800 border border-slate-200'
                     }`}
                   >

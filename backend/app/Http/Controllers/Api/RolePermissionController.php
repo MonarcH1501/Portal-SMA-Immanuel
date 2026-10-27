@@ -79,6 +79,13 @@ class RolePermissionController extends Controller
                 'color' => 'emerald',
                 'description' => 'Akun perwakilan siswa per kelas: mengisi kehadiran harian kelasnya di jam pertama bersama guru (tanpa izin edit data tersimpan).',
             ],
+            [
+                'id' => 'siswa',
+                'name' => 'Siswa',
+                'badge' => 'Siswa',
+                'color' => 'cyan',
+                'description' => 'Akses Portal Siswa: melihat ringkasan nilai rapor, capaian TP, absensi kehadiran, dan catatan pembinaan pribadi.',
+            ],
         ];
     }
 

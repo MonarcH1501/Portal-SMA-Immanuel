@@ -104,12 +104,16 @@ export const UserModal: React.FC<UserModalProps> = ({
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
                 className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 cursor-pointer focus:outline-hidden focus:border-blue-500"
               >
-                <option value="guru">Guru</option>
+                <option value="guru">Guru Mapel</option>
                 <option value="wali_kelas">Wali Kelas</option>
                 <option value="kurikulum">TU Admin</option>
                 <option value="waka_kurikulum">Waka Kurikulum</option>
+                <option value="waka_kesiswaan">Waka Kesiswaan</option>
                 <option value="kepsek">Kepala Sekolah</option>
                 <option value="admin">Super Admin</option>
+                <option value="guru_piket">Guru Piket</option>
+                <option value="sekretaris">Sekretaris</option>
+                <option value="siswa">Siswa</option>
               </select>
             </div>
           </div>

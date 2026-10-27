@@ -17,7 +17,7 @@ export interface MasterOverviewData {
     name: string;
     email: string;
     nip: string | null;
-    role: 'super_admin' | 'admin' | 'waka_kurikulum' | 'kurikulum' | 'guru' | 'wali_kelas' | 'kepsek';
+    role: 'super_admin' | 'admin' | 'waka_kurikulum' | 'waka_kesiswaan' | 'kurikulum' | 'guru' | 'wali_kelas' | 'kepsek' | 'guru_piket' | 'sekretaris' | 'siswa';
     created_at: string;
   }>;
   subjects: Array<{
