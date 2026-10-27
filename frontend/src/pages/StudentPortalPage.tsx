@@ -132,6 +132,9 @@ export const StudentPortalPage: React.FC = () => {
                   <div className="mt-1 flex items-center gap-4 text-xs text-slate-600 flex-wrap">
                     <span>NIS: <strong>{data.student.nis}</strong></span>
                     <span>NISN: <strong>{data.student.nisn || '-'}</strong></span>
+                    {data.student.email && (
+                      <span>Email: <strong className="text-blue-700">{data.student.email}</strong></span>
+                    )}
                     <span>Wali Kelas: <strong>{data.student.homeroom_teacher || '-'}</strong></span>
                     <span>Tahun Ajaran: <strong>{data.student.academic_year}</strong></span>
                   </div>

@@ -6,6 +6,7 @@ export interface StudentDashboardData {
     nis: string;
     nisn: string;
     name: string;
+    email?: string;
     gender: string;
     class_id: number;
     class_name: string;

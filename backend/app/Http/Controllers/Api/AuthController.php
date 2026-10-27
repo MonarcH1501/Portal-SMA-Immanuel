@@ -29,14 +29,26 @@ class AuthController extends Controller
         // 1. Direct email match
         $user = User::whereRaw('LOWER(email) = ?', [$loginId])->first();
 
-        // 2. Student username without domain (e.g. agitha_barbara)
+        // 2. Student username or email prefix without domain (e.g. agitha.001)
         if (!$user && !str_contains($loginId, '@')) {
-            $user = User::whereRaw('LOWER(email) = ?', [$loginId . '@siswa.ski.sch.id'])->first();
+            $user = User::whereRaw('LOWER(email) = ?', [$loginId . '@ski.sch.id'])
+                ->orWhereRaw('LOWER(email) = ?', [$loginId . '@siswa.ski.sch.id'])
+                ->first();
         }
 
-        // 3. NIS match
+        // 3. NIS match (e.g. 26-6223 or 266223)
         if (!$user) {
-            $user = User::where('nip', $loginId)->first();
+            $user = User::where('nip', $loginId)
+                ->orWhere('nip', preg_replace('/^(\d{2})(\d{4})$/', '$1-$2', $loginId))
+                ->first();
+        }
+
+        // 4. Name match fallback for students (e.g. agitha_barbara or Agitha Barbara)
+        if (!$user) {
+            $normName = strtolower(trim(preg_replace('/[_\s]+/', ' ', $loginId)));
+            $user = User::where('role', 'siswa')
+                ->whereRaw('LOWER(name) = ?', [$normName])
+                ->first();
         }
 
         if (!$user || !Hash::check($password, $user->password)) {

@@ -211,6 +211,7 @@ class StudentPortalController extends Controller
                     'nis' => $student->nis,
                     'nisn' => $student->nisn,
                     'name' => $student->full_name,
+                    'email' => $user->email,
                     'gender' => $student->gender,
                     'class_id' => $classId,
                     'class_name' => $class ? $class->name : '-',
