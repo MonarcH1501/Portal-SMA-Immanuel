@@ -2,6 +2,9 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import type { Assignment } from '../types/gradebook';
 import { fetchAssignments } from '../services/gradebookService';
 import { useAuth } from '../hooks/useAuth';
+import { CustomDialog, type DialogOptions } from '../components/CustomDialog';
+
+export type FontSizeOption = 'small' | 'medium' | 'large' | 'xlarge';
 
 export interface AppContextType {
   assignments: Assignment[];
@@ -13,6 +16,18 @@ export interface AppContextType {
   updateAssignmentKkmInState: (assignmentId: number, kkm: number) => void;
   openKkmModal: () => void;
   registerKkmModalHandler: (handler: (() => void) | null) => void;
+  fontSize: FontSizeOption;
+  setFontSize: (size: FontSizeOption) => void;
+  showAlert: (message: string, title?: string, type?: 'info' | 'warning' | 'error' | 'success') => Promise<void>;
+  showConfirm: (
+    message: string,
+    options?: {
+      title?: string;
+      confirmLabel?: string;
+      cancelLabel?: string;
+      type?: 'confirm' | 'warning' | 'error';
+    }
+  ) => Promise<boolean>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -22,6 +37,86 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [activeAssignment, setActiveAssignment] = useState<Assignment | null>(null);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('saved');
+
+  // Font Size
+  const [fontSize, setFontSizeState] = useState<FontSizeOption>(() => {
+    const saved = localStorage.getItem('ski_font_size');
+    if (saved && ['small', 'medium', 'large', 'xlarge'].includes(saved)) {
+      return saved as FontSizeOption;
+    }
+    return 'medium';
+  });
+
+  const setFontSize = useCallback((size: FontSizeOption) => {
+    setFontSizeState(size);
+    localStorage.setItem('ski_font_size', size);
+  }, []);
+
+  // Custom Dialog
+  const [dialog, setDialog] = useState<DialogOptions | null>(null);
+
+  const closeDialog = useCallback(() => {
+    setDialog(null);
+  }, []);
+
+  const showAlert = useCallback(
+    (message: string, title?: string, type: 'info' | 'warning' | 'error' | 'success' = 'info') => {
+      return new Promise<void>((resolve) => {
+        setDialog({
+          title: title || 'Pemberitahuan',
+          message,
+          type,
+          isConfirm: false,
+          confirmLabel: 'Mengerti',
+          onConfirm: () => {
+            resolve();
+          },
+        });
+      });
+    },
+    []
+  );
+
+  const showConfirm = useCallback(
+    (
+      message: string,
+      options?: {
+        title?: string;
+        confirmLabel?: string;
+        cancelLabel?: string;
+        type?: 'confirm' | 'warning' | 'error';
+      }
+    ) => {
+      return new Promise<boolean>((resolve) => {
+        setDialog({
+          title: options?.title || 'Konfirmasi',
+          message,
+          type: options?.type || 'confirm',
+          isConfirm: true,
+          confirmLabel: options?.confirmLabel || 'Ya, Lanjutkan',
+          cancelLabel: options?.cancelLabel || 'Batal',
+          onConfirm: () => {
+            resolve(true);
+          },
+          onCancel: () => {
+            resolve(false);
+          },
+        });
+      });
+    },
+    []
+  );
+
+  // Sync window.alert override so legacy alert calls use the in-app modal
+  useEffect(() => {
+    const originalAlert = window.alert;
+    window.alert = (msg?: any) => {
+      showAlert(String(msg || ''));
+    };
+    return () => {
+      window.alert = originalAlert;
+    };
+  }, [showAlert]);
 
   const kkmModalHandlerRef = useRef<(() => void) | null>(null);
 
@@ -102,9 +197,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateAssignmentKkmInState,
         openKkmModal,
         registerKkmModalHandler,
+        fontSize,
+        setFontSize,
+        showAlert,
+        showConfirm,
       }}
     >
       {children}
+      <CustomDialog dialog={dialog} onClose={closeDialog} />
     </AppContext.Provider>
   );
 };

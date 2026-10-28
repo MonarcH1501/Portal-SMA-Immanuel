@@ -116,6 +116,8 @@ class AcademicSetupController extends Controller
             'updated_at' => now(),
         ]);
 
+        $this->reorderClassStudents($validated['class_id'], true);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Siswa berhasil ditambahkan ke kelas!',
@@ -180,6 +182,8 @@ class AcademicSetupController extends Controller
             }
         }
 
+        $this->reorderClassStudents($classId, true);
+
         return response()->json([
             'status' => 'success',
             'message' => "Berhasil mengimpor {$insertedCount} siswa ke dalam kelas!",
@@ -222,6 +226,19 @@ class AcademicSetupController extends Controller
     }
 
     /**
+     * Get default standard KKTP based on class level (Kelas 10: 70, Kelas 11: 71, Kelas 12: 72)
+     */
+    public static function getDefaultKktpByLevel(?string $level): int
+    {
+        if (!$level) return 70;
+        $clean = strtoupper(trim($level));
+        if ($clean === 'X' || $clean === '10') return 70;
+        if ($clean === 'XI' || $clean === '11') return 71;
+        if ($clean === 'XII' || $clean === '12') return 72;
+        return 70;
+    }
+
+    /**
      * Plotting: Assign teacher to subject & class
      */
     public function storeAssignment(Request $request): JsonResponse
@@ -234,7 +251,9 @@ class AcademicSetupController extends Controller
             'kktp' => 'nullable|integer|min:50|max:100',
         ]);
 
-        $kktp = $validated['kktp'] ?? 70;
+        $class = DB::table('classes')->where('id', $validated['class_id'])->first();
+        $defaultKktp = self::getDefaultKktpByLevel($class?->level);
+        $kktp = $validated['kktp'] ?? $defaultKktp;
 
         $assignmentId = DB::table('course_assignments')->updateOrInsert(
             [
@@ -354,6 +373,8 @@ class AcademicSetupController extends Controller
                 'updated_at' => now(),
             ]);
 
+            $this->reorderClassStudents($classId, true);
+
             return response()->json([
                 'status' => 'success',
                 'message' => "Siswa {$student->full_name} berhasil dimasukkan ke Kelas {$class->name}!",
@@ -403,6 +424,8 @@ class AcademicSetupController extends Controller
                 'updated_at' => now(),
             ]);
 
+            $this->reorderClassStudents($classId, true);
+
             return response()->json([
                 'status' => 'success',
                 'message' => "Siswa {$existingStudent->full_name} berhasil dimasukkan ke Kelas {$class->name}!",
@@ -438,6 +461,8 @@ class AcademicSetupController extends Controller
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        $this->reorderClassStudents($classId, true);
 
         return response()->json([
             'status' => 'success',
@@ -583,9 +608,12 @@ class AcademicSetupController extends Controller
         $existingSubjectIds = $existingAssignments->pluck('subject_id')->toArray();
 
         // Add new subjects
+        $class = DB::table('classes')->where('id', $classId)->first();
+        $levelDefaultKktp = self::getDefaultKktpByLevel($class?->level);
+
         $toAdd = array_diff($subjectIds, $existingSubjectIds);
         foreach ($toAdd as $subId) {
-            $defaultKktp = DB::table('subjects')->where('id', $subId)->value('default_kktp') ?? 70;
+            $defaultKktp = DB::table('subjects')->where('id', $subId)->value('default_kktp') ?? $levelDefaultKktp;
             DB::table('course_assignments')->insert([
                 'academic_year_id' => $academicYearId,
                 'class_id' => $classId,
@@ -635,13 +663,14 @@ class AcademicSetupController extends Controller
         }
 
         $academicYearId = $class->academic_year_id ?? 1;
+        $levelDefaultKktp = self::getDefaultKktpByLevel($class->level);
         $updatedCount = 0;
 
-        DB::transaction(function () use ($validated, $classId, $academicYearId, &$updatedCount) {
+        DB::transaction(function () use ($validated, $classId, $academicYearId, $levelDefaultKktp, &$updatedCount) {
             foreach ($validated['assignments'] as $item) {
                 $subId = $item['subject_id'];
                 $teacherId = $item['teacher_id'] ?? null;
-                $kktp = $item['kktp'] ?? 70;
+                $kktp = $item['kktp'] ?? $levelDefaultKktp;
 
                 DB::table('course_assignments')->updateOrInsert(
                     [
@@ -664,5 +693,32 @@ class AcademicSetupController extends Controller
             'message' => "Berhasil menyimpan plotting guru pengampu untuk {$updatedCount} mapel di Kelas {$class->name}!",
             'updated_count' => $updatedCount,
         ]);
+    }
+
+    /**
+     * Helper to re-index roll numbers for a class alphabetically
+     */
+    protected function reorderClassStudents(int $classId, bool $alphabetical = true): int
+    {
+        $query = DB::table('class_students')
+            ->join('students', 'class_students.student_id', '=', 'students.id')
+            ->where('class_students.class_id', $classId)
+            ->whereNull('students.deleted_at')
+            ->select('class_students.id');
+
+        if ($alphabetical) {
+            $query->orderBy('students.full_name', 'asc');
+        } else {
+            $query->orderBy('class_students.roll_number', 'asc');
+        }
+
+        $rows = $query->get();
+        foreach ($rows as $idx => $row) {
+            DB::table('class_students')
+                ->where('id', $row->id)
+                ->update(['roll_number' => $idx + 1]);
+        }
+
+        return count($rows);
     }
 }

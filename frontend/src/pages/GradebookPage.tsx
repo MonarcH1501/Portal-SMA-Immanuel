@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import type { GradebookData, TpAnalyticsItem } from '../types/gradebook';
 import {
   fetchGradebook,
@@ -8,8 +8,9 @@ import {
 } from '../services/gradebookService';
 import { useAuth } from '../hooks/useAuth';
 import { useApp } from '../hooks/useApp';
-import { GradebookTable, AnalyticsView, KkmSettingModal, TpSettingModal, ClassStudentsModal, ImportGradesModal } from '../features/gradebook';
+import { GradebookTable, AnalyticsView, KkmSettingModal, TpSettingModal, ImportGradesModal } from '../features/gradebook';
 import { RaporSummaryTable } from '../features/rapor';
+import { formatClassLevel } from '../utils/classLevel';
 import {
   RefreshCw,
   Eye,
@@ -17,23 +18,29 @@ import {
   Layers,
   BarChart3,
   AlertCircle,
+  CheckCircle2,
   SlidersHorizontal,
-  Users,
   ChevronLeft,
   ChevronRight,
   FileSpreadsheet,
+  ArrowLeft,
+  Save,
 } from 'lucide-react';
 
 export const GradebookPage: React.FC = () => {
   const { assignmentId } = useParams<{ assignmentId?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { currentUser } = useAuth();
   const {
     assignments,
     setActiveAssignment,
+    saveStatus,
     setSaveStatus,
     updateAssignmentKkmInState,
     registerKkmModalHandler,
+    showAlert,
+    showConfirm,
   } = useApp();
 
   const [gradebook, setGradebook] = useState<GradebookData | null>(null);
@@ -42,10 +49,15 @@ export const GradebookPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [isKkmModalOpen, setIsKkmModalOpen] = useState(false);
   const [isTpModalOpen, setIsTpModalOpen] = useState(false);
-  const [isStudentsModalOpen, setIsStudentsModalOpen] = useState(false);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
-  const debounceTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  // Pending changes buffer for manual save with verification
+  const [pendingChanges, setPendingChanges] = useState<
+    Record<string, { studentId: number; loId: number; field: string; value: number | null }>
+  >({});
+  const [isSaving, setIsSaving] = useState(false);
+  const [lastSavedTime, setLastSavedTime] = useState<string | null>(null);
+
   const currentTab = searchParams.get('tab') || 'rapor';
 
   // Register the modal opener so Header button can trigger it
@@ -66,12 +78,14 @@ export const GradebookPage: React.FC = () => {
       setGradebook(gbRes);
       setAnalytics(anRes.tp_analytics);
       setActiveAssignment(gbRes.assignment);
+      setPendingChanges({});
+      setSaveStatus('saved');
     } catch (err: any) {
       setError(err.message || 'Terjadi kesalahan saat memuat data lembar nilai');
     } finally {
       setLoading(false);
     }
-  }, [setActiveAssignment]);
+  }, [setActiveAssignment, setSaveStatus]);
 
   useEffect(() => {
     const idToLoad = assignmentId
@@ -81,14 +95,21 @@ export const GradebookPage: React.FC = () => {
     if (idToLoad) {
       loadData(idToLoad);
     }
-
-    return () => {
-      // Clear timers on unmount
-      Object.values(debounceTimers.current).forEach(clearTimeout);
-    };
   }, [assignmentId, assignments, loadData]);
 
-  // Handle cell changes with debounced optimistic auto-save
+  // Warn before leaving if unsaved changes exist
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (Object.keys(pendingChanges).length > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [pendingChanges]);
+
+  // Handle cell changes with optimistic UI buffer
   const handleCellChange = (
     studentId: number,
     field: string,
@@ -96,7 +117,7 @@ export const GradebookPage: React.FC = () => {
     loId?: number
   ) => {
     if (currentUser?.role === 'kepsek') {
-      alert('Mode Supervisi Kepala Sekolah bersifat Read-Only (Hanya Lihat).');
+      showAlert('Mode Supervisi Kepala Sekolah bersifat Read-Only (Hanya Lihat).', 'Akses Terbatas', 'warning');
       return;
     }
 
@@ -105,18 +126,18 @@ export const GradebookPage: React.FC = () => {
     const isPrivileged = currentUser && ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum'].includes(currentUser.role);
     const isSubjectTeacher = currentUser && gradebook.assignment.teacher_id === currentUser.id;
     if (!isPrivileged && !isSubjectTeacher) {
-      alert('Mode Pantau Wali Kelas bersifat Lihat Nilai. Hanya Guru Pengampu yang berhak menginput atau mengubah nilai harian.');
+      showAlert('Mode Pantau Wali Kelas bersifat Lihat Nilai. Hanya Guru Pengampu yang berhak menginput atau mengubah nilai.', 'Akses Terbatas', 'warning');
       return;
     }
 
     if (val !== '' && val !== null && val !== undefined) {
       const parsed = parseFloat(String(val));
       if (!isNaN(parsed) && parsed < 0) {
-        alert('Nilai tidak boleh bernilai negatif (kurang dari 0)!');
+        showAlert('Nilai tidak boleh bernilai negatif (kurang dari 0)!', 'Nilai Tidak Valid', 'warning');
         return;
       }
       if (!isNaN(parsed) && parsed > 100) {
-        alert('Nilai maksimal adalah 100!');
+        showAlert('Nilai maksimal adalah 100!', 'Nilai Tidak Valid', 'warning');
         return;
       }
     }
@@ -180,53 +201,66 @@ export const GradebookPage: React.FC = () => {
       return { ...prev, students: updatedStudents };
     });
 
-    setSaveStatus('saving');
+    const key = `${studentId}_${activeLoId}_${field}`;
+    setPendingChanges((prev) => ({
+      ...prev,
+      [key]: { studentId, loId: activeLoId, field, value: numVal },
+    }));
+  };
 
-    const debounceKey = `${studentId}_${activeLoId}_${field}`;
-    if (debounceTimers.current[debounceKey]) {
-      clearTimeout(debounceTimers.current[debounceKey]);
-    }
+  // Commit pending changes with verification dialog
+  const handleSavePendingGrades = async () => {
+    const changeList = Object.values(pendingChanges);
+    if (changeList.length === 0 || !gradebook) return;
 
-    debounceTimers.current[debounceKey] = setTimeout(async () => {
-      try {
-        const updatedResult = await updateGradeCell({
-          course_assignment_id: gradebook.assignment.id,
-          learning_objective_id: activeLoId,
-          student_id: studentId,
-          field,
-          value: numVal,
-        });
-
-        setGradebook((prev) => {
-          if (!prev) return prev;
-          const updatedStudents = prev.students.map((st) => {
-            if (st.student_id !== studentId) return st;
-            return {
-              ...st,
-              tp_scores: {
-                ...st.tp_scores,
-                [activeLoId]: {
-                  ...st.tp_scores[activeLoId],
-                  avg_uh: updatedResult.avg_uh,
-                  avg_assignment: updatedResult.avg_assignment,
-                  tp_daily_score: updatedResult.tp_daily_score,
-                  block_score: updatedResult.block_score,
-                  tp_final_score: updatedResult.tp_final_score,
-                  predicate: updatedResult.predicate,
-                },
-              },
-            };
-          });
-
-          return { ...prev, students: updatedStudents };
-        });
-
-        setSaveStatus('saved');
-      } catch (err) {
-        console.error('Auto-save error:', err);
-        setSaveStatus('error');
+    const confirmed = await showConfirm(
+      `Apakah Anda yakin ingin menyimpan perubahan nilai untuk ${changeList.length} data siswa?`,
+      {
+        title: 'Verifikasi Simpan Nilai',
+        confirmLabel: 'Ya, Simpan Nilai',
+        cancelLabel: 'Batal',
+        type: 'confirm',
       }
-    }, 500);
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setIsSaving(true);
+      setSaveStatus('saving');
+
+      // Execute updates
+      for (const item of changeList) {
+        await updateGradeCell({
+          course_assignment_id: gradebook.assignment.id,
+          learning_objective_id: item.loId,
+          student_id: item.studentId,
+          field: item.field,
+          value: item.value,
+        });
+      }
+
+      setPendingChanges({});
+      const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      setLastSavedTime(nowStr);
+      setSaveStatus('saved');
+
+      // Refresh to get authoritative recalculated averages and report matrices
+      const [gbRes, anRes] = await Promise.all([
+        fetchGradebook(gradebook.assignment.id),
+        fetchAnalytics(gradebook.assignment.id),
+      ]);
+      setGradebook(gbRes);
+      setAnalytics(anRes.tp_analytics);
+
+      showAlert('Perubahan nilai berhasil disimpan ke server.', 'Tersimpan', 'success');
+    } catch (err: any) {
+      console.error('Save error:', err);
+      setSaveStatus('error');
+      showAlert('Gagal menyimpan nilai: ' + (err.message || 'Kesalahan jaringan'), 'Gagal Simpan', 'error');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   if (loading && !gradebook) {
@@ -247,12 +281,23 @@ export const GradebookPage: React.FC = () => {
         <div>
           <div className="font-bold text-sm">Gagal Memuat Lembar Nilai</div>
           <div className="text-xs mt-0.5">{error}</div>
-          <button
-            onClick={() => assignmentId && loadData(parseInt(assignmentId, 10))}
-            className="mt-2 px-3 py-1 bg-rose-600 text-white rounded-md text-xs font-semibold hover:bg-rose-700 transition-colors cursor-pointer"
-          >
-            Coba Lagi
-          </button>
+          <div className="flex items-center gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => assignmentId && loadData(parseInt(assignmentId, 10))}
+              className="px-3 py-1.5 bg-rose-600 text-white rounded-md text-xs font-semibold hover:bg-rose-700 transition-colors cursor-pointer"
+            >
+              Coba Lagi
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+              className="px-3 py-1.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Kembali</span>
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -265,9 +310,77 @@ export const GradebookPage: React.FC = () => {
     (lo) => `tp-${lo.id}` === currentTab
   );
   const currentLo = currentLoIndex >= 0 ? gradebook.learning_objectives[currentLoIndex] : undefined;
+  const pendingCount = Object.keys(pendingChanges).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
+      {/* 1. Breadcrumb & Status Keterangan Tersimpan */}
+      <div className="bg-white border border-slate-200 rounded-xl p-3 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 flex-wrap">
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard')}
+            className="text-blue-700 hover:text-blue-900 font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Daftar Kelas</span>
+          </button>
+          <span className="text-slate-300">/</span>
+          <span className="text-slate-500">Lembar Nilai</span>
+          <span className="text-slate-300">/</span>
+          <span className="font-bold text-slate-900">
+            Kelas {gradebook.assignment.class_name} ({formatClassLevel(gradebook.assignment.class_level)})
+          </span>
+          <span className="text-slate-300">•</span>
+          <span className="font-semibold text-slate-700">{gradebook.assignment.subject_name}</span>
+        </div>
+
+        {/* Status Tersimpan & Tombol Simpan dengan Verifikasi */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {pendingCount > 0 ? (
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 flex items-center gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                <span>{pendingCount} nilai diubah (belum disimpan)</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleSavePendingGrades}
+                disabled={isSaving}
+                className="flex items-center gap-1.5 px-3 py-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white rounded-md text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+              >
+                {isSaving ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <span>Menyimpan...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Simpan Nilai</span>
+                  </>
+                )}
+              </button>
+            </div>
+          ) : isSaving || saveStatus === 'saving' ? (
+            <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200 flex items-center gap-1.5">
+              <RefreshCw className="w-3.5 h-3.5 text-blue-600 animate-spin" />
+              <span>Menyimpan ke server...</span>
+            </span>
+          ) : saveStatus === 'saved' ? (
+            <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Semua nilai tersimpan {lastSavedTime ? `(pk ${lastSavedTime})` : ''}</span>
+            </span>
+          ) : saveStatus === 'error' ? (
+            <span className="text-xs font-semibold text-rose-800 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200 flex items-center gap-1.5">
+              <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+              <span>Gagal simpan nilai</span>
+            </span>
+          ) : null}
+        </div>
+      </div>
+
       {currentUser?.role === 'kepsek' && (
         <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-md text-amber-900 text-xs flex items-center gap-2">
           <Eye className="w-4 h-4 text-amber-600 shrink-0" />
@@ -275,10 +388,10 @@ export const GradebookPage: React.FC = () => {
         </div>
       )}
 
-      {/* Sub Tabs: Segmented Control & Actions Toolbar */}
+      {/* 2. Sub Tabs: Segmented Control & Actions Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
         <div className="flex flex-wrap items-center gap-1.5">
-          {/* 1. Rekap Rapor Akhir Tab */}
+          {/* Rekap Rapor Akhir Tab */}
           <button
             type="button"
             onClick={() => setSearchParams({ tab: 'rapor' })}
@@ -292,7 +405,7 @@ export const GradebookPage: React.FC = () => {
             <span>Rekap Rapor Akhir</span>
           </button>
 
-          {/* 2. Dropdown Pemilihan TP (Kompak & Rapi) */}
+          {/* Dropdown Pemilihan TP */}
           <div
             className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
               isTpTab
@@ -353,7 +466,7 @@ export const GradebookPage: React.FC = () => {
             )}
           </div>
 
-          {/* 3. Analisis Ketuntasan Tab */}
+          {/* Analisis Ketuntasan Tab */}
           <button
             type="button"
             onClick={() => setSearchParams({ tab: 'analytics' })}
@@ -368,18 +481,8 @@ export const GradebookPage: React.FC = () => {
           </button>
         </div>
 
-        {/* Right Action Buttons: Kelola Siswa & Atur TP Mapel (Selalu Terlihat) */}
+        {/* Right Action Buttons */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <button
-            type="button"
-            onClick={() => setIsStudentsModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 hover:border-indigo-200 transition-all whitespace-nowrap cursor-pointer shadow-2xs"
-            title="Kelola Siswa"
-          >
-            <Users className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Kelola Siswa ({gradebook.students.length})</span>
-          </button>
-
           <button
             type="button"
             onClick={() => setIsImportModalOpen(true)}
@@ -409,7 +512,6 @@ export const GradebookPage: React.FC = () => {
           learningObjectives={gradebook.learning_objectives}
           kktp={gradebook.assignment.kktp}
           assignment={gradebook.assignment}
-          onOpenStudentsModal={() => setIsStudentsModalOpen(true)}
         />
       )}
 
@@ -428,7 +530,7 @@ export const GradebookPage: React.FC = () => {
             handleCellChange(studentId, field, val, currentLo.id)
           }
           onOpenKkmModal={() => setIsKkmModalOpen(true)}
-          onOpenStudentsModal={() => setIsStudentsModalOpen(true)}
+          pendingChanges={pendingChanges}
         />
       )}
 
@@ -476,32 +578,7 @@ export const GradebookPage: React.FC = () => {
         />
       )}
 
-      {/* Class Students Management Modal for Teachers */}
-      {isStudentsModalOpen && (
-        <ClassStudentsModal
-          isOpen={isStudentsModalOpen}
-          onClose={() => setIsStudentsModalOpen(false)}
-          classId={gradebook.assignment.class_id}
-          className={gradebook.assignment.class_name}
-          students={gradebook.students.map((st) => ({
-            id: st.student_id,
-            student_id: st.student_id,
-            full_name: st.full_name,
-            nis: st.nis,
-            nisn: st.nisn,
-            gender: st.gender,
-            roll_number: st.roll_number,
-          }))}
-          onRefresh={() => {
-            const idToLoad = assignmentId
-              ? parseInt(assignmentId, 10)
-              : gradebook.assignment.id;
-            if (idToLoad) loadData(idToLoad);
-          }}
-        />
-      )}
-
-      {/* 4. Import Grades Excel Modal */}
+      {/* Import Grades Excel Modal */}
       {isImportModalOpen && gradebook && (
         <ImportGradesModal
           isOpen={isImportModalOpen}

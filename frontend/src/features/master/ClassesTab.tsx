@@ -6,6 +6,7 @@ import { ClassStudentsModal } from '../gradebook/ClassStudentsModal';
 import { ClassCurriculumModal } from '../academic/ClassCurriculumModal';
 import { usePagination } from '../../hooks/usePagination';
 import { Pagination } from '../../components/Pagination';
+import { formatClassLevel, getLevelColorStyle } from '../../utils/classLevel';
 
 interface ClassesTabProps {
   classes: MasterClass[];
@@ -84,20 +85,39 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           {/* Level Filter Tabs */}
           <div className="flex items-center bg-white border border-slate-300">
-            {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => setLevelFilter(lvl)}
-                className={`px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                  levelFilter === lvl
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`}
-              >
-                {lvl === 'all' ? 'Semua' : `Kelas ${lvl}`}
-              </button>
-            ))}
+            {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => {
+              const isActive = levelFilter === lvl;
+              const activeClass =
+                lvl === 'all'
+                  ? 'bg-slate-800 text-white'
+                  : lvl === 'X'
+                  ? 'bg-blue-600 text-white'
+                  : lvl === 'XI'
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-purple-600 text-white';
+
+              const hoverClass =
+                lvl === 'all'
+                  ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  : lvl === 'X'
+                  ? 'text-blue-700 hover:bg-blue-50 hover:text-blue-900'
+                  : lvl === 'XI'
+                  ? 'text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900'
+                  : 'text-purple-700 hover:bg-purple-50 hover:text-purple-900';
+
+              return (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => setLevelFilter(lvl)}
+                  className={`px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive ? activeClass : hoverClass
+                  }`}
+                >
+                  {lvl === 'all' ? 'Semua' : `Kelas ${formatClassLevel(lvl)}`}
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative">
@@ -154,13 +174,9 @@ export const ClassesTab: React.FC<ClassesTabProps> = ({
                   </td>
                   <td className="py-3 px-4 text-center">
                     <span className={`px-2.5 py-0.5 rounded text-[11px] font-black border ${
-                      c.level === 'X'
-                        ? 'bg-blue-50 text-blue-700 border-blue-200'
-                        : c.level === 'XI'
-                        ? 'bg-purple-50 text-purple-700 border-purple-200'
-                        : 'bg-amber-50 text-amber-700 border-amber-200'
+                      getLevelColorStyle(c.level).badgeLight
                     }`}>
-                      {c.level}
+                      {formatClassLevel(c.level)}
                     </span>
                   </td>
                   <td className="py-3 px-4">

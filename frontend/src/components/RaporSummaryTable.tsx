@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import * as XLSX from 'xlsx';
 import type { StudentRow, LearningObjective, Assignment } from '../types/gradebook';
 import { Search, Copy, Check, Download, FileSpreadsheet } from 'lucide-react';
+import { useApp } from '../hooks/useApp';
 
 interface RaporSummaryTableProps {
   students: StudentRow[];
@@ -16,13 +17,18 @@ export const RaporSummaryTable: React.FC<RaporSummaryTableProps> = ({
   learningObjectives,
   kktp,
   assignment,
-  onOpenStudentsModal,
 }) => {
+  const { fontSize } = useApp();
   const [search, setSearch] = useState('');
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [isExporting, setIsExporting] = useState(false);
 
-  const filtered = students.filter(
+  // Sort students alphabetically by full_name
+  const sortedStudents = useMemo(() => {
+    return [...students].sort((a, b) => a.full_name.localeCompare(b.full_name, 'id'));
+  }, [students]);
+
+  const filtered = sortedStudents.filter(
     (st) =>
       st.full_name.toLowerCase().includes(search.toLowerCase()) ||
       st.nis.includes(search) ||
@@ -202,28 +208,18 @@ export const RaporSummaryTable: React.FC<RaporSummaryTableProps> = ({
       </div>
 
       {/* Rapor Matrix Table */}
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-2xs">
         <div className="overflow-x-auto max-h-[calc(100vh-250px)]">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className={`w-full border-collapse text-left ${
+            fontSize === 'small' ? 'text-[11px]' : fontSize === 'large' ? 'text-sm' : fontSize === 'xlarge' ? 'text-base' : 'text-xs'
+          }`}>
             <thead className="bg-slate-50 sticky top-0 z-20 border-b border-slate-200 text-slate-700">
               <tr className="font-semibold">
                 <th className="px-3 py-2.5 w-12 text-center sticky left-0 bg-slate-50 z-30 border-r border-slate-200">
                   No
                 </th>
-                <th className="px-3 py-2.5 min-w-[200px] sticky left-12 bg-slate-50 z-30 border-r border-slate-200">
-                  <div className="flex items-center justify-between gap-1">
-                    <div>Nama Lengkap Siswa</div>
-                    {onOpenStudentsModal && (
-                      <button
-                        type="button"
-                        onClick={onOpenStudentsModal}
-                        className="text-[10px] px-1.5 py-0.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded font-bold cursor-pointer transition-colors"
-                        title="Tambah atau keluarkan siswa dari kelas ini"
-                      >
-                        + / - Siswa
-                      </button>
-                    )}
-                  </div>
+                <th className="px-3 py-2.5 min-w-[200px] sticky left-12 bg-slate-50 z-30 border-r border-slate-200 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.08)]">
+                  <div>Nama Lengkap Siswa</div>
                 </th>
                 {learningObjectives.map((lo) => (
                   <th
@@ -249,12 +245,12 @@ export const RaporSummaryTable: React.FC<RaporSummaryTableProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
-              {filtered.map((st) => (
-                <tr key={st.student_id} className="hover:bg-slate-50 transition-colors">
-                  <td className="px-3 py-2 text-center font-mono text-slate-400 sticky left-0 bg-white border-r border-slate-200">
-                    {st.roll_number}
+              {filtered.map((st, idx) => (
+                <tr key={st.student_id} className="group hover:bg-slate-50 transition-colors">
+                  <td className="px-3 py-2 text-center font-mono text-slate-400 sticky left-0 bg-white group-hover:bg-slate-50 transition-colors z-10 border-r border-slate-200">
+                    {idx + 1}
                   </td>
-                  <td className="px-3 py-2 sticky left-12 bg-white border-r border-slate-200">
+                  <td className="px-3 py-2 sticky left-12 bg-white group-hover:bg-slate-50 transition-colors z-10 border-r border-slate-200 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.08)]">
                     <div className="font-medium text-slate-900 truncate max-w-[200px]">
                       {st.full_name}
                     </div>

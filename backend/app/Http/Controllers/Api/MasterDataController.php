@@ -190,6 +190,7 @@ class MasterDataController extends Controller
         $total = $query->count();
         $students = $query->orderBy('classes.name')
             ->orderBy('class_students.roll_number')
+            ->orderBy('students.full_name', 'asc')
             ->offset($offset)
             ->limit($limit)
             ->get();
@@ -490,12 +491,17 @@ class MasterDataController extends Controller
             $currentClassStudent = DB::table('class_students')->where('student_id', $id)->first();
             if ($currentClassStudent) {
                 if ($currentClassStudent->class_id !== $validated['class_id']) {
+                    $oldClassId = $currentClassStudent->class_id;
                     $nextRoll = (DB::table('class_students')->where('class_id', $validated['class_id'])->max('roll_number') ?? 0) + 1;
                     DB::table('class_students')->where('student_id', $id)->update([
                         'class_id' => $validated['class_id'],
                         'roll_number' => $nextRoll,
                         'updated_at' => now(),
                     ]);
+                    $this->reorderClassStudents($validated['class_id'], true);
+                    $this->reorderClassStudents($oldClassId, true);
+                } else {
+                    $this->reorderClassStudents($validated['class_id'], true);
                 }
             } else {
                 $nextRoll = (DB::table('class_students')->where('class_id', $validated['class_id'])->max('roll_number') ?? 0) + 1;
@@ -506,6 +512,13 @@ class MasterDataController extends Controller
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
+                $this->reorderClassStudents($validated['class_id'], true);
+            }
+        } else {
+            // If name changed, reorder their existing class if any
+            $currentClassStudent = DB::table('class_students')->where('student_id', $id)->first();
+            if ($currentClassStudent) {
+                $this->reorderClassStudents($currentClassStudent->class_id, true);
             }
         }
 

@@ -89,7 +89,10 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
     try {
       setLoadingInternal(true);
       const res = await fetchClassStudentsForPromotion(classId);
-      setInternalStudents(res);
+      const sorted = (Array.isArray(res) ? res : []).sort((a, b) =>
+        (a.full_name || '').localeCompare(b.full_name || '', 'id', { sensitivity: 'base' })
+      );
+      setInternalStudents(sorted);
     } catch (err: any) {
       console.error('Gagal memuat siswa terdaftar:', err);
     } finally {
@@ -102,7 +105,10 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
       if (!students || students.length === 0) {
         loadEnrolled();
       } else {
-        setInternalStudents(students);
+        const sorted = [...students].sort((a, b) =>
+          (a.full_name || '').localeCompare(b.full_name || '', 'id', { sensitivity: 'base' })
+        );
+        setInternalStudents(sorted);
       }
     }
   }, [isOpen, students, loadEnrolled]);
@@ -248,7 +254,11 @@ export const ClassStudentsModal: React.FC<ClassStudentsModalProps> = ({
   const safeInternal = Array.isArray(internalStudents) ? internalStudents : [];
   const safeAvailable = Array.isArray(availableList) ? availableList : [];
 
-  const filteredEnrolled = safeInternal.filter(
+  const sortedEnrolled = [...safeInternal].sort((a, b) =>
+    (a.full_name || '').localeCompare(b.full_name || '', 'id', { sensitivity: 'base' })
+  );
+
+  const filteredEnrolled = sortedEnrolled.filter(
     (s) =>
       (s.full_name || '').toLowerCase().includes(searchEnrolled.toLowerCase()) ||
       (s.nis || '').toLowerCase().includes(searchEnrolled.toLowerCase()) ||

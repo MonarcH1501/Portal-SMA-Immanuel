@@ -60,7 +60,8 @@ class RaporMiniService
         $students = DB::table('class_students')
             ->join('students', 'class_students.student_id', '=', 'students.id')
             ->where('class_students.class_id', $classId)
-            ->orderBy('class_students.roll_number', 'asc')
+            ->whereNull('students.deleted_at')
+            ->orderBy('students.full_name', 'asc')
             ->select(
                 'students.id as student_id',
                 'students.nis',
@@ -114,9 +115,11 @@ class RaporMiniService
             return !in_array($a->subject_code, $wajibCodes);
         })->values();
 
+        $defaultClassKkm = \App\Http\Controllers\Api\AcademicSetupController::getDefaultKktpByLevel($class->level);
+
         // Helper to calculate score for a subject assignment and student
-        $computeScore = function ($assign, $studentId, $fallbackPostBlock = false) use ($los, $scoresByStudentAndAssignment, $courseGradesByStudentAndAssignment) {
-            $kkm = $assign ? (int)$assign->kktp : 70;
+        $computeScore = function ($assign, $studentId, $fallbackPostBlock = false) use ($los, $scoresByStudentAndAssignment, $courseGradesByStudentAndAssignment, $defaultClassKkm) {
+            $kkm = $assign ? (int)$assign->kktp : $defaultClassKkm;
             $isPostBlock = $assign ? (bool)$assign->is_post_block : $fallbackPostBlock;
 
             $tpScores = [];

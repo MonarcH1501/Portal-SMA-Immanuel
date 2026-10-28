@@ -157,7 +157,7 @@ class PromotionController extends Controller
             ->join('students', 'class_students.student_id', '=', 'students.id')
             ->where('class_students.class_id', $classId)
             ->where('students.status', 'aktif')
-            ->orderBy('class_students.roll_number')
+            ->orderBy('students.full_name', 'asc')
             ->select('students.id', 'students.nis', 'students.nisn', 'students.full_name', 'students.gender', 'class_students.roll_number')
             ->get();
 

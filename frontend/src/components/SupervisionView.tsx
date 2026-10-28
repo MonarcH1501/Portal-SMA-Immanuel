@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { SupervisionData } from '../services/api';
 import { fetchSupervisionOverview } from '../services/api';
 import {
@@ -10,6 +11,7 @@ import {
   Search,
   Filter,
   Upload,
+  ArrowLeft,
 } from 'lucide-react';
 import { ImportGradesModal } from '../features/gradebook';
 
@@ -22,6 +24,7 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
   onInspectAssignment,
   onInspectLegger,
 }) => {
+  const navigate = useNavigate();
   const [data, setData] = useState<SupervisionData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -81,13 +84,23 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
         <div>
           <div className="font-semibold text-xs">Gagal Memuat Supervisi</div>
           <p className="text-xs mt-0.5 text-rose-700">{error}</p>
-          <button
-            type="button"
-            onClick={loadData}
-            className="mt-2 px-2.5 py-1 bg-rose-600 text-white rounded text-xs font-medium hover:bg-rose-700 transition-colors cursor-pointer"
-          >
-            Coba Lagi
-          </button>
+          <div className="flex items-center gap-2 mt-3">
+            <button
+              type="button"
+              onClick={loadData}
+              className="px-2.5 py-1 bg-rose-600 text-white rounded text-xs font-medium hover:bg-rose-700 transition-colors cursor-pointer"
+            >
+              Coba Lagi
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+              className="px-2.5 py-1 bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 rounded text-xs font-medium transition-colors cursor-pointer flex items-center gap-1"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Kembali</span>
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -250,17 +263,17 @@ export const SupervisionView: React.FC<SupervisionViewProps> = ({
                       <div className="w-16 bg-slate-100 rounded-full h-1.5 overflow-hidden">
                         <div
                           className={`h-1.5 rounded-full ${
-                            item.progress_percentage === 100
+                            item.progress_percentage >= 100
                               ? 'bg-emerald-600'
                               : item.progress_percentage > 0
                               ? 'bg-slate-700'
                               : 'bg-slate-300'
                           }`}
-                          style={{ width: `${item.progress_percentage}%` }}
+                          style={{ width: `${Math.min(100, Math.max(0, item.progress_percentage))}%` }}
                         />
                       </div>
                       <span className="text-[11px] font-mono font-medium text-slate-700 w-7 text-right">
-                        {item.progress_percentage}%
+                        {Math.min(100, Math.max(0, item.progress_percentage))}%
                       </span>
                     </div>
                     <div className="text-[10px] text-slate-400 mt-0.5">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Target, CheckCircle2, AlertCircle, X, ShieldAlert } from 'lucide-react';
 import type { Assignment } from '../types/gradebook';
 import { updateAssignmentKkm } from '../services/api';
+import { getDefaultKkmByLevel } from '../utils/classLevel';
 
 interface KkmSettingModalProps {
   assignment: Assignment;
@@ -16,7 +17,7 @@ export const KkmSettingModal: React.FC<KkmSettingModalProps> = ({
   onClose,
   onSuccess,
 }) => {
-  const defaultStandardKkm = 70; // Standar acuan umum kurikulum sekolah
+  const defaultStandardKkm = getDefaultKkmByLevel(assignment.class_level);
   const [isCustom, setIsCustom] = useState<boolean>(assignment.kktp !== defaultStandardKkm);
   const [customKkm, setCustomKkm] = useState<number>(assignment.kktp);
   const [loading, setLoading] = useState<boolean>(false);

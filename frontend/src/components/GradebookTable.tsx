@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import type {
   StudentRow,
   LearningObjective,
@@ -11,6 +11,7 @@ import {
   Plus,
   Minus,
 } from 'lucide-react';
+import { useApp } from '../hooks/useApp';
 
 interface GradebookTableProps {
   students: StudentRow[];
@@ -24,7 +25,7 @@ interface GradebookTableProps {
   };
   onCellChange: (studentId: number, field: string, value: number | null | string) => void;
   onOpenKkmModal?: () => void;
-  onOpenStudentsModal?: () => void;
+  pendingChanges?: Record<string, any>;
 }
 
 export const GradebookTable: React.FC<GradebookTableProps> = ({
@@ -34,8 +35,9 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
   weights,
   onCellChange,
   onOpenKkmModal,
-  onOpenStudentsModal,
+  pendingChanges = {},
 }) => {
+  const { showAlert, showConfirm, fontSize } = useApp();
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'remedial' | 'tuntas'>('all');
 
@@ -106,7 +108,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
 
   const handleAddUh = () => {
     if (uhCount >= 6) {
-      alert('Maksimal 6 kolom Ulangan Harian (UH 1 s.d. UH 6) per TP.');
+      showAlert('Maksimal 6 kolom Ulangan Harian (UH 1 s.d. UH 6) per TP.', 'Batas Kolom', 'warning');
       return;
     }
     const next = uhCount + 1;
@@ -114,9 +116,9 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
     localStorage.setItem(`ski_uh_count_lo_${currentLo.id}`, String(next));
   };
 
-  const handleRemoveUh = () => {
+  const handleRemoveUh = async () => {
     if (uhCount <= 1) {
-      alert('Minimal harus ada 1 kolom Ulangan Harian.');
+      showAlert('Minimal harus ada 1 kolom Ulangan Harian.', 'Batas Kolom', 'warning');
       return;
     }
     const lastLetter = String.fromCharCode(64 + uhCount);
@@ -125,8 +127,9 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
       return uh?.orig !== null && uh?.orig !== undefined;
     });
     if (hasData) {
-      const confirmDel = confirm(
-        `Kolom UH ${uhCount} (${lastLetter}) memiliki nilai pada siswa.\nApakah Anda yakin ingin menyembunyikan kolom ini?`
+      const confirmDel = await showConfirm(
+        `Kolom UH ${uhCount} (${lastLetter}) memiliki nilai pada siswa.\nApakah Anda yakin ingin menyembunyikan kolom ini?`,
+        { title: 'Sembunyikan Kolom UH', confirmLabel: 'Ya, Sembunyikan', type: 'warning' }
       );
       if (!confirmDel) return;
     }
@@ -137,7 +140,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
 
   const handleAddTugas = () => {
     if (tugasCount >= 10) {
-      alert('Maksimal 10 kolom Tugas per TP.');
+      showAlert('Maksimal 10 kolom Tugas per TP.', 'Batas Kolom', 'warning');
       return;
     }
     const next = tugasCount + 1;
@@ -145,9 +148,9 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
     localStorage.setItem(`ski_tugas_count_lo_${currentLo.id}`, String(next));
   };
 
-  const handleRemoveTugas = () => {
+  const handleRemoveTugas = async () => {
     if (tugasCount <= 1) {
-      alert('Minimal harus ada 1 kolom Tugas.');
+      showAlert('Minimal harus ada 1 kolom Tugas.', 'Batas Kolom', 'warning');
       return;
     }
     const lastIdx = tugasCount - 1;
@@ -156,8 +159,9 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
       return score !== null && score !== undefined;
     });
     if (hasData) {
-      const confirmDel = confirm(
-        `Kolom Tugas ${tugasCount} memiliki nilai pada siswa.\nApakah Anda yakin ingin menyembunyikan kolom ini?`
+      const confirmDel = await showConfirm(
+        `Kolom Tugas ${tugasCount} memiliki nilai pada siswa.\nApakah Anda yakin ingin menyembunyikan kolom ini?`,
+        { title: 'Sembunyikan Kolom Tugas', confirmLabel: 'Ya, Sembunyikan', type: 'warning' }
       );
       if (!confirmDel) return;
     }
@@ -180,17 +184,22 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
     const num = parseFloat(rawVal);
     if (isNaN(num)) return;
     if (num < 0) {
-      alert('Nilai tidak boleh bernilai negatif (kurang dari 0)!');
+      showAlert('Nilai tidak boleh bernilai negatif (kurang dari 0)!', 'Nilai Tidak Valid', 'warning');
       return;
     }
     if (num > 100) {
-      alert('Nilai maksimal adalah 100!');
+      showAlert('Nilai maksimal adalah 100!', 'Nilai Tidak Valid', 'warning');
       return;
     }
     onCellChange(studentId, field, num);
   };
 
-  const filteredStudents = students.filter((st) => {
+  // Sort students alphabetically by full_name
+  const sortedStudents = useMemo(() => {
+    return [...students].sort((a, b) => a.full_name.localeCompare(b.full_name, 'id'));
+  }, [students]);
+
+  const filteredStudents = sortedStudents.filter((st) => {
     const matchesSearch =
       st.full_name.toLowerCase().includes(search.toLowerCase()) ||
       st.nis.includes(search) ||
@@ -253,8 +262,17 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
     }
   };
 
+  const fontClass =
+    fontSize === 'small'
+      ? 'text-[11px]'
+      : fontSize === 'large'
+      ? 'text-sm'
+      : fontSize === 'xlarge'
+      ? 'text-base'
+      : 'text-xs';
+
   return (
-    <div className="space-y-4">
+    <div className={`space-y-4 ${fontClass}`}>
       {/* 1. Header Informasi TP yang Sedang Diisi */}
       <div className="bg-white border-2 border-blue-200 rounded-xl p-4 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
@@ -292,8 +310,8 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
         </div>
       </div>
 
-      {/* 3. Toolbar Pencarian & Filter Siswa */}
-      <div className="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      {/* 2. Toolbar Pencarian & Filter Siswa */}
+      <div className="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
         {/* Search Input */}
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -348,30 +366,18 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
         </div>
       </div>
 
-      {/* 4. Tabel Nilai Bersih & Jelas (Excel-Like Grid) */}
+      {/* 3. Tabel Nilai Bersih & Jelas (Excel-Like Grid) */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="overflow-x-auto max-h-[calc(100vh-290px)]">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full border-collapse text-left">
             {/* Header Level 1 */}
             <thead className="bg-slate-50 sticky top-0 z-20 border-b border-slate-300 select-none">
-              <tr className="border-b border-slate-200 text-slate-700 font-bold">
+              <tr className="border-b border-slate-200 text-slate-700 font-bold text-xs">
                 <th rowSpan={2} className="px-3 py-3 w-12 text-center sticky left-0 bg-slate-100 z-30 border-r border-slate-300">
                   No
                 </th>
-                <th rowSpan={2} className="px-4 py-3 min-w-[210px] sticky left-12 bg-slate-100 z-30 border-r border-slate-300">
-                  <div className="flex items-center justify-between gap-1">
-                    <div>Nama Lengkap Siswa</div>
-                    {onOpenStudentsModal && (
-                      <button
-                        type="button"
-                        onClick={onOpenStudentsModal}
-                        className="text-[10px] px-1.5 py-0.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded font-bold cursor-pointer transition-colors"
-                        title="Tambah atau keluarkan siswa dari kelas ini"
-                      >
-                        + / - Siswa
-                      </button>
-                    )}
-                  </div>
+                <th rowSpan={2} className="px-4 py-3 min-w-[210px] sticky left-12 bg-slate-100 z-30 border-r border-slate-300 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.08)]">
+                  <div>Nama Lengkap Siswa</div>
                 </th>
                 
                 {/* Manual Input Section: UH */}
@@ -434,19 +440,28 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                   </div>
                 </th>
 
-                {/* Auto Calculated: Nilai Harian */}
-                <th rowSpan={2} className="px-2 py-3 text-center bg-blue-50/70 text-blue-950 border-r border-slate-300 font-bold min-w-[75px]">
-                  <div>Nilai TP</div>
+                {/* Formula: Rata-Rata Nilai Harian (TP) */}
+                <th rowSpan={2} className="px-3 py-3 text-center bg-blue-50 text-blue-950 font-bold border-r border-slate-300 w-24">
+                  <div className="flex flex-col items-center">
+                    <span>Nilai Harian</span>
+                    <span className="text-[10px] text-blue-700 font-normal">
+                      ({Math.round(weights.tp_daily * 100)}%)
+                    </span>
+                  </div>
                 </th>
 
-                {/* Manual Input: Ujian Blok */}
-                <th rowSpan={2} className="px-2 py-3 text-center bg-white border-r border-slate-300 font-bold min-w-[85px] text-slate-900">
-                  <div>Ujian Blok</div>
-                  <div className="text-[10px] text-blue-600 font-semibold">({Math.round(weights.block * 100)}%)</div>
+                {/* Manual Input Section: Ujian Blok */}
+                <th rowSpan={2} className="px-3 py-3 text-center bg-white text-slate-900 font-bold border-r border-slate-300 w-24">
+                  <div className="flex flex-col items-center">
+                    <span>Ujian Blok</span>
+                    <span className="text-[10px] text-slate-500 font-normal">
+                      ({Math.round(weights.block * 100)}%)
+                    </span>
+                  </div>
                 </th>
 
-                {/* Auto Calculated: Nilai Akhir */}
-                <th rowSpan={2} className="px-3 py-3 text-center bg-blue-100/80 text-blue-950 border-r border-slate-300 font-black min-w-[85px]">
+                {/* Formula: Nilai Akhir TP */}
+                <th rowSpan={2} className="px-3 py-3 text-center bg-blue-100 text-blue-950 font-black border-r border-slate-300 w-24">
                   <div>Nilai Akhir</div>
                 </th>
 
@@ -496,15 +511,15 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                 return (
                   <tr
                     key={st.student_id}
-                    className="hover:bg-blue-50/30 transition-colors"
+                    className="group hover:bg-blue-50/30 transition-colors"
                   >
                     {/* No */}
-                    <td className="px-2 py-2 text-center font-mono text-slate-400 sticky left-0 bg-white border-r border-slate-300">
-                      {st.roll_number}
+                    <td className="px-2 py-2 text-center font-mono text-slate-400 sticky left-0 bg-white group-hover:bg-blue-50/50 transition-colors z-10 border-r border-slate-300">
+                      {idx + 1}
                     </td>
 
                     {/* Nama Siswa */}
-                    <td className="px-3 py-2 sticky left-12 bg-white border-r border-slate-300">
+                    <td className="px-3 py-2 sticky left-12 bg-white group-hover:bg-blue-50/50 transition-colors z-10 border-r border-slate-300 shadow-[2px_0_4px_-1px_rgba(0,0,0,0.08)]">
                       <div className="font-semibold text-slate-900 truncate max-w-[210px]" title={st.full_name}>
                         {st.full_name}
                       </div>
@@ -517,6 +532,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                     {uhLetters.map((letter, i) => {
                       const uhData = sc.uh_scores?.[letter] || { orig: null, rem1: null, rem2: null };
                       const colKey = `uh_${letter.toLowerCase()}_orig`;
+                      const isPending = Boolean(pendingChanges[`${st.student_id}_${currentLo.id}_${colKey}`]);
 
                       return (
                         <td key={letter} className="px-1 py-1 text-center border-r border-slate-200">
@@ -532,8 +548,10 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                                 handleCellInputChange(st.student_id, colKey, e.target.value)
                               }
                               onKeyDown={(e) => handleKeyDown(e, idx, colKey)}
-                              className={`w-13 h-8 text-center font-mono text-xs rounded border transition-colors focus:outline-hidden ${
-                                uhData.orig !== null && uhData.orig < kktp
+                              className={`w-13 h-8 text-center font-mono rounded border transition-colors focus:outline-hidden ${
+                                isPending
+                                  ? 'bg-amber-50 text-amber-900 border-amber-400 ring-2 ring-amber-300/60 font-bold'
+                                  : uhData.orig !== null && uhData.orig < kktp
                                   ? 'bg-rose-50 text-rose-700 border-rose-300 font-bold focus:border-rose-500 focus:ring-1 focus:ring-rose-200'
                                   : 'bg-white text-slate-900 border-slate-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-100'
                               }`}
@@ -569,6 +587,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                     {Array.from({ length: tugasCount }).map((_, tIdx) => {
                       const colKey = `tugas_${tIdx}`;
                       const val = assignments[tIdx];
+                      const isPending = Boolean(pendingChanges[`${st.student_id}_${currentLo.id}_${colKey}`]);
 
                       return (
                         <td key={tIdx} className="px-1 py-1 text-center border-r border-slate-200">
@@ -583,7 +602,11 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                               handleCellInputChange(st.student_id, colKey, e.target.value)
                             }
                             onKeyDown={(e) => handleKeyDown(e, idx, colKey)}
-                            className="w-13 h-8 text-center font-mono text-xs rounded border border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:ring-1 focus:ring-blue-100 focus:outline-hidden"
+                            className={`w-13 h-8 text-center font-mono rounded border transition-colors focus:outline-hidden ${
+                              isPending
+                                ? 'bg-amber-50 text-amber-900 border-amber-400 ring-2 ring-amber-300/60 font-bold'
+                                : 'border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:ring-1 focus:ring-blue-100'
+                            }`}
                             placeholder="-"
                           />
                         </td>
@@ -601,49 +624,69 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                     </td>
 
                     {/* Ujian Blok (Manual Input) */}
-                    <td className="px-1 py-1 text-center border-r border-slate-300">
-                      <input
-                        type="number"
-                        min="0"
-                        max="100"
-                        data-row={idx}
-                        data-col="block_score"
-                        value={sc.block_score !== null ? sc.block_score : ''}
-                        onChange={(e) =>
-                          handleCellInputChange(st.student_id, 'block_score', e.target.value)
-                        }
-                        onKeyDown={(e) => handleKeyDown(e, idx, 'block_score')}
-                        className="w-14 h-8 text-center font-mono font-semibold rounded border border-slate-300 bg-white text-slate-900 text-xs focus:border-blue-600 focus:ring-1 focus:ring-blue-100 focus:outline-hidden"
-                        placeholder="-"
-                      />
-                    </td>
+                    {(() => {
+                      const isPending = Boolean(pendingChanges[`${st.student_id}_${currentLo.id}_block_score`]);
+                      return (
+                        <td className="px-1 py-1 text-center border-r border-slate-300">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            data-row={idx}
+                            data-col="block_score"
+                            value={sc.block_score !== null ? sc.block_score : ''}
+                            onChange={(e) =>
+                              handleCellInputChange(st.student_id, 'block_score', e.target.value)
+                            }
+                            onKeyDown={(e) => handleKeyDown(e, idx, 'block_score')}
+                            className={`w-14 h-8 text-center font-mono font-semibold rounded border transition-colors focus:outline-hidden ${
+                              isPending
+                                ? 'bg-amber-50 text-amber-900 border-amber-400 ring-2 ring-amber-300/60 font-bold'
+                                : 'border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:ring-1 focus:ring-blue-100'
+                            }`}
+                            placeholder="-"
+                          />
+                        </td>
+                      );
+                    })()}
 
                     {/* Nilai Akhir TP (Otomatis) */}
                     <td className={`px-2 py-1 text-center font-mono font-black text-sm border-r border-slate-300 bg-blue-100/50 ${
                       sc.tp_final_score !== null && sc.tp_final_score >= kktp
                         ? 'text-blue-950'
                         : sc.tp_final_score !== null
-                        ? 'text-rose-700 bg-rose-50/60'
+                        ? 'text-rose-700 bg-rose-50/80'
                         : 'text-slate-400'
                     }`}>
                       {sc.tp_final_score !== null ? sc.tp_final_score : '-'}
                     </td>
 
                     {/* Predikat */}
-                    <td className="px-2 py-1 text-center">
-                      <span className={`inline-block px-2 py-0.5 text-xs font-bold rounded border ${getPredicateBadgeColor(sc.predicate)}`}>
+                    <td className="px-1.5 py-1 text-center border-slate-200">
+                      <span className={`inline-block px-2 py-0.5 rounded text-xs font-black border ${getPredicateBadgeColor(sc.predicate)}`}>
                         {sc.predicate || '-'}
                       </span>
                     </td>
                   </tr>
                 );
               })}
+
+              {filteredStudents.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={uhCount + tugasCount + 6}
+                    className="py-12 text-center text-slate-400 font-medium"
+                  >
+                    Tidak ada siswa yang sesuai dengan filter pencarian.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
       </div>
 
-      {/* Remedial Modal */}
+      {/* Remedial Modal Component */}
       {modalState.isOpen && modalState.student && (
         <RemedialModal
           isOpen={modalState.isOpen}
@@ -660,10 +703,12 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
             }
           }
           onSave={(scores: UhScoreItem) => {
-            const prefix = `uh_${modalState.uhKey.toLowerCase()}`;
-            onCellChange(modalState.student!.student_id, `${prefix}_orig`, scores.orig);
-            onCellChange(modalState.student!.student_id, `${prefix}_rem1`, scores.rem1);
-            onCellChange(modalState.student!.student_id, `${prefix}_rem2`, scores.rem2);
+            if (!modalState.student) return;
+            const sId = modalState.student.student_id;
+            const uKey = modalState.uhKey.toLowerCase();
+            onCellChange(sId, `uh_${uKey}_orig`, scores.orig);
+            onCellChange(sId, `uh_${uKey}_rem1`, scores.rem1);
+            onCellChange(sId, `uh_${uKey}_rem2`, scores.rem2);
           }}
         />
       )}

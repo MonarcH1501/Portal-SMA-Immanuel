@@ -11,7 +11,7 @@ export const AppLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { currentUser, logout } = useAuth();
-  const { assignments, activeAssignment, saveStatus, openKkmModal } = useApp();
+  const { assignments, activeAssignment, saveStatus, openKkmModal, fontSize } = useApp();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -177,7 +177,18 @@ export const AppLayout: React.FC = () => {
           )}
         </div>
 
-        <main className="flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 print:p-0 print:m-0 print:overflow-visible print:h-auto print:block print:space-y-0">
+        <main
+          data-font-size={fontSize}
+          className={`flex-1 overflow-y-auto p-3 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 print:p-0 print:m-0 print:overflow-visible print:h-auto print:block print:space-y-0 ${
+            fontSize === 'small'
+              ? 'text-xs'
+              : fontSize === 'large'
+              ? 'text-base'
+              : fontSize === 'xlarge'
+              ? 'text-lg'
+              : 'text-sm'
+          }`}
+        >
           <Outlet />
         </main>
       </div>

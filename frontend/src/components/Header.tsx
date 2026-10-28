@@ -8,9 +8,12 @@ import {
   AlertCircle,
   Settings2,
   KeyRound,
+  Type,
 } from 'lucide-react';
 import type { Assignment, User } from '../types/gradebook';
 import type { NavTab } from './Sidebar';
+import { useApp } from '../hooks/useApp';
+import { getDefaultKkmByLevel } from '../utils/classLevel';
 
 interface HeaderProps {
   currentUser: User;
@@ -39,6 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenKkmModal,
   onOpenChangePassword,
 }) => {
+  const { fontSize, setFontSize } = useApp();
+
   const getNavTitle = (nav: NavTab) => {
     switch (nav) {
       case 'dashboard':
@@ -125,7 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="hidden sm:flex items-center gap-1.5 text-xs text-blue-900 font-semibold px-2 py-0.5 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded cursor-pointer transition-colors shadow-2xs shrink-0"
                   >
                     <span>KKM: <strong>{assignment.kktp}</strong></span>
-                    {assignment.kktp !== 70 ? (
+                    {assignment.kktp !== getDefaultKkmByLevel(assignment.class_level) ? (
                       <span className="text-[10px] text-blue-800 font-normal bg-blue-200/70 px-1 py-0.2 rounded font-medium">
                         Kesepakatan
                       </span>
@@ -155,7 +160,60 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Right: Actions & Sync Status */}
-      <div className="flex items-center gap-2.5 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Font Size Selector */}
+        <div className="flex items-center gap-0.5 bg-slate-100 border border-slate-200 rounded-lg p-0.5" title="Atur ukuran font">
+          <Type className="w-3 h-3 text-slate-400 ml-1 hidden sm:inline shrink-0" />
+          <button
+            type="button"
+            onClick={() => setFontSize('small')}
+            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+              fontSize === 'small'
+                ? 'bg-blue-600 text-white shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+            }`}
+            title="Ukuran Font Kecil"
+          >
+            Kecil
+          </button>
+          <button
+            type="button"
+            onClick={() => setFontSize('medium')}
+            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+              fontSize === 'medium'
+                ? 'bg-blue-600 text-white shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+            }`}
+            title="Ukuran Font Sedang (Default)"
+          >
+            Sedang
+          </button>
+          <button
+            type="button"
+            onClick={() => setFontSize('large')}
+            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+              fontSize === 'large'
+                ? 'bg-blue-600 text-white shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+            }`}
+            title="Ukuran Font Besar"
+          >
+            Besar
+          </button>
+          <button
+            type="button"
+            onClick={() => setFontSize('xlarge')}
+            className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
+              fontSize === 'xlarge'
+                ? 'bg-blue-600 text-white shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+            }`}
+            title="Ukuran Font Ekstra Besar"
+          >
+            Ekstra
+          </button>
+        </div>
+
         {onOpenChangePassword && (
           <button
             type="button"

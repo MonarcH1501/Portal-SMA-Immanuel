@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { usePagination } from '../../hooks/usePagination';
 import { Pagination } from '../../components/Pagination';
+import { formatClassLevel, getLevelColorStyle } from '../../utils/classLevel';
 
 interface KurikulumDashboardProps {
   levelStats: { X: number; XI: number; XII: number };
@@ -19,6 +20,7 @@ interface KurikulumDashboardProps {
   classSummaries: ClassSummary[];
   onSelectClassModal: (summary: ClassSummary) => void;
   onOpenLegger: (classId: number) => void;
+  canViewLegger?: (summary: ClassSummary) => boolean;
 }
 
 export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
@@ -28,6 +30,7 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
   classSummaries,
   onSelectClassModal,
   onOpenLegger,
+  canViewLegger,
 }) => {
   const {
     currentPage,
@@ -65,44 +68,44 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
 
           {/* Horizontal Bar Chart per Tingkat */}
           <div className="space-y-3.5 pt-1">
-            {/* Tingkat X */}
+            {/* Tingkat 10 */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-800">Kelas X ({countX} Kelas)</span>
-                <span className="font-mono font-bold text-blue-900">{levelStats.X}% Selesai</span>
+                <span className="font-semibold text-slate-800">Kelas 10 ({countX} Kelas)</span>
+                <span className="font-mono font-bold text-blue-900">{Math.min(100, Math.max(0, levelStats.X))}% Selesai</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
                 <div
                   className="h-full bg-blue-600 transition-all duration-500 rounded-full"
-                  style={{ width: `${Math.max(levelStats.X, 4)}%` }}
+                  style={{ width: `${Math.min(100, Math.max(levelStats.X, 4))}%` }}
                 />
               </div>
             </div>
 
-            {/* Tingkat XI */}
+            {/* Tingkat 11 */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-800">Kelas XI ({countXI} Kelas)</span>
-                <span className="font-mono font-bold text-blue-900">{levelStats.XI}% Selesai</span>
+                <span className="font-semibold text-slate-800">Kelas 11 ({countXI} Kelas)</span>
+                <span className="font-mono font-bold text-emerald-900">{Math.min(100, Math.max(0, levelStats.XI))}% Selesai</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
                 <div
-                  className="h-full bg-blue-600 transition-all duration-500 rounded-full"
-                  style={{ width: `${Math.max(levelStats.XI, 4)}%` }}
+                  className="h-full bg-emerald-600 transition-all duration-500 rounded-full"
+                  style={{ width: `${Math.min(100, Math.max(levelStats.XI, 4))}%` }}
                 />
               </div>
             </div>
 
-            {/* Tingkat XII */}
+            {/* Tingkat 12 */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-800">Kelas XII ({countXII} Kelas)</span>
-                <span className="font-mono font-bold text-blue-900">{levelStats.XII}% Selesai</span>
+                <span className="font-semibold text-slate-800">Kelas 12 ({countXII} Kelas)</span>
+                <span className="font-mono font-bold text-purple-900">{Math.min(100, Math.max(0, levelStats.XII))}% Selesai</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
                 <div
-                  className="h-full bg-blue-600 transition-all duration-500 rounded-full"
-                  style={{ width: `${Math.max(levelStats.XII, 4)}%` }}
+                  className="h-full bg-purple-600 transition-all duration-500 rounded-full"
+                  style={{ width: `${Math.min(100, Math.max(levelStats.XII, 4))}%` }}
                 />
               </div>
             </div>
@@ -177,17 +180,19 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
-              {paginatedClassSummaries.map((c, index) => (
-                <tr key={c.class_id} className="hover:bg-blue-50/30 transition-colors">
-                  <td className="py-3 px-3 text-center text-slate-400 font-mono">
-                    {(currentPage - 1) * pageSize + index + 1}
-                  </td>
-                  <td className="py-3 px-3 font-medium text-slate-600">Tingkat {c.class_level}</td>
-                  <td className="py-3 px-3">
-                    <span className="px-2.5 py-1 bg-blue-700 text-white font-bold text-xs rounded-md shadow-2xs">
-                      Kelas {c.class_name}
-                    </span>
-                  </td>
+              {paginatedClassSummaries.map((c, index) => {
+                const style = getLevelColorStyle(c.class_level);
+                return (
+                  <tr key={c.class_id} className={`${style.hoverRow} transition-colors`}>
+                    <td className="py-3 px-3 text-center text-slate-400 font-mono">
+                      {(currentPage - 1) * pageSize + index + 1}
+                    </td>
+                    <td className="py-3 px-3 font-semibold text-slate-700">Tingkat {formatClassLevel(c.class_level)}</td>
+                    <td className="py-3 px-3">
+                      <span className={`px-2.5 py-1 ${style.badge} font-bold text-xs rounded-md shadow-2xs`}>
+                        Kelas {c.class_name}
+                      </span>
+                    </td>
                   <td className="py-3 px-3 text-center font-semibold text-slate-800">
                     {c.total_students} Siswa
                   </td>
@@ -197,18 +202,18 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
                         <span className="font-semibold text-slate-700">
                           {c.completed_subjects} dari {c.total_subjects} Mapel Lengkap
                         </span>
-                        <span className="font-mono font-bold text-blue-900">{c.avg_progress}%</span>
+                        <span className="font-mono font-bold text-blue-900">{Math.min(100, Math.max(0, c.avg_progress))}%</span>
                       </div>
                       <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
-                            c.avg_progress === 100
+                            c.avg_progress >= 100
                               ? 'bg-emerald-600'
                               : c.avg_progress > 0
                               ? 'bg-blue-600'
                               : 'bg-slate-300'
                           }`}
-                          style={{ width: `${c.avg_progress}%` }}
+                          style={{ width: `${Math.min(100, Math.max(0, c.avg_progress))}%` }}
                         />
                       </div>
                     </div>
@@ -245,19 +250,22 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
                         <Layers className="w-3 h-3 text-blue-600" />
                         <span>Cek Mapel ({c.total_subjects})</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onOpenLegger(c.class_id)}
-                        className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-[11px] font-semibold transition-colors cursor-pointer border border-slate-200 flex items-center gap-1"
-                        title="Buka Legger"
-                      >
-                        <GraduationCap className="w-3 h-3" />
-                        <span>Legger</span>
-                      </button>
+                      {(!canViewLegger || canViewLegger(c)) && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenLegger(c.class_id)}
+                          className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-[11px] font-semibold transition-colors cursor-pointer border border-slate-200 flex items-center gap-1"
+                          title="Buka Legger"
+                        >
+                          <GraduationCap className="w-3 h-3" />
+                          <span>Legger</span>
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
-              ))}
+              );
+            })}
 
               {classSummaries.length === 0 && (
                 <tr>

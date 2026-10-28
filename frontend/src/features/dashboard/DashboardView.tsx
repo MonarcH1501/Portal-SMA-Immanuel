@@ -5,6 +5,7 @@ import type { ClassSummary } from './types';
 import { KurikulumDashboard } from './KurikulumDashboard';
 import { TeacherDashboard } from './TeacherDashboard';
 import { ClassDetailModal } from './ClassDetailModal';
+import { formatClassLevel } from '../../utils/classLevel';
 import {
   GraduationCap,
   BarChart2,
@@ -62,6 +63,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           class_id: c.id,
           class_name: c.name,
           class_level: c.level,
+          homeroom_teacher_id: (c as any).homeroom_teacher_id,
           total_students: c.total_students,
           total_subjects: 0,
           completed_subjects: 0,
@@ -102,8 +104,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     });
 
     const result = Array.from(map.values()).map((summary) => {
-      const sumProg = summary.subjects.reduce((acc, s) => acc + s.progress_percentage, 0);
-      summary.avg_progress = summary.total_subjects > 0 ? Math.round(sumProg / summary.total_subjects) : 0;
+      const sumProg = summary.subjects.reduce((acc, s) => acc + Math.min(100, Math.max(0, s.progress_percentage)), 0);
+      summary.avg_progress = summary.total_subjects > 0 ? Math.min(100, Math.max(0, Math.round(sumProg / summary.total_subjects))) : 0;
 
       const scored = summary.subjects.filter((s) => s.average_score !== null);
       if (scored.length > 0) {
@@ -131,8 +133,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     const getProg = (lvl: string) => {
       const items = supervisionData.progress_list.filter((s) => s.class_level === lvl);
       if (items.length === 0) return 0;
-      const sum = items.reduce((acc, s) => acc + s.progress_percentage, 0);
-      return Math.round(sum / items.length);
+      const sum = items.reduce((acc, s) => acc + Math.min(100, Math.max(0, s.progress_percentage)), 0);
+      return Math.min(100, Math.max(0, Math.round(sum / items.length)));
     };
     return {
       X: getProg('X'),
@@ -187,6 +189,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       (a) => a.homeroom_teacher_id != null && Number(a.homeroom_teacher_id) === Number(currentUser.id)
     );
   }, [assignments, currentUser.id]);
+
+  const canViewClassLegger = (classId: number, homeroomTeacherId?: number | null) => {
+    if (['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(currentUser.role)) {
+      return true;
+    }
+    if (currentUser.role === 'wali_kelas') {
+      if (homeroomTeacherId && Number(homeroomTeacherId) === Number(currentUser.id)) {
+        return true;
+      }
+      if (homeroomAssignment && Number(homeroomAssignment.class_id) === Number(classId)) {
+        return true;
+      }
+    }
+    return false;
+  };
 
   const getRoleTitle = (role: string) => {
     switch (role) {
@@ -259,20 +276,41 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 2. Toolbar Filter & Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-2.5">
         <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-          {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => (
-            <button
-              key={lvl}
-              type="button"
-              onClick={() => setSelectedLevel(lvl)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                selectedLevel === lvl
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-              }`}
-            >
-              {lvl === 'all' ? `Semua (${levelCounts.all} Kelas)` : `Kelas ${lvl} (${levelCounts[lvl]})`}
-            </button>
-          ))}
+          {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => {
+            const label = lvl === 'all' ? `Semua (${levelCounts.all} Kelas)` : `Kelas ${formatClassLevel(lvl)} (${levelCounts[lvl]})`;
+            const isActive = selectedLevel === lvl;
+
+            const activeClass =
+              lvl === 'all'
+                ? 'bg-slate-800 text-white shadow-xs'
+                : lvl === 'X'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : lvl === 'XI'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'bg-purple-600 text-white shadow-xs';
+
+            const inactiveClass =
+              lvl === 'all'
+                ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                : lvl === 'X'
+                ? 'text-blue-700 hover:bg-blue-50 hover:text-blue-900 border border-blue-200/60'
+                : lvl === 'XI'
+                ? 'text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900 border border-emerald-200/60'
+                : 'text-purple-700 hover:bg-purple-50 hover:text-purple-900 border border-purple-200/60';
+
+            return (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setSelectedLevel(lvl)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  isActive ? activeClass : inactiveClass
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -325,17 +363,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <KurikulumDashboard
           levelStats={levelStats}
           subjectDistribution={subjectDistribution}
-          overallCompletion={supervisionData?.kpis?.overall_completion || 0}
+          overallCompletion={Math.min(100, Math.max(0, supervisionData?.kpis?.overall_completion || 0))}
           classSummaries={filteredClassSummaries}
           onSelectClassModal={setSelectedClassModal}
           onOpenLegger={onOpenLegger}
+          canViewLegger={(c) => canViewClassLegger(c.class_id, c.homeroom_teacher_id)}
         />
       ) : (
         <TeacherDashboard
           assignments={filteredTeacherAssignments}
           viewMode={viewMode}
           onOpenGradebook={onOpenGradebook}
-          onOpenLegger={onOpenLegger}
         />
       )}
 
@@ -345,6 +383,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         onClose={() => setSelectedClassModal(null)}
         onOpenGradebook={onOpenGradebook}
         onOpenLegger={onOpenLegger}
+        canViewLegger={selectedClassModal ? canViewClassLegger(selectedClassModal.class_id, selectedClassModal.homeroom_teacher_id) : false}
       />
     </div>
   );

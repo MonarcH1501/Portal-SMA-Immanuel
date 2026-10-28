@@ -4,6 +4,7 @@ export interface ClassSummary {
   class_id: number;
   class_name: string;
   class_level: string;
+  homeroom_teacher_id?: number | null;
   total_students: number;
   total_subjects: number;
   completed_subjects: number;

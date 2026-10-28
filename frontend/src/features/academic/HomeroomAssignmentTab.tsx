@@ -13,6 +13,7 @@ import {
 } from '../../services/academicService';
 import { usePagination } from '../../hooks/usePagination';
 import { Pagination } from '../../components/Pagination';
+import { formatClassLevel, getLevelColorStyle } from '../../utils/classLevel';
 
 interface HomeroomClassItem {
   id: number;
@@ -257,20 +258,39 @@ export const HomeroomAssignmentTab: React.FC<HomeroomAssignmentTabProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             {/* Level Tabs */}
             <div className="flex items-center bg-slate-100 p-1 rounded-lg">
-              {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => setLevelFilter(lvl)}
-                  className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
-                    levelFilter === lvl
-                      ? 'bg-white text-blue-700 shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {lvl === 'all' ? 'Semua Tingkat' : `Kelas ${lvl}`}
-                </button>
-              ))}
+              {(['all', 'X', 'XI', 'XII'] as const).map((lvl) => {
+                const isActive = levelFilter === lvl;
+                const activeClass =
+                  lvl === 'all'
+                    ? 'bg-white text-slate-800 shadow-2xs'
+                    : lvl === 'X'
+                    ? 'bg-blue-600 text-white shadow-2xs'
+                    : lvl === 'XI'
+                    ? 'bg-emerald-600 text-white shadow-2xs'
+                    : 'bg-purple-600 text-white shadow-2xs';
+
+                const hoverClass =
+                  lvl === 'all'
+                    ? 'text-slate-600 hover:text-slate-900'
+                    : lvl === 'X'
+                    ? 'text-blue-700 hover:bg-blue-50'
+                    : lvl === 'XI'
+                    ? 'text-emerald-700 hover:bg-emerald-50'
+                    : 'text-purple-700 hover:bg-purple-50';
+
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setLevelFilter(lvl)}
+                    className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+                      isActive ? activeClass : hoverClass
+                    }`}
+                  >
+                    {lvl === 'all' ? 'Semua Tingkat' : `Kelas ${formatClassLevel(lvl)}`}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Academic Year Filter */}
@@ -374,13 +394,9 @@ export const HomeroomAssignmentTab: React.FC<HomeroomAssignmentTabProps> = ({
                       </td>
                       <td className="py-3 px-4 text-center">
                         <span className={`px-2 py-0.5 rounded text-[11px] font-black border ${
-                          c.level === 'X'
-                            ? 'bg-blue-50 text-blue-700 border-blue-200'
-                            : c.level === 'XI'
-                            ? 'bg-purple-50 text-purple-700 border-purple-200'
-                            : 'bg-amber-50 text-amber-700 border-amber-200'
+                          getLevelColorStyle(c.level).badgeLight
                         }`}>
-                          {c.level}
+                          {formatClassLevel(c.level)}
                         </span>
                       </td>
                       <td className="py-3 px-4 font-medium text-slate-700">

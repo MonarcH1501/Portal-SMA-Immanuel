@@ -1,18 +1,26 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import type { LeggerData } from '../types/gradebook';
 import { fetchLegger } from '../services/leggerService';
 import { fetchSetupData } from '../services/academicService';
 import { useAuth } from '../hooks/useAuth';
 import { useApp } from '../hooks/useApp';
 import { LeggerView } from '../features/legger';
-import { RefreshCw, AlertCircle } from 'lucide-react';
+import { RefreshCw, AlertCircle, ArrowLeft } from 'lucide-react';
 
 export const LeggerPage: React.FC = () => {
   const { classId } = useParams<{ classId?: string }>();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { assignments } = useApp();
+
+  const isPrivileged = ['super_admin', 'admin', 'waka_kurikulum', 'kurikulum', 'kepsek'].includes(currentUser?.role || '');
+  const isWaliKelas = currentUser?.role === 'wali_kelas';
+
+  // Guru mapel biasa tidak berhak mengakses halaman Legger
+  if (currentUser && !isPrivileged && !isWaliKelas) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const [leggerData, setLeggerData] = useState<LeggerData | null>(null);
   const [classesList, setClassesList] = useState<Array<{ id: number; name: string; academic_year?: string }>>([]);
@@ -91,12 +99,23 @@ export const LeggerPage: React.FC = () => {
         <div>
           <div className="font-bold text-sm">Gagal Memuat Legger</div>
           <div className="text-xs mt-0.5">{error}</div>
-          <button
-            onClick={() => loadData(classId ? parseInt(classId, 10) : 1)}
-            className="mt-2 px-3 py-1 bg-rose-600 text-white rounded-md text-xs font-semibold hover:bg-rose-700 transition-colors cursor-pointer"
-          >
-            Coba Lagi
-          </button>
+          <div className="flex items-center gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => loadData(classId ? parseInt(classId, 10) : 1)}
+              className="px-3 py-1.5 bg-rose-600 text-white rounded-md text-xs font-semibold hover:bg-rose-700 transition-colors cursor-pointer"
+            >
+              Coba Lagi
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/dashboard')}
+              className="px-3 py-1.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Kembali</span>
+            </button>
+          </div>
         </div>
       </div>
     );

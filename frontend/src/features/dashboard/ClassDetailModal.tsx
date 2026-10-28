@@ -16,6 +16,7 @@ interface ClassDetailModalProps {
   onClose: () => void;
   onOpenGradebook: (assignmentId: number) => void;
   onOpenLegger: (classId: number) => void;
+  canViewLegger?: boolean;
 }
 
 export const ClassDetailModal: React.FC<ClassDetailModalProps> = ({
@@ -23,6 +24,7 @@ export const ClassDetailModal: React.FC<ClassDetailModalProps> = ({
   onClose,
   onOpenGradebook,
   onOpenLegger,
+  canViewLegger = true,
 }) => {
   const navigate = useNavigate();
   if (!classSummary) return null;
@@ -95,17 +97,17 @@ export const ClassDetailModal: React.FC<ClassDetailModalProps> = ({
                       <div className="w-16 bg-slate-100 rounded-full h-1.5 overflow-hidden">
                         <div
                           className={`h-full rounded-full ${
-                            sub.progress_percentage === 100
+                            sub.progress_percentage >= 100
                               ? 'bg-emerald-600'
                               : sub.progress_percentage > 0
                               ? 'bg-blue-600'
                               : 'bg-slate-300'
                           }`}
-                          style={{ width: `${sub.progress_percentage}%` }}
+                          style={{ width: `${Math.min(100, Math.max(0, sub.progress_percentage))}%` }}
                         />
                       </div>
                       <span className="text-[10px] font-mono font-bold text-slate-700">
-                        {sub.progress_percentage}%
+                        {Math.min(100, Math.max(0, sub.progress_percentage))}%
                       </span>
                     </div>
                   </td>
@@ -149,18 +151,20 @@ export const ClassDetailModal: React.FC<ClassDetailModalProps> = ({
         {/* Modal Footer */}
         <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                const classId = classSummary.class_id;
-                onClose();
-                onOpenLegger(classId);
-              }}
-              className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <GraduationCap className="w-4 h-4 text-blue-700" />
-              <span>Buku Leger</span>
-            </button>
+            {canViewLegger && (
+              <button
+                type="button"
+                onClick={() => {
+                  const classId = classSummary.class_id;
+                  onClose();
+                  onOpenLegger(classId);
+                }}
+                className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+              >
+                <GraduationCap className="w-4 h-4 text-blue-700" />
+                <span>Buku Leger</span>
+              </button>
+            )}
 
             <button
               type="button"

@@ -24,6 +24,7 @@ export interface Assignment {
   class_name: string;
   class_level: string;
   class_unit: string;
+  total_students?: number;
   homeroom_teacher_id?: number | null;
   homeroom_teacher_name?: string | null;
   subject_name: string;

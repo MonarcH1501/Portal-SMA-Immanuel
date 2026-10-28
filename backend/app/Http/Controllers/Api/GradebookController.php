@@ -62,7 +62,8 @@ class GradebookController extends Controller
                 'subjects.code as subject_code',
                 'users.name as teacher_name',
                 'academic_years.code as academic_year',
-                'academic_years.semester'
+                'academic_years.semester',
+                DB::raw('(SELECT COUNT(*) FROM class_students WHERE class_students.class_id = course_assignments.class_id) as total_students')
             );
 
         // Role-based scoping if user header/query is present
@@ -158,7 +159,8 @@ class GradebookController extends Controller
         $students = DB::table('class_students')
             ->join('students', 'class_students.student_id', '=', 'students.id')
             ->where('class_students.class_id', $assignment->class_id)
-            ->orderBy('class_students.roll_number')
+            ->whereNull('students.deleted_at')
+            ->orderBy('students.full_name', 'asc')
             ->select('students.*', 'class_students.roll_number')
             ->get();
 
@@ -425,6 +427,8 @@ class GradebookController extends Controller
                     'updated_at' => now(),
                 ]
             );
+
+            Cache::forget('supervision_overview_cache');
         }
 
         return response()->json([
@@ -480,7 +484,7 @@ class GradebookController extends Controller
                 }
             }
 
-            $percentage = $total > 0 ? round(($tuntas / $total) * 100, 1) : 0;
+            $percentage = $total > 0 ? min(100, max(0, round(($tuntas / $total) * 100, 1))) : 0;
 
             $analytics[] = [
                 'tp_id' => $lo->id,
@@ -537,7 +541,7 @@ class GradebookController extends Controller
                 if (!$isHomeroom) {
                     return response()->json([
                         'status' => 'error',
-                        'message' => 'Akses ditolak. Sebagai Wali Kelas, Anda hanya berhak melihat Buku Legger untuk kelas yang Anda asuh.',
+                        'message' => 'Akses ditolak. Buku Legger hanya dapat diakses oleh Wali Kelas untuk kelas binaannya dan Pimpinan Kurikulum.',
                     ], 403);
                 }
             }
@@ -562,7 +566,8 @@ class GradebookController extends Controller
         $students = DB::table('class_students')
             ->join('students', 'class_students.student_id', '=', 'students.id')
             ->where('class_students.class_id', $classId)
-            ->orderBy('class_students.roll_number')
+            ->whereNull('students.deleted_at')
+            ->orderBy('students.full_name', 'asc')
             ->select('students.*', 'class_students.roll_number')
             ->get();
 
@@ -705,15 +710,20 @@ class GradebookController extends Controller
             ->pluck('count', 'class_id')
             ->toArray();
 
-        // Batch pre-fetch graded counts and avg scores per assignment in 1 single query (instead of 464 queries)
+        // Batch pre-fetch graded counts and avg scores per assignment in 1 single query (filtered by enrolled class_students)
         $assignmentGradeStats = DB::table('student_course_grades')
+            ->join('course_assignments', 'course_assignments.id', '=', 'student_course_grades.course_assignment_id')
+            ->join('class_students', function ($join) {
+                $join->on('class_students.class_id', '=', 'course_assignments.class_id')
+                     ->on('class_students.student_id', '=', 'student_course_grades.student_id');
+            })
             ->select(
-                'course_assignment_id',
-                DB::raw('count(final_score) as graded_count'),
-                DB::raw('avg(final_score) as avg_score')
+                'student_course_grades.course_assignment_id',
+                DB::raw('count(student_course_grades.final_score) as graded_count'),
+                DB::raw('avg(student_course_grades.final_score) as avg_score')
             )
-            ->whereNotNull('final_score')
-            ->groupBy('course_assignment_id')
+            ->whereNotNull('student_course_grades.final_score')
+            ->groupBy('student_course_grades.course_assignment_id')
             ->get()
             ->keyBy('course_assignment_id');
 
@@ -724,10 +734,11 @@ class GradebookController extends Controller
         foreach ($assignments as $a) {
             $classStudentCount = $classStudentCounts[$a->class_id] ?? 0;
             $stat = $assignmentGradeStats->get($a->id);
-            $gradedCount = $stat ? (int) $stat->graded_count : 0;
+            $rawGradedCount = $stat ? (int) $stat->graded_count : 0;
+            $gradedCount = min($rawGradedCount, $classStudentCount);
             $avgScore = $stat && $stat->avg_score !== null ? (float) $stat->avg_score : null;
 
-            $pct = $classStudentCount > 0 ? (int) round(($gradedCount / $classStudentCount) * 100) : 0;
+            $pct = $classStudentCount > 0 ? min(100, max(0, (int) round(($gradedCount / $classStudentCount) * 100))) : 0;
 
             $totalExpectedGrades += $classStudentCount;
             $totalFilledGrades += $gradedCount;
@@ -750,7 +761,7 @@ class GradebookController extends Controller
         }
 
         $classes = DB::table('classes')
-            ->select('id', 'name', 'level', 'unit', 'jurusan')
+            ->select('id', 'name', 'level', 'unit', 'jurusan', 'homeroom_teacher_id')
             ->orderBy('name')
             ->get()
             ->map(function ($cls) use ($classStudentCounts) {
@@ -758,7 +769,7 @@ class GradebookController extends Controller
                 return $cls;
             });
 
-        $overallPct = $totalExpectedGrades > 0 ? (int) round(($totalFilledGrades / $totalExpectedGrades) * 100) : 0;
+        $overallPct = $totalExpectedGrades > 0 ? min(100, max(0, (int) round(($totalFilledGrades / $totalExpectedGrades) * 100))) : 0;
 
         $responseData = [
             'kpis' => [
@@ -1269,6 +1280,7 @@ class GradebookController extends Controller
                 }
 
                 DB::commit();
+                Cache::forget('supervision_overview_cache');
 
                 $results[] = [
                     'status' => 'success',
