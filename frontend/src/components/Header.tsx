@@ -1,11 +1,9 @@
 import React from 'react';
 import {
   Menu,
-  RefreshCw,
   BookOpen,
   Eye,
   ArrowLeft,
-  AlertCircle,
   Settings2,
   KeyRound,
   Type,
@@ -21,7 +19,7 @@ interface HeaderProps {
   assignment: Assignment | null;
   assignments: Assignment[];
   onSelectAssignment: (id: number) => void;
-  saveStatus: 'idle' | 'saving' | 'saved' | 'error';
+  saveStatus?: 'idle' | 'saving' | 'saved' | 'error';
   errorMessage?: string;
   onOpenMobileSidebar: () => void;
   onBackToDashboard?: () => void;
@@ -35,8 +33,6 @@ export const Header: React.FC<HeaderProps> = ({
   assignment,
   assignments,
   onSelectAssignment,
-  saveStatus,
-  errorMessage,
   onOpenMobileSidebar,
   onBackToDashboard,
   onOpenKkmModal,
@@ -224,29 +220,6 @@ export const Header: React.FC<HeaderProps> = ({
             <KeyRound className="w-3.5 h-3.5 text-blue-600" />
             <span className="hidden sm:inline">Ganti Kata Sandi</span>
           </button>
-        )}
-
-        {/* Subtle Sync Indicator */}
-        {saveStatus === 'saving' && (
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-            <RefreshCw className="w-3 h-3 text-blue-600 animate-spin" />
-            <span className="hidden sm:inline">Menyimpan...</span>
-          </div>
-        )}
-        {saveStatus === 'saved' && (
-          <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="hidden sm:inline">Tersimpan</span>
-          </div>
-        )}
-        {saveStatus === 'error' && (
-          <div
-            className="flex items-center gap-1.5 text-xs text-rose-700 font-semibold bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200"
-            title={errorMessage}
-          >
-            <AlertCircle className="w-3.5 h-3.5 text-rose-500" />
-            <span>Gagal simpan</span>
-          </div>
         )}
       </div>
     </header>

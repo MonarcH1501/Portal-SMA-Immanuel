@@ -11,6 +11,17 @@ export const formatClassLevel = (level?: string | null): string => {
 };
 
 /**
+ * Helper to convert class name Roman numerals (e.g. 'XII I', 'XI H', 'X E') to real numbers ('12 I', '11 H', '10 E')
+ */
+export const formatClassName = (className?: string | null): string => {
+  if (!className) return '';
+  return className
+    .replace(/^XII\b/i, '12')
+    .replace(/^XI\b/i, '11')
+    .replace(/^X\b/i, '10');
+};
+
+/**
  * Return standard default KKM based on class level:
  * Kelas 10 -> 70
  * Kelas 11 -> 71

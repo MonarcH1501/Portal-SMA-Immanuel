@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { usePagination } from '../../hooks/usePagination';
 import { Pagination } from '../../components/Pagination';
-import { formatClassLevel, getLevelColorStyle } from '../../utils/classLevel';
+import { formatClassLevel, formatClassName, getLevelColorStyle } from '../../utils/classLevel';
 
 interface TeacherDashboardProps {
   assignments: Assignment[];
@@ -61,7 +61,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </td>
                     <td className="py-2 px-3">
                       <span className={`px-2 py-0.5 ${style.badge} font-bold text-[11px] rounded shadow-2xs`}>
-                        Kelas {item.class_name}
+                        Kelas {formatClassName(item.class_name)}
                       </span>
                     </td>
                     <td className="py-2 px-3 font-bold text-slate-900">{item.subject_name}</td>
@@ -132,7 +132,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                 <div className="flex items-center gap-1.5">
                   <span className={`px-2 py-0.5 ${style.badge} font-bold text-xs rounded-md shadow-2xs`}>
-                    Kelas {item.class_name}
+                    Kelas {formatClassName(item.class_name)}
                   </span>
                   <span className="text-[11px] text-slate-500 font-medium">{item.class_unit}</span>
                   <span className="text-[10px] text-slate-400">• Tingkat {formatClassLevel(item.class_level)}</span>

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { usePagination } from '../../hooks/usePagination';
 import { Pagination } from '../../components/Pagination';
-import { formatClassLevel, getLevelColorStyle } from '../../utils/classLevel';
+import { formatClassLevel, formatClassName, getLevelColorStyle } from '../../utils/classLevel';
 
 interface KurikulumDashboardProps {
   levelStats: { X: number; XI: number; XII: number };
@@ -190,7 +190,7 @@ export const KurikulumDashboard: React.FC<KurikulumDashboardProps> = ({
                     <td className="py-3 px-3 font-semibold text-slate-700">Tingkat {formatClassLevel(c.class_level)}</td>
                     <td className="py-3 px-3">
                       <span className={`px-2.5 py-1 ${style.badge} font-bold text-xs rounded-md shadow-2xs`}>
-                        Kelas {c.class_name}
+                        Kelas {formatClassName(c.class_name)}
                       </span>
                     </td>
                   <td className="py-3 px-3 text-center font-semibold text-slate-800">
