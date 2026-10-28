@@ -32,6 +32,7 @@ import {
   type MasterStudent,
 } from '../../services/masterService';
 import { useAuth } from '../../context/AuthContext';
+import { useApp } from '../../hooks/useApp';
 import { MasterStatsCards } from './MasterStatsCards';
 import { UsersTab } from './UsersTab';
 import { SubjectsTab } from './SubjectsTab';
@@ -42,6 +43,7 @@ type MasterTab = 'users' | 'subjects' | 'classes' | 'students' | 'roles';
 
 export const MasterDataView: React.FC = () => {
   const { currentUser } = useAuth();
+  const { showAlert, showConfirm } = useApp();
   const isSuperAdmin = currentUser ? ['super_admin', 'admin'].includes(currentUser.role) : false;
   const [activeTab, setActiveTab] = useState<MasterTab>(isSuperAdmin ? 'users' : 'classes');
   const [data, setData] = useState<MasterOverviewData | null>(null);
@@ -133,18 +135,25 @@ export const MasterDataView: React.FC = () => {
       }
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menyimpan pengguna');
+      showAlert(err.message || 'Gagal menyimpan pengguna', 'Gagal Simpan', 'error');
     }
   };
 
   const handleDeleteUser = async (id: number) => {
-    if (!confirm('Apakah Anda yakin ingin menghapus pengguna ini?')) return;
+    const confirmed = await showConfirm('Apakah Anda yakin ingin menghapus akun pengguna ini?', {
+      title: 'Hapus Pengguna',
+      confirmLabel: 'Ya, Hapus',
+      cancelLabel: 'Batal',
+      type: 'error',
+    });
+    if (!confirmed) return;
+
     try {
       await deleteMasterUser(id);
       showSuccess('Pengguna berhasil dihapus.');
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menghapus pengguna');
+      showAlert(err.message || 'Gagal menghapus pengguna', 'Gagal Hapus', 'error');
     }
   };
 
@@ -160,18 +169,25 @@ export const MasterDataView: React.FC = () => {
       }
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menyimpan mata pelajaran');
+      showAlert(err.message || 'Gagal menyimpan mata pelajaran', 'Gagal Simpan', 'error');
     }
   };
 
   const handleDeleteSubject = async (id: number) => {
-    if (!confirm('Apakah Anda yakin ingin menghapus mata pelajaran ini?')) return;
+    const confirmed = await showConfirm('Apakah Anda yakin ingin menghapus mata pelajaran ini?', {
+      title: 'Hapus Mapel',
+      confirmLabel: 'Ya, Hapus',
+      cancelLabel: 'Batal',
+      type: 'error',
+    });
+    if (!confirmed) return;
+
     try {
       await deleteMasterSubject(id);
       showSuccess('Mata pelajaran berhasil dihapus.');
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menghapus mata pelajaran');
+      showAlert(err.message || 'Gagal menghapus mata pelajaran', 'Gagal Hapus', 'error');
     }
   };
 
@@ -187,18 +203,25 @@ export const MasterDataView: React.FC = () => {
       }
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menyimpan kelas');
+      showAlert(err.message || 'Gagal menyimpan kelas', 'Gagal Simpan', 'error');
     }
   };
 
   const handleDeleteClass = async (id: number) => {
-    if (!confirm('Hapus kelas ini? Siswa di dalamnya tidak akan terhapus tetapi perlu dipindahkan.')) return;
+    const confirmed = await showConfirm('Hapus kelas ini? Siswa di dalamnya tidak akan terhapus tetapi perlu dipindahkan.', {
+      title: 'Hapus Kelas',
+      confirmLabel: 'Ya, Hapus',
+      cancelLabel: 'Batal',
+      type: 'warning',
+    });
+    if (!confirmed) return;
+
     try {
       await deleteMasterClass(id);
       showSuccess('Kelas berhasil dihapus.');
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menghapus kelas');
+      showAlert(err.message || 'Gagal menghapus kelas', 'Gagal Hapus', 'error');
     }
   };
 
@@ -210,7 +233,7 @@ export const MasterDataView: React.FC = () => {
       loadStudents();
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menyimpan siswa');
+      showAlert(err.message || 'Gagal menyimpan siswa', 'Gagal Simpan', 'error');
     }
   };
 
@@ -221,7 +244,7 @@ export const MasterDataView: React.FC = () => {
       loadStudents();
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menghapus siswa');
+      showAlert(err.message || 'Gagal menghapus siswa', 'Gagal Hapus', 'error');
     }
   };
 
@@ -232,7 +255,7 @@ export const MasterDataView: React.FC = () => {
       loadStudents();
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal memulihkan data siswa');
+      showAlert(err.message || 'Gagal memulihkan data siswa', 'Gagal Pulihkan', 'error');
     }
   };
 
@@ -243,7 +266,7 @@ export const MasterDataView: React.FC = () => {
       loadStudents();
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal menghapus siswa secara permanen');
+      showAlert(err.message || 'Gagal menghapus siswa secara permanen', 'Gagal Hapus', 'error');
     }
   };
 
@@ -254,7 +277,7 @@ export const MasterDataView: React.FC = () => {
       loadStudents();
       loadData();
     } catch (err: any) {
-      alert(err.message || 'Gagal mengeluarkan siswa dari kelas');
+      showAlert(err.message || 'Gagal mengeluarkan siswa dari kelas', 'Gagal', 'error');
     }
   };
 

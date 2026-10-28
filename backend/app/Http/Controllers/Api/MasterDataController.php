@@ -249,15 +249,27 @@ class MasterDataController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'nip' => 'nullable|string|max:50',
-            'role' => 'required|in:super_admin,admin,waka_kurikulum,kurikulum,guru,wali_kelas,kepsek',
+            'role' => 'required|in:super_admin,admin,waka_kurikulum,waka_kesiswaan,kurikulum,guru,wali_kelas,kepsek,guru_piket,sekretaris,siswa',
             'password' => 'nullable|string|min:6',
         ]);
+
+        $studentId = null;
+        if ($validated['role'] === 'siswa' && !empty($validated['nip'])) {
+            $student = DB::table('students')
+                ->where('nis', $validated['nip'])
+                ->orWhere('nis', preg_replace('/^(\d{2})(\d{4})$/', '$1-$2', $validated['nip']))
+                ->first();
+            if ($student) {
+                $studentId = $student->id;
+            }
+        }
 
         $userId = DB::table('users')->insertGetId([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'nip' => $validated['nip'] ?? null,
             'role' => $validated['role'],
+            'student_id' => $studentId,
             'password' => Hash::make($validated['password'] ?? 'password'),
             'created_at' => now(),
             'updated_at' => now(),
@@ -265,7 +277,7 @@ class MasterDataController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Pengguna/Guru baru berhasil ditambahkan!',
+            'message' => 'Pengguna baru berhasil ditambahkan!',
             'data' => ['id' => $userId],
         ]);
     }
@@ -276,7 +288,7 @@ class MasterDataController extends Controller
             'name' => 'required|string|max:255',
             'email' => "required|email|unique:users,email,{$id}",
             'nip' => 'nullable|string|max:50',
-            'role' => 'required|in:super_admin,admin,waka_kurikulum,kurikulum,guru,wali_kelas,kepsek',
+            'role' => 'required|in:super_admin,admin,waka_kurikulum,waka_kesiswaan,kurikulum,guru,wali_kelas,kepsek,guru_piket,sekretaris,siswa',
             'password' => 'nullable|string|min:6',
         ]);
 
@@ -287,6 +299,16 @@ class MasterDataController extends Controller
             'role' => $validated['role'],
             'updated_at' => now(),
         ];
+
+        if ($validated['role'] === 'siswa' && !empty($validated['nip'])) {
+            $student = DB::table('students')
+                ->where('nis', $validated['nip'])
+                ->orWhere('nis', preg_replace('/^(\d{2})(\d{4})$/', '$1-$2', $validated['nip']))
+                ->first();
+            if ($student) {
+                $updateData['student_id'] = $student->id;
+            }
+        }
 
         if (!empty($validated['password'])) {
             $updateData['password'] = Hash::make($validated['password']);

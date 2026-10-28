@@ -608,7 +608,7 @@ class RolePermissionController extends Controller
         }
 
         $validated = $request->validate([
-            'role' => 'required|in:super_admin,admin,waka_kurikulum,waka_kesiswaan,kurikulum,guru,wali_kelas,kepsek',
+            'role' => 'required|in:super_admin,admin,waka_kurikulum,waka_kesiswaan,kurikulum,guru,wali_kelas,kepsek,guru_piket,sekretaris,siswa',
         ]);
 
         $user = User::find($userId);
