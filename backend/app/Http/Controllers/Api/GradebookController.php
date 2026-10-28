@@ -164,9 +164,22 @@ class GradebookController extends Controller
             ->select('students.*', 'class_students.roll_number')
             ->get();
 
-        // 4. Existing assessment scores
+        // 4. Existing assessment scores (select explicit columns to reduce memory & egress)
         $scoresRaw = DB::table('assessment_scores')
             ->where('course_assignment_id', $assignmentId)
+            ->select(
+                'id',
+                'student_id',
+                'learning_objective_id',
+                'uh_scores',
+                'assignment_scores',
+                'avg_uh',
+                'avg_assignment',
+                'tp_daily_score',
+                'block_score',
+                'tp_final_score',
+                'predicate'
+            )
             ->get();
 
         $scoresGrouped = [];
@@ -428,7 +441,7 @@ class GradebookController extends Controller
                 ]
             );
 
-            Cache::forget('supervision_overview_cache');
+            $this->invalidateClassGradesCache((int)$assignment->class_id);
         }
 
         return response()->json([
@@ -465,24 +478,26 @@ class GradebookController extends Controller
             ->orderBy('order_number')
             ->get();
 
+        // Egress & performance optimization: 1 single aggregate query instead of N queries in a loop
+        $stats = DB::table('assessment_scores')
+            ->where('course_assignment_id', $assignmentId)
+            ->whereNotNull('tp_final_score')
+            ->select(
+                'learning_objective_id',
+                DB::raw('count(*) as total_students'),
+                DB::raw("sum(case when tp_final_score >= {$kktp} then 1 else 0 end) as passed_count"),
+                DB::raw("sum(case when tp_final_score < {$kktp} then 1 else 0 end) as failed_count")
+            )
+            ->groupBy('learning_objective_id')
+            ->get()
+            ->keyBy('learning_objective_id');
+
         $analytics = [];
         foreach ($learningObjectives as $lo) {
-            $scores = DB::table('assessment_scores')
-                ->where('learning_objective_id', $lo->id)
-                ->whereNotNull('tp_final_score')
-                ->get();
-
-            $total = count($scores);
-            $tuntas = 0;
-            $belumTuntas = 0;
-
-            foreach ($scores as $s) {
-                if ((float)$s->tp_final_score >= $kktp) {
-                    $tuntas++;
-                } else {
-                    $belumTuntas++;
-                }
-            }
+            $st = $stats->get($lo->id);
+            $total = $st ? (int)$st->total_students : 0;
+            $tuntas = $st ? (int)$st->passed_count : 0;
+            $belumTuntas = $st ? (int)$st->failed_count : 0;
 
             $percentage = $total > 0 ? min(100, max(0, round(($tuntas / $total) * 100, 1))) : 0;
 
@@ -547,121 +562,128 @@ class GradebookController extends Controller
             }
         }
 
-        // Fetch all course assignments (all subjects) in this class
-        $assignments = DB::table('course_assignments')
-            ->join('subjects', 'course_assignments.subject_id', '=', 'subjects.id')
-            ->leftJoin('users', 'course_assignments.teacher_id', '=', 'users.id')
-            ->where('course_assignments.class_id', $classId)
-            ->select(
-                'course_assignments.id as assignment_id',
-                'course_assignments.kktp',
-                'subjects.id as subject_id',
-                'subjects.code as subject_code',
-                'subjects.name as subject_name',
-                'users.name as teacher_name'
-            )
-            ->get();
+        // Cached computation for 300 seconds to protect database egress
+        $data = Cache::remember("class_legger_{$classId}", 300, function () use ($classId, $class) {
+            // Fetch all course assignments (all subjects) in this class
+            $assignments = DB::table('course_assignments')
+                ->join('subjects', 'course_assignments.subject_id', '=', 'subjects.id')
+                ->leftJoin('users', 'course_assignments.teacher_id', '=', 'users.id')
+                ->where('course_assignments.class_id', $classId)
+                ->select(
+                    'course_assignments.id as assignment_id',
+                    'course_assignments.kktp',
+                    'subjects.id as subject_id',
+                    'subjects.code as subject_code',
+                    'subjects.name as subject_name',
+                    'users.name as teacher_name'
+                )
+                ->get();
 
-        // Fetch students in class
-        $students = DB::table('class_students')
-            ->join('students', 'class_students.student_id', '=', 'students.id')
-            ->where('class_students.class_id', $classId)
-            ->whereNull('students.deleted_at')
-            ->orderBy('students.full_name', 'asc')
-            ->select('students.*', 'class_students.roll_number')
-            ->get();
+            // Fetch students in class
+            $students = DB::table('class_students')
+                ->join('students', 'class_students.student_id', '=', 'students.id')
+                ->where('class_students.class_id', $classId)
+                ->whereNull('students.deleted_at')
+                ->orderBy('students.full_name', 'asc')
+                ->select('students.*', 'class_students.roll_number')
+                ->get();
 
-        $assignmentIds = $assignments->pluck('assignment_id')->toArray();
+            $assignmentIds = $assignments->pluck('assignment_id')->toArray();
 
-        // 1. Fetch official recorded course grades from student_course_grades (authoritative source)
-        $officialGrades = DB::table('student_course_grades')
-            ->whereIn('course_assignment_id', $assignmentIds)
-            ->whereNotNull('final_score')
-            ->select('course_assignment_id', 'student_id', 'final_score', 'final_predicate')
-            ->get();
+            // 1. Fetch official recorded course grades from student_course_grades (authoritative source)
+            $officialGrades = DB::table('student_course_grades')
+                ->whereIn('course_assignment_id', $assignmentIds)
+                ->whereNotNull('final_score')
+                ->select('course_assignment_id', 'student_id', 'final_score', 'final_predicate')
+                ->get();
 
-        $officialGradesMap = [];
-        foreach ($officialGrades as $og) {
-            $officialGradesMap[$og->student_id][$og->course_assignment_id] = [
-                'score' => (float)$og->final_score,
-                'predicate' => $og->final_predicate,
-            ];
-        }
-
-        // 2. Batch pre-fetch average final scores from assessment_scores as fallback
-        $allScores = DB::table('assessment_scores')
-            ->whereIn('course_assignment_id', $assignmentIds)
-            ->whereNotNull('tp_final_score')
-            ->select('course_assignment_id', 'student_id', DB::raw('AVG(tp_final_score) as avg_score'))
-            ->groupBy('course_assignment_id', 'student_id')
-            ->get();
-
-        $scoresMap = [];
-        foreach ($allScores as $sc) {
-            $scoresMap[$sc->student_id][$sc->course_assignment_id] = (float) $sc->avg_score;
-        }
-
-        // Calculate average final score for each student in each subject
-        $studentLeggerRows = [];
-        foreach ($students as $st) {
-            $subjectScores = [];
-            $allFinalScores = [];
-
-            foreach ($assignments as $as) {
-                $official = $officialGradesMap[$st->id][$as->assignment_id] ?? null;
-                $avgScore = $official ? $official['score'] : ($scoresMap[$st->id][$as->assignment_id] ?? null);
-
-                $finalScore = $avgScore !== null ? round((float)$avgScore, 0) : null;
-                $pred = ($official && !empty($official['predicate']))
-                    ? $official['predicate']
-                    : ($finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$as->kktp) : null);
-
-                $subjectScores[$as->subject_code] = [
-                    'assignment_id' => $as->assignment_id,
-                    'subject_name' => $as->subject_name,
-                    'kktp' => $as->kktp,
-                    'score' => $finalScore,
-                    'predicate' => $pred,
-                    'is_passed' => $finalScore !== null ? ($finalScore >= $as->kktp) : null,
+            $officialGradesMap = [];
+            foreach ($officialGrades as $og) {
+                $officialGradesMap[$og->student_id][$og->course_assignment_id] = [
+                    'score' => (float)$og->final_score,
+                    'predicate' => $og->final_predicate,
                 ];
+            }
 
-                if ($finalScore !== null) {
-                    $allFinalScores[] = $finalScore;
+            // 2. Batch pre-fetch average final scores from assessment_scores as fallback (only if missing official grades)
+            $scoresMap = [];
+            if ($officialGrades->count() < (count($students) * count($assignments))) {
+                $allScores = DB::table('assessment_scores')
+                    ->whereIn('course_assignment_id', $assignmentIds)
+                    ->whereNotNull('tp_final_score')
+                    ->select('course_assignment_id', 'student_id', DB::raw('AVG(tp_final_score) as avg_score'))
+                    ->groupBy('course_assignment_id', 'student_id')
+                    ->get();
+
+                foreach ($allScores as $sc) {
+                    $scoresMap[$sc->student_id][$sc->course_assignment_id] = (float) $sc->avg_score;
                 }
             }
 
-            $overallAvg = count($allFinalScores) > 0
-                ? round(array_sum($allFinalScores) / count($allFinalScores), 1)
-                : null;
+            // Calculate average final score for each student in each subject
+            $studentLeggerRows = [];
+            foreach ($students as $st) {
+                $subjectScores = [];
+                $allFinalScores = [];
 
-            $studentLeggerRows[] = [
-                'student_id' => $st->id,
-                'roll_number' => $st->roll_number,
-                'nis' => $st->nis,
-                'nisn' => $st->nisn,
-                'full_name' => $st->full_name,
-                'subject_scores' => $subjectScores,
-                'overall_average' => $overallAvg,
-            ];
-        }
+                foreach ($assignments as $as) {
+                    $official = $officialGradesMap[$st->id][$as->assignment_id] ?? null;
+                    $avgScore = $official ? $official['score'] : ($scoresMap[$st->id][$as->assignment_id] ?? null);
 
-        // Sort by overall average descending to compute rank
-        usort($studentLeggerRows, fn($a, $b) => ($b['overall_average'] ?? 0) <=> ($a['overall_average'] ?? 0));
-        foreach ($studentLeggerRows as $idx => &$row) {
-            $row['rank'] = $row['overall_average'] !== null ? ($idx + 1) : null;
-        }
-        unset($row);
+                    $finalScore = $avgScore !== null ? round((float)$avgScore, 0) : null;
+                    $pred = ($official && !empty($official['predicate']))
+                        ? $official['predicate']
+                        : ($finalScore !== null ? GradingEngine::getPredicate($finalScore, (float)$as->kktp) : null);
 
-        // Re-sort by roll_number for standard display
-        usort($studentLeggerRows, fn($a, $b) => $a['roll_number'] <=> $b['roll_number']);
+                    $subjectScores[$as->subject_code] = [
+                        'assignment_id' => $as->assignment_id,
+                        'subject_name' => $as->subject_name,
+                        'kktp' => $as->kktp,
+                        'score' => $finalScore,
+                        'predicate' => $pred,
+                        'is_passed' => $finalScore !== null ? ($finalScore >= $as->kktp) : null,
+                    ];
 
-        return response()->json([
-            'status' => 'success',
-            'data' => [
+                    if ($finalScore !== null) {
+                        $allFinalScores[] = $finalScore;
+                    }
+                }
+
+                $overallAvg = count($allFinalScores) > 0
+                    ? round(array_sum($allFinalScores) / count($allFinalScores), 1)
+                    : null;
+
+                $studentLeggerRows[] = [
+                    'student_id' => $st->id,
+                    'roll_number' => $st->roll_number,
+                    'nis' => $st->nis,
+                    'nisn' => $st->nisn,
+                    'full_name' => $st->full_name,
+                    'subject_scores' => $subjectScores,
+                    'overall_average' => $overallAvg,
+                ];
+            }
+
+            // Sort by overall average descending to compute rank
+            usort($studentLeggerRows, fn($a, $b) => ($b['overall_average'] ?? 0) <=> ($a['overall_average'] ?? 0));
+            foreach ($studentLeggerRows as $idx => &$row) {
+                $row['rank'] = $row['overall_average'] !== null ? ($idx + 1) : null;
+            }
+            unset($row);
+
+            // Re-sort by roll_number for standard display
+            usort($studentLeggerRows, fn($a, $b) => $a['roll_number'] <=> $b['roll_number']);
+
+            return [
                 'class' => $class,
                 'subjects' => $assignments,
                 'students' => $studentLeggerRows,
-            ],
+            ];
+        });
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $data,
         ]);
     }
 
@@ -1280,7 +1302,7 @@ class GradebookController extends Controller
                 }
 
                 DB::commit();
-                Cache::forget('supervision_overview_cache');
+                $this->invalidateClassGradesCache((int)$assignment->class_id);
 
                 $results[] = [
                     'status' => 'success',
@@ -1312,6 +1334,16 @@ class GradebookController extends Controller
             'failed_count' => $failCount,
             'results' => $results,
         ]);
+    }
+
+    /**
+     * Invalidate cached report and supervision data when grades change
+     */
+    protected function invalidateClassGradesCache(int $classId): void
+    {
+        Cache::forget("class_legger_{$classId}");
+        Cache::forget("rapor_mini_class_{$classId}");
+        Cache::forget('supervision_overview_cache');
     }
 }
 

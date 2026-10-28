@@ -5,13 +5,24 @@ namespace App\Services;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
 
 class RaporMiniService
 {
     /**
-     * Get consolidated data for Rapor Mini for a given class
+     * Get consolidated data for Rapor Mini for a given class (Cached for 300s to avoid egress spikes)
      */
     public function getRaporData(int $classId): array
+    {
+        return Cache::remember("rapor_mini_class_{$classId}", 300, function () use ($classId) {
+            return $this->computeRaporData($classId);
+        });
+    }
+
+    /**
+     * Compute Rapor Mini data directly from database
+     */
+    public function computeRaporData(int $classId): array
     {
         $class = DB::table('classes')
             ->join('academic_years', 'classes.academic_year_id', '=', 'academic_years.id')
@@ -71,9 +82,15 @@ class RaporMiniService
             )
             ->get();
 
-        // 4. Assessment Scores for this class
+        // 4. Assessment Scores for this class (Egress-optimized: strictly columns used, non-null only, no heavy JSON)
         $scoresRaw = DB::table('assessment_scores')
             ->whereIn('course_assignment_id', $assignmentIds)
+            ->where(function ($q) {
+                $q->whereNotNull('tp_final_score')
+                  ->orWhereNotNull('tp_daily_score')
+                  ->orWhereNotNull('avg_uh');
+            })
+            ->select('student_id', 'course_assignment_id', 'learning_objective_id', 'tp_final_score', 'tp_daily_score', 'avg_uh')
             ->get();
 
         $scoresByStudentAndAssignment = [];
@@ -337,6 +354,9 @@ class RaporMiniService
                 ]
             );
         }
+
+        // Invalidate cached Rapor Mini data for this class
+        Cache::forget("rapor_mini_class_{$classId}");
     }
 
     /**

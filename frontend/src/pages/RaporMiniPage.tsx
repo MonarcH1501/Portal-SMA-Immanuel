@@ -131,16 +131,17 @@ export const RaporMiniPage: React.FC = () => {
       setError(null);
       const data = await fetchRaporMiniData(targetClassId);
       setRaporData(data);
-      if (data.students.length > 0 && selectedStudentId !== 'all') {
-        const exists = data.students.some((s) => s.student_id === selectedStudentId);
-        if (!exists) setSelectedStudentId('all');
-      }
+      setSelectedStudentId((prev) => {
+        if (prev === 'all') return prev;
+        const exists = data.students.some((s) => s.student_id === prev);
+        return exists ? prev : 'all';
+      });
     } catch (err: any) {
       setError(err.message || 'Gagal memuat data Rapor Mini');
     } finally {
       setLoading(false);
     }
-  }, [selectedStudentId]);
+  }, []);
 
   useEffect(() => {
     if (classesList.length === 0) return;
