@@ -5,6 +5,7 @@ import type {
   UhScoreItem,
 } from '../types/gradebook';
 import { RemedialModal } from './RemedialModal';
+import { computeTpRecord } from '../utils/gradingEngine';
 import {
   Search,
   Settings2,
@@ -208,7 +209,22 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
     if (!matchesSearch) return false;
 
     const score = st.tp_scores[currentLo.id];
-    const finalTp = score?.tp_final_score;
+    let finalTp = score?.tp_final_score;
+    if (score?.uh_scores || score?.assignment_scores) {
+      const computed = computeTpRecord(
+        score.uh_scores || {},
+        score.assignment_scores || [],
+        score.block_score,
+        kktp,
+        weights.uh,
+        weights.assignment,
+        weights.tp_daily,
+        weights.block
+      );
+      if (computed.tp_final_score !== null) {
+        finalTp = computed.tp_final_score;
+      }
+    }
 
     if (filterMode === 'remedial') {
       return finalTp !== null && finalTp !== undefined && finalTp < kktp;
@@ -506,6 +522,23 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
                   predicate: null,
                 };
 
+                const computed = computeTpRecord(
+                  sc.uh_scores || {},
+                  sc.assignment_scores || [],
+                  sc.block_score,
+                  kktp,
+                  weights.uh,
+                  weights.assignment,
+                  weights.tp_daily,
+                  weights.block
+                );
+
+                const displayAvgUh = computed.avg_uh !== null ? computed.avg_uh : sc.avg_uh;
+                const displayAvgAssignment = computed.avg_assignment !== null ? computed.avg_assignment : sc.avg_assignment;
+                const displayTpDaily = computed.tp_daily_score !== null ? computed.tp_daily_score : sc.tp_daily_score;
+                const displayTpFinal = computed.tp_final_score !== null ? computed.tp_final_score : sc.tp_final_score;
+                const displayPredicate = computed.predicate || sc.predicate;
+
                 const assignments = sc.assignment_scores || [];
 
                 return (
@@ -580,7 +613,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
 
                     {/* Rata-rata UH (Otomatis) */}
                     <td className="px-1.5 py-1 text-center font-mono font-bold text-blue-900 bg-blue-50/60 border-r border-slate-300">
-                      {sc.avg_uh !== null ? sc.avg_uh : '-'}
+                      {displayAvgUh !== null ? displayAvgUh : '-'}
                     </td>
 
                     {/* Dynamic Tugas Columns */}
@@ -615,12 +648,12 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
 
                     {/* Rata-rata Tugas (Otomatis) */}
                     <td className="px-1.5 py-1 text-center font-mono font-bold text-blue-900 bg-blue-50/60 border-r border-slate-300">
-                      {sc.avg_assignment !== null ? sc.avg_assignment : '-'}
+                      {displayAvgAssignment !== null ? displayAvgAssignment : '-'}
                     </td>
 
                     {/* Nilai Harian TP (Otomatis) */}
                     <td className="px-1.5 py-1 text-center font-mono font-bold text-blue-950 bg-blue-50/80 border-r border-slate-300">
-                      {sc.tp_daily_score !== null ? sc.tp_daily_score : '-'}
+                      {displayTpDaily !== null ? displayTpDaily : '-'}
                     </td>
 
                     {/* Ujian Blok (Manual Input) */}
@@ -652,19 +685,19 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({
 
                     {/* Nilai Akhir TP (Otomatis) */}
                     <td className={`px-2 py-1 text-center font-mono font-black text-sm border-r border-slate-300 bg-blue-100/50 ${
-                      sc.tp_final_score !== null && sc.tp_final_score >= kktp
+                      displayTpFinal !== null && displayTpFinal >= kktp
                         ? 'text-blue-950'
-                        : sc.tp_final_score !== null
+                        : displayTpFinal !== null
                         ? 'text-rose-700 bg-rose-50/80'
                         : 'text-slate-400'
                     }`}>
-                      {sc.tp_final_score !== null ? sc.tp_final_score : '-'}
+                      {displayTpFinal !== null ? displayTpFinal : '-'}
                     </td>
 
                     {/* Predikat */}
                     <td className="px-1.5 py-1 text-center border-slate-200">
-                      <span className={`inline-block px-2 py-0.5 rounded text-xs font-black border ${getPredicateBadgeColor(sc.predicate)}`}>
-                        {sc.predicate || '-'}
+                      <span className={`inline-block px-2 py-0.5 rounded text-xs font-black border ${getPredicateBadgeColor(displayPredicate)}`}>
+                        {displayPredicate || '-'}
                       </span>
                     </td>
                   </tr>

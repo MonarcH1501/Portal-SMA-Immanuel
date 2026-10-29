@@ -184,16 +184,53 @@ class GradebookController extends Controller
 
         $scoresGrouped = [];
         foreach ($scoresRaw as $sc) {
+            $uhData = json_decode($sc->uh_scores ?? '{}', true);
+            $assignData = json_decode($sc->assignment_scores ?? '[]', true);
+            $avgUh = ($sc->avg_uh !== null && $sc->avg_uh !== '') ? (float)$sc->avg_uh : null;
+            $avgAssign = ($sc->avg_assignment !== null && $sc->avg_assignment !== '') ? (float)$sc->avg_assignment : null;
+            $tpDaily = ($sc->tp_daily_score !== null && $sc->tp_daily_score !== '') ? (float)$sc->tp_daily_score : null;
+            $block = ($sc->block_score !== null && $sc->block_score !== '') ? (float)$sc->block_score : null;
+            $tpFinal = ($sc->tp_final_score !== null && $sc->tp_final_score !== '') ? (float)$sc->tp_final_score : null;
+            $predicate = $sc->predicate;
+
+            // Recalculate if uh_scores has valid assessment data to ensure 100% synchronization
+            if (!empty($uhData) && is_array($uhData)) {
+                $hasValidUh = false;
+                foreach ($uhData as $item) {
+                    if (is_array($item) && isset($item['orig']) && $item['orig'] !== null && $item['orig'] !== '') {
+                        $hasValidUh = true;
+                        break;
+                    }
+                }
+                if ($hasValidUh) {
+                    $computed = GradingEngine::computeTpRecord(
+                        $uhData,
+                        is_array($assignData) ? $assignData : [],
+                        $block,
+                        (float)$assignment->kktp,
+                        (float)$assignment->weight_uh,
+                        (float)$assignment->weight_assignment,
+                        (float)$assignment->weight_tp_daily,
+                        (float)$assignment->weight_block
+                    );
+                    $avgUh = $computed['avg_uh'];
+                    if ($avgAssign === null) $avgAssign = $computed['avg_assignment'];
+                    if ($tpDaily === null) $tpDaily = $computed['tp_daily_score'];
+                    if ($tpFinal === null) $tpFinal = $computed['tp_final_score'];
+                    if ($predicate === null) $predicate = $computed['predicate'];
+                }
+            }
+
             $scoresGrouped[$sc->student_id][$sc->learning_objective_id] = [
                 'id' => $sc->id,
-                'uh_scores' => json_decode($sc->uh_scores ?? '{}', true),
-                'assignment_scores' => json_decode($sc->assignment_scores ?? '[]', true),
-                'avg_uh' => $sc->avg_uh ? (float)$sc->avg_uh : null,
-                'avg_assignment' => $sc->avg_assignment ? (float)$sc->avg_assignment : null,
-                'tp_daily_score' => $sc->tp_daily_score ? (float)$sc->tp_daily_score : null,
-                'block_score' => $sc->block_score ? (float)$sc->block_score : null,
-                'tp_final_score' => $sc->tp_final_score ? (float)$sc->tp_final_score : null,
-                'predicate' => $sc->predicate,
+                'uh_scores' => $uhData,
+                'assignment_scores' => $assignData,
+                'avg_uh' => $avgUh,
+                'avg_assignment' => $avgAssign,
+                'tp_daily_score' => $tpDaily,
+                'block_score' => $block,
+                'tp_final_score' => $tpFinal,
+                'predicate' => $predicate,
             ];
         }
 

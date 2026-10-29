@@ -11,6 +11,7 @@ import { useApp } from '../hooks/useApp';
 import { GradebookTable, AnalyticsView, KkmSettingModal, TpSettingModal, ImportGradesModal } from '../features/gradebook';
 import { RaporSummaryTable } from '../features/rapor';
 import { formatClassLevel } from '../utils/classLevel';
+import { computeTpRecord, getPredicate } from '../utils/gradingEngine';
 import {
   RefreshCw,
   Eye,
@@ -184,17 +185,54 @@ export const GradebookPage: React.FC = () => {
           newBlockScore = numVal;
         }
 
+        const computed = computeTpRecord(
+          newUhScores,
+          newAssignmentScores,
+          newBlockScore,
+          Number(prev.assignment.kktp) || 70,
+          Number(prev.assignment.weight_uh) || 0.70,
+          Number(prev.assignment.weight_assignment) || 0.30,
+          Number(prev.assignment.weight_tp_daily) || 0.80,
+          Number(prev.assignment.weight_block) || 0.20
+        );
+
+        const updatedTpScores = {
+          ...st.tp_scores,
+          [activeLoId]: {
+            ...currentScore,
+            uh_scores: newUhScores,
+            assignment_scores: newAssignmentScores,
+            block_score: newBlockScore,
+            avg_uh: computed.avg_uh,
+            avg_assignment: computed.avg_assignment,
+            tp_daily_score: computed.tp_daily_score,
+            tp_final_score: computed.tp_final_score,
+            predicate: computed.predicate,
+          },
+        };
+
+        // Recalculate student rapor average if TP final scores exist
+        const allFinalScores: number[] = [];
+        for (const lo of prev.learning_objectives) {
+          const tpScore = updatedTpScores[lo.id];
+          if (tpScore && tpScore.tp_final_score !== null && tpScore.tp_final_score !== undefined) {
+            allFinalScores.push(tpScore.tp_final_score);
+          }
+        }
+
+        const newRaporAverage = allFinalScores.length > 0
+          ? Math.round(allFinalScores.reduce((acc, v) => acc + v, 0) / allFinalScores.length)
+          : st.rapor_score;
+
+        const newRaporPredicate = newRaporAverage !== null && newRaporAverage !== undefined
+          ? getPredicate(newRaporAverage, Number(prev.assignment.kktp) || 70)
+          : st.rapor_predicate;
+
         return {
           ...st,
-          tp_scores: {
-            ...st.tp_scores,
-            [activeLoId]: {
-              ...currentScore,
-              uh_scores: newUhScores,
-              assignment_scores: newAssignmentScores,
-              block_score: newBlockScore,
-            },
-          },
+          rapor_score: newRaporAverage,
+          rapor_predicate: newRaporPredicate,
+          tp_scores: updatedTpScores,
         };
       });
 
